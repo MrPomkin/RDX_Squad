@@ -970,7 +970,20 @@ const E2E_PUB = "BBNzshBaa0BovmPP/ERfQAf2BVcWYZiM9yPkfC7iAvRf2lJpO6/rO79HFRcn2d3
 const te = (x) => new TextEncoder().encode(x), b64e = (u) => { const a = new Uint8Array(u); let x = ""; for (let i = 0; i < a.length; i += 0x8000) x += String.fromCharCode(...a.subarray(i, i + 0x8000)); return btoa(x); };
 const b64d = (x) => Uint8Array.from(atob(String(x || "")), (c) => c.charCodeAt(0));
 let e2eSrv = null;
+/* проверка на робота: перед отправкой формы браузер решает небольшую задачу (proof-of-work), сервер её проверяет —
+   ботам массово слать коды, письма и заявки становится дорого */
+const POW_BITS = 14, POW_TYPES = ["acc_code", "acc_email", "acc_sec_mail", "apply", "edit"];
+const powZeros = (h) => { let n = 0; for (const x of h) { if (x === 0) { n += 8; continue; } n += Math.clz32(x) - 24; break; } return n; };
+async function powSolve(type){
+  const c = "rdxpow1:" + type + ":" + Date.now() + ":" + b64e(crypto.getRandomValues(new Uint8Array(9)));
+  for (let base = 0; base < 5e7; base += 512) {
+    const hs = await Promise.all(Array.from({ length: 512 }, (_, i) => crypto.subtle.digest("SHA-256", te(c + ":" + (base + i)))));
+    for (let i = 0; i < 512; i++) if (powZeros(new Uint8Array(hs[i])) >= POW_BITS) return { c, n: base + i };
+  }
+  return null;
+}
 async function sealedPost(body){
+  if (POW_TYPES.includes(body?.type)) body = { ...body, pow: await powSolve(body.type) };
   const srv = e2eSrv || (e2eSrv = await crypto.subtle.importKey("raw", b64d(E2E_PUB), { name: "ECDH", namedCurve: "P-256" }, false, []));
   const eph = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, false, ["deriveBits"]);
   const bits = await crypto.subtle.deriveBits({ name: "ECDH", public: srv }, eph.privateKey, 256);
