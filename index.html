@@ -966,7 +966,7 @@ const CFG = {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 /* ===== второй слой шифрования поверх HTTPS: даже если трафик перехватят (кафе, чужой Wi-Fi), запросы и ответы — шифр =====
    одноразовый ключ на каждый запрос (ECDH P-256) + открытый ключ сервера, вшитый в сайт → AES-256-GCM */
-const E2E_PUB = "BBNzshBaa0BovmPP/ERfQAf2BVcWYZiM9yPkfC7iAvRf2lJpO6/rO79HFRcn2d3yC0z43SayikzxOMAXT6twtJg=";
+const E2E_PUB = "BGYHncMjxn+geuFuPPfKHcdbUrop7/MQYLsp2mmhyPbTZmm7f1OZ9rVTjCfg2cYXou4LejOPhoJCMinvfkM6eQg=";
 const te = (x) => new TextEncoder().encode(x), b64e = (u) => { const a = new Uint8Array(u); let x = ""; for (let i = 0; i < a.length; i += 0x8000) x += String.fromCharCode(...a.subarray(i, i + 0x8000)); return btoa(x); };
 const b64d = (x) => Uint8Array.from(atob(String(x || "")), (c) => c.charCodeAt(0));
 let e2eSrv = null;
