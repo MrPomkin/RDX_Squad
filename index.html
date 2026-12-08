@@ -1327,7 +1327,7 @@ function account(){
   }
   // панель модератора: заявки (читать, допрос, решения), состав (варн, кик, бан, увольнение; звания — у Админа), баны
   // все права проверяет сервер; здесь — только показ. Всё, что пришло от людей, выводится через H()
-  const mp = { tab: "apps", all: false, open: 0, data: null };
+  const mp = { tab: "apps", all: false, open: 0, games: 0, data: null };
   const KIND_N = { apply: "Заявка в сквад", appeal: "Обжалование бана", help: "Сообщение командирам", leave: "Выход из сквада" };
   const ST_N = { new: "новая", reply: "есть ответ", ok: "одобрена", no: "отклонена", closed: "в составе", left: "отпущен", stay: "оставлен" };
   const DEC_N = { apply: { ok: "✅ Принять", no: "❌ Отклонить", close: "🔒 Закрыть заявку — в состав" }, appeal: { ok: "✅ Снять бан", no: "❌ Оставить бан" }, help: { ok: "✅ Прочитано", no: "❌ Отклонить" }, leave: { left: "✅ Отпустить", stay: "❌ Оставить" } };
@@ -1405,7 +1405,7 @@ function account(){
       if (!q.ok || !q.res) { msg.textContent = (CHK_ERR[q.error] || "Не получилось проверить.") + expT + (q.error === "nf" && Number.isFinite(q.left) ? " Осталось попыток в этот час: " + q.left + "." : ""); return; }
       msg.textContent = "";
       const x = q.res, row = (k, v) => `<div class="acc-row"><span>${H(k)}</span><b>${H(v)}</b></div>`;
-      const HI = { rank_up: "⬆️", rank_down: "⬇️", chance: "🎯", full: "🏅", unban: "✅", docs: "🪪", apply: "📝" };
+      const HI = { rank_up: "⬆️", rank_down: "⬇️", chance: "🎯", full: "🏅", unban: "✅", docs: "🪪", apply: "📝", games: "🎮" };
       res.innerHTML = `<div class="mod-talk"><b>✅ Документы действительны</b>
         ${row("Имя на документах", x.name)}${row("Ник в клане", x.nick || "—")}${row("Звание", x.rank)}${row("Раздел", x.dept)}${row("Класс", x.cls)}
         ${x.type ? row("Тип класса", x.type) : ""}${x.weapon ? row("Класс орудия", x.weapon) : ""}${row("Игры", (x.games || []).join(" · ") || "—")}${row("Активные варны", x.warnsActive + " / 5")}
@@ -1446,11 +1446,15 @@ function account(){
         || '<p style="color:var(--dim)">Открытых заявок нет</p>');
     } else if (mp.tab === "clan") {
       const P = r.perms;
+      const GM = Array.isArray(r.games) ? r.games : [];
       body = `<div class="acc-scroll"><table class="acc-adm"><tr><th>БОЕЦ</th><th>ЗВАНИЕ</th><th>ВАРНЫ</th><th></th></tr>${r.members.map((x) => {
         const canRank = false;   // в панели модератора звания не меняются ни у кого
         const rk = canRank ? `<select data-rank>${r.ranks.map((n, i) => i <= P.maxRank || i === x.rank ? `<option value="${i}"${i === x.rank ? " selected" : ""}${i > P.maxRank ? " disabled" : ""}>${i} · ${H(n)}</option>` : "").join("")}</select>` : (x.owner ? "👑 Создатель" : H(r.ranks[x.rank] || ""));
-        const acts = '<button type="button" class="acc-btn" data-ma="card">🪪 Карточка</button> ' + (x.owner || (x.mod && !P.owner) ? "" : MA.map(([k, n, c]) => `<button type="button" class="acc-btn ${c}" data-ma="${k}">${n}</button>`).join(" "));
-        return `<tr data-mid="${Number(x.id)}"><td>${H(x.nick || "")}${x.username ? "<br><small style='color:var(--dim)'>@" + H(x.username) + "</small>" : ""}${x.mod && !x.owner ? " 🛡" : ""}</td><td>${rk}</td><td>${Number(x.warns)}/5</td><td style="white-space:nowrap">${acts}</td></tr>`;
+        const canG = P.owner || (!x.owner && !x.mod), xg = Array.isArray(x.games) ? x.games : [];
+        const acts = '<button type="button" class="acc-btn" data-ma="card">🪪 Карточка</button> ' + (canG ? '<button type="button" class="acc-btn" data-ma="games">🎮 Игры</button> ' : "") + (x.owner || (x.mod && !P.owner) ? "" : MA.map(([k, n, c]) => `<button type="button" class="acc-btn ${c}" data-ma="${k}">${n}</button>`).join(" "));
+        const ged = canG && mp.games === Number(x.id) ? `<tr data-mid="${Number(x.id)}"><td colspan="4"><div class="chips" style="margin:4px 0 8px">${GM.map((g, i) => `<label class="chip"><input type="checkbox" data-gm="${i}"${xg.includes(g) ? " checked" : ""}><span>${H(g)}</span></label>`).join("")}</div>`
+          + '<button type="button" class="acc-btn or" data-ma="gsave">Сохранить игры</button> <button type="button" class="acc-btn" data-ma="gx">Отмена</button></td></tr>' : "";
+        return `<tr data-mid="${Number(x.id)}"><td>${H(x.nick || "")}${x.username ? "<br><small style='color:var(--dim)'>@" + H(x.username) + "</small>" : ""}${x.mod && !x.owner ? " 🛡" : ""}<br><small style="color:var(--dim)">🎮 ${H(xg.join(" · ") || "—")}</small></td><td>${rk}</td><td>${Number(x.warns)}/5</td><td style="white-space:nowrap">${acts}</td></tr>${ged}`;
       }).join("")}</table></div><p style="color:var(--dim);font-size:12px">Звания меняет только создатель.</p>`;
     } else {
       body = r.bans.map((x) => `<div class="acc-sess"><div>${H(x.nick || "")}${x.username ? " @" + H(x.username) : ""}<small>забанен ${tm(x.at)}</small></div><button type="button" class="acc-btn or" data-unban="${Number(x.id)}">Снять бан</button></div>`).join("") || '<p style="color:var(--dim)">Забаненных нет</p>';
@@ -1482,6 +1486,13 @@ function account(){
     if (b.dataset.ma) {
       const mid = Number(b.closest("tr").dataset.mid), k = b.dataset.ma;
       if (k === "card") return modDo("card", mid, "", false);
+      if (k === "games") { mp.games = mp.games === mid ? 0 : mid; return drawMod(); }
+      if (k === "gx") { mp.games = 0; return drawMod(); }
+      if (k === "gsave") {
+        const GM = Array.isArray(mp.data?.games) ? mp.data.games : [];
+        const sel = [...b.closest("tr").querySelectorAll("input[data-gm]:checked")].map((c) => GM[Number(c.dataset.gm)]).filter(Boolean);
+        mp.games = 0; return modDo("games", mid, sel.join("|"));
+      }
       if (k === "warn") { const why = prompt("Причина варна (можно оставить пустой):", ""); if (why === null) return; return modDo("warn", mid, why); }
       if (confirm({ kick: "Кикнуть из клана?", ban: "Забанить? Боты RDX перестанут ему отвечать.", fire: "Уволить по заявлению?" }[k])) await modDo(k, mid, "");
       return;
