@@ -829,9 +829,9 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
         </ol>
       </div>
       <form class="f rv" id="applyForm" novalidate>
+        <p class="f-note" id="applyGate" style="margin:0 0 14px" data-i18n="f.gate">Подать заявку можно только из аккаунта RDX с подтверждённой почтой: войди (Log_In) или зарегистрируйся (Sign_In).</p>
         <div class="f-grid">
           <div class="fld"><input id="a_nick" name="nick" placeholder=" " required maxlength="40" autocomplete="nickname"><label for="a_nick" data-i18n="f.nick">Ник в Animal Company</label><i class="bar"></i></div>
-          <div class="fld"><input id="a_tg" name="tg" placeholder=" " required maxlength="40"><label for="a_tg" data-i18n="f.tg">Telegram (@ник)</label><i class="bar"></i></div>
           <div class="fld"><input id="a_age" name="age" placeholder=" " inputmode="numeric" maxlength="3"><label for="a_age" data-i18n="f.age">Возраст</label><i class="bar"></i></div>
           <div class="fld"><select id="a_tz" name="tz"><option value="" data-i18n="f.tz0">—</option><option>UTC+2 / Калининград</option><option>UTC+3 / Москва</option><option>UTC+4…+5</option><option>UTC+6…+8</option><option>UTC+9…+12</option><option>Europe</option><option>Other</option></select><label for="a_tz" data-i18n="f.tz">Часовой пояс</label><i class="bar"></i></div>
           <div class="fld full"><div class="f-legend" data-i18n="f.platform">Где играешь</div>
@@ -863,6 +863,13 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
               <label class="chip"><input type="radio" name="dept" value="Экономика"><span data-i18n="f.d0">💰 Экономика</span></label>
               <label class="chip"><input type="radio" name="dept" value="Штурм"><span data-i18n="f.d1">⚔️ Штурм</span></label>
               <label class="chip"><input type="radio" name="dept" value="Наука"><span data-i18n="f.d2">🔬 Наука</span></label>
+            </div></div>
+          <div class="fld full"><div class="f-legend" data-i18n="f.games">Игры (обязательно, можно несколько)</div>
+            <p class="f-note" style="margin:4px 0 0" data-i18n="f.gameshint">Игры, в которые играешь от 3 дней в неделю и в которых хочешь участвовать вместе с RDX.</p>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="games" value="Animal Company"><span>Animal Company</span></label>
+              <label class="chip"><input type="checkbox" name="games" value="GillaVR"><span>GillaVR</span></label>
+              <label class="chip"><input type="checkbox" name="games" value="J.O.B VR"><span>J.O.B VR</span></label>
             </div></div>
           <div class="fld full"><textarea id="a_why" name="why" placeholder=" " required maxlength="1200"></textarea><label for="a_why" data-i18n="f.why">О себе: почему RDX</label><i class="bar"></i></div>
         </div>
@@ -972,7 +979,9 @@ const b64d = (x) => Uint8Array.from(atob(String(x || "")), (c) => c.charCodeAt(0
 let e2eSrv = null;
 /* проверка на робота: перед отправкой формы браузер решает небольшую задачу (proof-of-work), сервер её проверяет —
    ботам массово слать коды, письма и заявки становится дорого */
-const POW_BITS = 14, POW_TYPES = ["acc_code", "acc_email", "acc_sec_mail", "apply", "edit"];
+const POW_BITS = 14, POW_TYPES = ["acc_code", "acc_email", "acc_sec_mail", "acc_apply", "acc_check", "apply", "edit"];
+/* связь формы заявки с аккаунтом: заполняется модулем аккаунта */
+const ACC = { call: null, token: () => "", login: null, open: null };
 const powZeros = (h) => { let n = 0; for (const x of h) { if (x === 0) { n += 8; continue; } n += Math.clz32(x) - 24; break; } return n; };
 async function powSolve(type){
   const c = "rdxpow1:" + type + ":" + Date.now() + ":" + b64e(crypto.getRandomValues(new Uint8Array(9)));
@@ -1021,13 +1030,13 @@ const I18N = {
     "dir.idx":"Направления","dir.h":"Отделы RDX","dir.p":"Каждый в скваде знает свою роль. Листай — отделы проедут мимо.","dir.5h":"Ты?","dir.5p":"Подай заявку — и выбери свой отдел.","dir.1h":"Экономика","dir.1p":"Фармеры и дюперы. Добывают ресурсы и игровую валюту и официально обеспечивают ими сквад.","dir.2h":"Штурм","dir.2p":"Боевое ядро сквада. Ведут рейды, грифят и захватывают позиции, защищают своих в бою.",
     "dir.3h":"Наука","dir.3p":"Инженеры сквада. Возводят постройки, объекты и укрепления базы RDX, а также ищут баги, секреты и новые механики игры.",
     "gal.idx":"Полевые снимки","gal.h":"Снимки","gal.hint":"Тяни","gal.cap":"Снимок",
-    "apply.idx":"Набор","apply.h":"Заявка в сквад","apply.s1b":"Заполни анкету","apply.s1":"Пара минут: ник, Telegram, о себе.",
+    "apply.idx":"Набор","apply.h":"Заявка в сквад","apply.s1b":"Заполни анкету","apply.s1":"Войди в аккаунт RDX и заполни: ник, игры, о себе.",
     "apply.s2b":"Мы смотрим","apply.s2":"Командиры читают каждую заявку.","apply.s3b":"Ответ в Telegram","apply.s3":"Бот RDX напишет решение. Открой его заранее.",
     "f.nick":"Ник в Animal Company","f.tg":"Telegram (@ник)","f.age":"Возраст","f.tz":"Часовой пояс","f.tz0":"—","f.platform":"Где играешь",
     "f.weapon":"Любимое оружие","f.w0":"РПГ","f.w5":"Гранатомёт","f.wother":"Нет в списке? Укажите своё оружие","f.w1":"Медик","f.w2":"Ближний бой","f.w3":"Револьверы","f.w4":"Гранаты","f.wreq":"Выбери любимое оружие","f.dept":"Отдел (обязательно)","f.d0":"💰 Экономика","f.d1":"⚔️ Штурм","f.d2":"🔬 Наука","f.dreq":"Выбери отдел, в который хочешь вступить","f.num":"Номер заявки","f.code":"Секретный код — сохрани его. По нему можно изменить заявку, пока её не рассмотрели. Никому не показывай.","f.copy":"Скопировать код","f.editlink":"Ошибся в заявке? Изменить по коду","f.editcode":"Код заявки (RDX-XXXXX-…)","f.load":"Открыть заявку","f.editing":"Изменение заявки №","f.save":"Сохранить изменения","f.saved":"Изменения сохранены — командиры уже видят обновлённую анкету.","f.badcode":"Код не подошёл. Проверь его и попробуй ещё раз.","f.locked":"Эту заявку уже рассмотрели — изменить её нельзя. Напиши командирам в боте.","f.cancel":"Отмена","f.new":"Новая заявка","f.exp":"Сколько играешь","f.e1":"меньше месяца","f.e2":"1–6 месяцев","f.e3":"полгода+","f.e4":"больше года",
     "f.why":"О себе: почему RDX","f.note":"Ответ придёт от бота RDX в Telegram — открой его и нажми «Старт», иначе бот не сможет тебе написать.",
     "f.send":"Отправить заявку","f.doneh":"Заявка у нас","f.donep":"Ответ придёт от бота RDX. Если ещё не открыл его — сделай это сейчас.",
-    "f.req":"Заполни ник, Telegram и пару слов о себе","f.tgbad":"Telegram-ник: латиница, цифры и _, от 5 символов","f.fail":"Не получилось отправить. Попробуй ещё раз или подай заявку через бота.","f.rate":"Слишком много заявок. Попробуй позже.",
+    "f.req":"Заполни ник и пару слов о себе","f.games":"Игры (обязательно, можно несколько)","f.gameshint":"Игры, в которые играешь от 3 дней в неделю и в которых хочешь участвовать вместе с RDX.","f.greq":"Отметь игры, в которых хочешь участвовать с RDX","f.gate":"Подать заявку можно только из аккаунта RDX с подтверждённой почтой: войди (Log_In) или зарегистрируйся (Sign_In).","f.login":"Сначала войди в аккаунт RDX — без него заявку не отправить.","f.email":"Подтверди почту в аккаунте (раздел «Безопасность»), потом отправь заявку.","f.member":"Ты уже в составе RDX.","f.open":"У тебя уже есть заявка на рассмотрении — дождись решения.","f.owner":"Создателю заявка не нужна.","f.tgbad":"Telegram-ник: латиница, цифры и _, от 5 символов","f.fail":"Не получилось отправить. Попробуй ещё раз или подай заявку через бота.","f.rate":"Слишком много заявок. Попробуй позже.",
     "help.idx":"Поддержка","help.h":"Нужна помощь","help.p":"Всё решается через бота RDX в Telegram: заявки, обжалование бана и вопросы к RDX_AI.",
     "help.c1h":"Обжаловать бан","help.c1p":"Считаешь, что тебя забанили зря? Опиши ситуацию — командиры пересмотрят.",
     "help.c2h":"Спросить RDX_AI","help.c2p":"ИИ-помощник сквада: подскажет по игре, правилам и заявке. На обычном тарифе — 5 вопросов.",
@@ -1054,13 +1063,13 @@ const I18N = {
     "about.c4h":"Growth","about.c4p":"We teach newcomers. Ranks are earned by contribution and activity, not by who is loudest.",
     "dir.idx":"Departments","dir.h":"RDX units","dir.p":"Everyone in the squad knows their role. Keep scrolling — the units roll by.","dir.5h":"You?","dir.5p":"Apply and pick your unit.","dir.1h":"Economy","dir.1p":"Farmers and dupers. They gather resources and in-game currency and officially supply the squad.","dir.2h":"Assault","dir.2p":"The squad's combat core. They lead raids, grief and capture positions, and protect our own in battle.","dir.3h":"Science","dir.3p":"The squad's engineers. They raise structures, objects and RDX base defences, and hunt for bugs, secrets and new game mechanics.",
     "gal.idx":"Field shots","gal.h":"Shots","gal.hint":"Drag","gal.cap":"Shot",
-    "apply.idx":"Recruiting","apply.h":"Join the squad","apply.s1b":"Fill the form","apply.s1":"Two minutes: nick, Telegram, about you.",
+    "apply.idx":"Recruiting","apply.h":"Join the squad","apply.s1b":"Fill the form","apply.s1":"Log in to your RDX account and fill in: nick, games, about you.",
     "apply.s2b":"We review","apply.s2":"Commanders read every application.","apply.s3b":"Reply in Telegram","apply.s3":"The RDX bot will send the decision. Open it first.",
     "f.nick":"Animal Company nickname","f.tg":"Telegram (@username)","f.age":"Age","f.tz":"Time zone","f.tz0":"—","f.platform":"Platform",
     "f.weapon":"Favourite weapon","f.w0":"RPG","f.w5":"Grenade launcher","f.wother":"Not listed? Enter your weapon","f.w1":"Medic","f.w2":"Melee","f.w3":"Revolvers","f.w4":"Grenades","f.wreq":"Pick your favourite weapon","f.dept":"Department (required)","f.d0":"💰 Economy","f.d1":"⚔️ Assault","f.d2":"🔬 Science","f.dreq":"Pick the department you want to join","f.num":"Application number","f.code":"Secret code — save it. You can edit the application with it until it is reviewed. Never share it.","f.copy":"Copy code","f.editlink":"Made a mistake? Edit with your code","f.editcode":"Application code (RDX-XXXXX-…)","f.load":"Open application","f.editing":"Editing application #","f.save":"Save changes","f.saved":"Saved — the commanders already see the updated form.","f.badcode":"That code didn't work. Check it and try again.","f.locked":"This application has already been reviewed and can no longer be edited. Message the commanders in the bot.","f.cancel":"Cancel","f.new":"New application","f.exp":"Playing for","f.e1":"under a month","f.e2":"1–6 months","f.e3":"6 months+","f.e4":"over a year",
     "f.why":"About you: why RDX","f.note":"The reply comes from the RDX bot in Telegram — open it and press Start, otherwise it can't message you.",
     "f.send":"Send application","f.doneh":"Got it","f.donep":"The RDX bot will reply. If you haven't opened it yet, do it now.",
-    "f.req":"Fill in nickname, Telegram and a few words about you","f.tgbad":"Telegram username: latin letters, digits and _, 5+ characters","f.fail":"Couldn't send. Try again or apply through the bot.","f.rate":"Too many applications. Try later.",
+    "f.req":"Fill in nickname and a few words about you","f.games":"Games (required, several allowed)","f.gameshint":"Games you play 3+ days a week and want to take part in with RDX.","f.greq":"Tick the games you want to play with RDX","f.gate":"You can apply only from an RDX account with a confirmed email: Log_In or Sign_In.","f.login":"Log in to your RDX account first — you can't apply without it.","f.email":"Confirm your email in the account (Security section), then send the application.","f.member":"You're already in RDX.","f.open":"You already have an application under review — wait for the decision.","f.owner":"The founder doesn't need to apply.","f.tgbad":"Telegram username: latin letters, digits and _, 5+ characters","f.fail":"Couldn't send. Try again or apply through the bot.","f.rate":"Too many applications. Try later.",
     "help.idx":"Support","help.h":"Need help","help.p":"Everything goes through the RDX bot in Telegram: applications, ban appeals and RDX_AI.",
     "help.c1h":"Appeal a ban","help.c1p":"Think you were banned by mistake? Describe what happened — commanders will review it.",
     "help.c2h":"Ask RDX_AI","help.c2p":"The squad's AI helper: game, rules and applications. Free plan — 5 questions.",
@@ -1087,13 +1096,13 @@ const I18N = {
     "about.c4h":"Ріст","about.c4p":"Новачків навчаємо. Звання — за внесок і активність.",
     "dir.idx":"Напрями","dir.h":"Відділи RDX","dir.p":"Кожен у скваді знає свою роль. Гортай — відділи проїдуть повз.","dir.5h":"Ти?","dir.5p":"Подай заявку й обери свій відділ.","dir.1h":"Економіка","dir.1p":"Фармери й дюпери. Добувають ресурси та ігрову валюту й офіційно забезпечують ними сквад.","dir.2h":"Штурм","dir.2p":"Бойове ядро скваду. Ведуть рейди, грифлять і захоплюють позиції, захищають своїх у бою.","dir.3h":"Наука","dir.3p":"Інженери скваду. Зводять споруди, об'єкти й укріплення бази RDX, а також шукають баги, секрети й нові механіки гри.",
     "gal.idx":"Польові знімки","gal.h":"Знімки","gal.hint":"Тягни","gal.cap":"Знімок",
-    "apply.idx":"Набір","apply.h":"Заявка у сквад","apply.s1b":"Заповни анкету","apply.s1":"Пара хвилин: нік, Telegram, про себе.",
+    "apply.idx":"Набір","apply.h":"Заявка у сквад","apply.s1b":"Заповни анкету","apply.s1":"Увійди в акаунт RDX і заповни: нік, ігри, про себе.",
     "apply.s2b":"Ми переглядаємо","apply.s2":"Командири читають кожну заявку.","apply.s3b":"Відповідь у Telegram","apply.s3":"Бот RDX напише рішення. Відкрий його заздалегідь.",
     "f.nick":"Нік в Animal Company","f.tg":"Telegram (@нік)","f.age":"Вік","f.tz":"Часовий пояс","f.tz0":"—","f.platform":"Де граєш",
     "f.weapon":"Улюблена зброя","f.w0":"РПГ","f.w5":"Гранатомет","f.wother":"Немає в списку? Вкажіть свою зброю","f.w1":"Медик","f.w2":"Ближній бій","f.w3":"Револьвери","f.w4":"Гранати","f.wreq":"Обери улюблену зброю","f.dept":"Відділ (обов'язково)","f.d0":"💰 Економіка","f.d1":"⚔️ Штурм","f.d2":"🔬 Наука","f.dreq":"Обери відділ, до якого хочеш вступити","f.num":"Номер заявки","f.code":"Секретний код — збережи його. За ним можна змінити заявку, поки її не розглянули. Нікому не показуй.","f.copy":"Скопіювати код","f.editlink":"Помилився в заявці? Змінити за кодом","f.editcode":"Код заявки (RDX-XXXXX-…)","f.load":"Відкрити заявку","f.editing":"Зміна заявки №","f.save":"Зберегти зміни","f.saved":"Зміни збережено — командири вже бачать оновлену анкету.","f.badcode":"Код не підійшов. Перевір і спробуй ще раз.","f.locked":"Цю заявку вже розглянули — змінити її не можна. Напиши командирам у боті.","f.cancel":"Скасувати","f.new":"Нова заявка","f.exp":"Скільки граєш","f.e1":"менше місяця","f.e2":"1–6 місяців","f.e3":"пів року+","f.e4":"понад рік",
     "f.why":"Про себе: чому RDX","f.note":"Відповідь прийде від бота RDX у Telegram — відкрий його й натисни «Старт».",
     "f.send":"Надіслати заявку","f.doneh":"Заявка в нас","f.donep":"Відповідь прийде від бота RDX.",
-    "f.req":"Заповни нік, Telegram і пару слів про себе","f.tgbad":"Telegram-нік: латиниця, цифри та _, від 5 символів","f.fail":"Не вдалося надіслати. Спробуй ще раз або через бота.","f.rate":"Забагато заявок. Спробуй пізніше.",
+    "f.req":"Заповни нік і пару слів про себе","f.games":"Ігри (обов'язково, можна кілька)","f.gameshint":"Ігри, в які граєш від 3 днів на тиждень і в яких хочеш брати участь разом з RDX.","f.greq":"Познач ігри, в яких хочеш брати участь з RDX","f.gate":"Подати заявку можна лише з акаунта RDX з підтвердженою поштою: увійди (Log_In) або зареєструйся (Sign_In).","f.login":"Спершу увійди в акаунт RDX — без нього заявку не надіслати.","f.email":"Підтверди пошту в акаунті (розділ «Безпека»), потім надішли заявку.","f.member":"Ти вже у складі RDX.","f.open":"У тебе вже є заявка на розгляді — дочекайся рішення.","f.owner":"Засновнику заявка не потрібна.","f.tgbad":"Telegram-нік: латиниця, цифри та _, від 5 символів","f.fail":"Не вдалося надіслати. Спробуй ще раз або через бота.","f.rate":"Забагато заявок. Спробуй пізніше.",
     "help.idx":"Підтримка","help.h":"Потрібна допомога","help.p":"Усе вирішується через бота RDX у Telegram.",
     "help.c1h":"Оскаржити бан","help.c1p":"Вважаєш, що бан помилковий? Опиши ситуацію.",
     "help.c2h":"Запитати RDX_AI","help.c2p":"ІІ-помічник скваду. На звичайному тарифі — 5 питань.",
@@ -1173,6 +1182,7 @@ function account(){
     const br = /Telegram/.test(u) || window.Telegram?.WebApp?.initData ? "Telegram" : /Edg\//.test(u) ? "Edge" : /OPR\//.test(u) ? "Opera" : /Firefox/.test(u) ? "Firefox" : /Chrome/.test(u) ? "Chrome" : /Safari/.test(u) ? "Safari" : "браузер";
     return os + " · " + br + " · " + Math.min(screen.width, screen.height) + "×" + Math.max(screen.width, screen.height); };
   const api = async (body) => { try { return (await sealedPost({ ...body, fp: await fp(), dev: dev() })).j; } catch { return { ok: false, error: "err" }; } };
+  ACC.call = api; ACC.token = () => st.token; ACC.login = () => openAuth("login"); ACC.open = () => openAccount();
   const W = $("#axw"), A = $("#authx"), C = $("#accx");
   let busy = false;
   // переход: клинья падают сверху в 3D, закрывают экран — и открывается страница
@@ -1266,6 +1276,8 @@ function account(){
           <div id="secBox"></div><p id="secMsg" style="color:var(--or);min-height:1.3em;margin:8px 0 0;font-size:13px"></p></div>
         <div class="acc-card"><h3>Входы в аккаунт</h3>${(me.sessions || []).map((x) => `<div class="acc-sess"><div>${H(x.country || "—")} · <code>${H(x.ip)}</code>${x.current ? ' <span class="tag">● это устройство</span>' : ""}<small>${H(x.dev || "")} · ${tm(x.last_seen)}${x.remember ? " · запомнен" : ""}</small></div>${x.current ? "" : `<button type="button" class="acc-btn red" data-kill="${x.id}">Выкинуть</button>`}</div>`).join("")}
           <button type="button" class="acc-btn red" data-kill="all" style="margin-top:14px">Выкинуть всех, кроме меня</button></div>
+        ${m ? '<div class="acc-card full"><h3>🪪 Документы</h3><div id="accDocs" style="color:var(--dim)">Загрузка…</div></div>' : ""}
+        ${me.check ? '<div class="acc-card full"><h3>🔎 Проверка удостоверения</h3><div id="accChk"></div></div>' : ""}
         ${me.staff ? '<div class="acc-card full"><h3>Панель модератора</h3><div id="accMod" style="color:var(--dim)">Загрузка…</div></div>' : ""}
         ${me.owner ? '<div class="acc-card full"><h3>Админ-панель</h3><div id="accAdm" style="color:var(--dim)">Загрузка…</div></div>' : ""}
       </div>`;
@@ -1273,6 +1285,8 @@ function account(){
     requestAnimationFrame(() => C.querySelectorAll(".acc-bar i").forEach((i) => i.style.width = i.style.getPropertyValue("--w")));
     $("#accOut").onclick = async () => { await api({ type: "acc_logout", token: st.token }); try { localStorage.removeItem("rdx_tok"); sessionStorage.removeItem("rdx_tok"); } catch {} st.token = ""; slots(false); closePage(C); };
     C.querySelectorAll("[data-kill]").forEach((b) => b.onclick = async () => { b.disabled = true; await api({ type: "acc_kill", token: st.token, id: b.dataset.kill === "all" ? "all" : Number(b.dataset.kill) }); openAccount(); });
+    if (m) docsPanel(me);
+    if (me.check) checkPanel(me.check);
     if (me.staff) modPanel();
     if (me.owner) admin();
     // безопасность: почта, Google Authenticator
@@ -1317,10 +1331,86 @@ function account(){
   const KIND_N = { apply: "Заявка в сквад", appeal: "Обжалование бана", help: "Сообщение командирам", leave: "Выход из сквада" };
   const ST_N = { new: "новая", reply: "есть ответ", ok: "одобрена", no: "отклонена", closed: "в составе", left: "отпущен", stay: "оставлен" };
   const DEC_N = { apply: { ok: "✅ Принять", no: "❌ Отклонить", close: "🔒 Закрыть заявку — в состав" }, appeal: { ok: "✅ Снять бан", no: "❌ Оставить бан" }, help: { ok: "✅ Прочитано", no: "❌ Отклонить" }, leave: { left: "✅ Отпустить", stay: "❌ Оставить" } };
-  const F_N = { nick: "Ник", tg: "Telegram", age: "Возраст", tz: "Пояс", platform: "Платформа", exp: "Опыт", weapon: "Любимое оружие", dept: "Отдел", reason: "За что бан", text: "Сообщение", from: "От" };
+  const F_N = { nick: "Ник", tg: "Telegram", age: "Возраст", tz: "Пояс", platform: "Платформа", exp: "Опыт", weapon: "Любимое оружие", dept: "Отдел", games: "Игры", reason: "За что бан", text: "Сообщение", from: "От" };
   const fLabel = (a, k) => k === "why" ? (a.kind === "appeal" ? "Почему снять" : "Почему RDX") : F_N[k];
   const OPEN = (a) => a.can.length > 0 || a.talk;
   const MA = [["warn", "Варн", ""], ["kick", "Кик", "red"], ["ban", "Бан", "red"], ["fire", "Уволить", "red"]];
+  // ===== документы: удостоверение личности, паспорт, лицензия (коды видит только хозяин аккаунта) =====
+  const dday = (x) => { const d = new Date(x); return isNaN(+d) ? "—" : d.toLocaleDateString("ru-RU"); };
+  const IMG_OK = /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/;
+  async function docsPanel(me){
+    const box = $("#accDocs"); if (!box) return;
+    const r = await api({ type: "acc_docs", token: st.token });
+    if (!r.ok) { box.textContent = "Не удалось загрузить документы."; return; }
+    const bot = String(me.security?.bot || CFG.bot).replace(/[^A-Za-z0-9_]/g, "");
+    const toBot = `<a class="acc-btn or" style="display:inline-block;margin-top:12px" href="https://t.me/${H(bot)}" target="_blank" rel="noopener">Открыть бота RDX</a>`;
+    const d = r.docs;
+    if (!d) { box.innerHTML = `<p style="margin:0;color:var(--muted)">Документов ещё нет. Оформи их в боте RDX: кнопка «🪪 Получить документы» — там придумаешь имя для документов.</p>${toBot}`; return; }
+    if (d.revoked) { box.innerHTML = `<p style="margin:0;color:#ff8a7a">⛔ Документы аннулированы создателем. Напиши командирам в боте RDX: «🆘 Написать командирам».</p>${toBot}`; return; }
+    if (d.stale) { box.innerHTML = `<p style="margin:0;color:var(--muted)">Документы выданы до твоего вступления в состав — оформи новые в боте RDX: «🪪 Получить документы» → «🔄 Переоформить».</p>${toBot}`; return; }
+    if (!d.usable) { box.innerHTML = `<p style="margin:0;color:var(--muted)">⏳ Документы на имя «${H(d.name)}» оформляются — обнови страницу через минуту.</p>`; return; }
+    const codes = d.list.map((x) => String(x.code || ""));
+    box.innerHTML = `<div class="acc-row"><span>Имя на документах</span><b>${H(d.name)}</b></div>
+      <div class="acc-row"><span>Выданы</span><b>${H(dday(d.issued))}</b></div>
+      <div class="acc-row"><span>Переоформить (в боте RDX)</span><b>${d.next ? "с " + H(dday(d.next)) : "можно сейчас"}</b></div>
+      ${d.list.map((x, i) => `<div class="mod-talk" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><b>${H(x.title)}</b><span class="mono" style="color:var(--muted)">№ ${H(x.num)}</span></div>
+        <div class="acc-row"><span>Код</span><b><code data-dcode="${i}">••••-••••</code> <button type="button" class="acc-btn" data-dshow="${i}">Показать</button></b></div>
+        <p style="margin:6px 0;color:var(--dim);font-size:13px">👁 ${H(x.who)}</p>
+        <div class="mod-acts"><button type="button" class="acc-btn or" data-dimg="${H(x.k)}">Открыть документ</button> <button type="button" class="acc-btn" data-dsend="${H(x.k)}">Прислать в бот RDX</button></div></div>`).join("")}
+      <p id="docMsg" style="color:var(--or);min-height:1.4em;margin:10px 0 0"></p><div id="docImg"></div>
+      <p style="margin:8px 0 0;color:var(--dim);font-size:13px">Код увидел не тот человек? Напиши командирам в боте RDX — создатель переоформит документы.</p>`;
+    const msg = (t) => { $("#docMsg").textContent = t; };
+    box.querySelectorAll("[data-dshow]").forEach((b) => b.onclick = () => {
+      const c = box.querySelector(`[data-dcode="${Number(b.dataset.dshow)}"]`); if (!c) return;
+      const on = b.textContent === "Показать"; c.textContent = on ? codes[Number(b.dataset.dshow)] : "••••-••••"; b.textContent = on ? "Скрыть" : "Показать";
+    });
+    box.querySelectorAll("[data-dimg]").forEach((b) => b.onclick = async () => {
+      b.disabled = true; msg("Загружаю документ…");
+      const q = await api({ type: "acc_doc_img", token: st.token, doc: b.dataset.dimg });
+      b.disabled = false;
+      if (!q.ok || !IMG_OK.test(String(q.img || ""))) return msg(q.text || "Не получилось загрузить документ.");
+      msg(""); const im = document.createElement("img"); im.src = q.img; im.alt = "Документ RDX"; im.style.cssText = "width:100%;height:auto;border-radius:14px;margin-top:10px;display:block";
+      $("#docImg").replaceChildren(im);
+    });
+    box.querySelectorAll("[data-dsend]").forEach((b) => b.onclick = async () => {
+      b.disabled = true; const q = await api({ type: "acc_doc_send", token: st.token, doc: b.dataset.dsend }); b.disabled = false;
+      msg(String(q.text || (q.ok ? "Отправлено в бот RDX." : "Не получилось.")));
+    });
+  }
+  // ===== проверка удостоверения: с 6-го звания; полная (с кодом паспорта) — модераторы =====
+  const CHK_ERR = { forbidden: "Нет прав на эту проверку.", locked: "Слишком много неудачных проверок — проверки закрыты на час.", rate: "Слишком часто — попробуй позже.",
+    format: "Коды введены неверно. Формат: ID-XXXX-XXXX, LC-XXXX-XXXX, паспорт PS-XXXX-XXXX-XXXX.", nf: "Коды не подходят.", invalid: "Документы недействительны: аннулированы или боец не в составе.",
+    rank: "Этого бойца проверить нельзя: для проверки нужно быть на 2 звания выше, для полной — выше по званию.", bot: "Проверка на робота не прошла — попробуй ещё раз.", session: "Войди в аккаунт заново." };
+  function checkPanel(level){
+    const box = $("#accChk"); if (!box) return;
+    box.innerHTML = `<p style="margin:0 0 10px;color:var(--muted)">Попроси у бойца код удостоверения и код лицензии. Проверить можно бойца на 2 звания ниже тебя. Боец получит уведомление о проверке.</p>
+      ${level >= 2 ? `<div class="chips" style="margin-bottom:10px"><label class="chip"><input type="radio" name="chkMode" value="0" checked><span>Проверка</span></label><label class="chip"><input type="radio" name="chkMode" value="1"><span>Полная проверка</span></label></div>` : ""}
+      <div class="acc-sec"><input id="chkId" maxlength="20" placeholder="Код удостоверения (ID-…)" autocomplete="off" spellcheck="false"></div>
+      <div class="acc-sec"><input id="chkLic" maxlength="20" placeholder="Код лицензии (LC-…)" autocomplete="off" spellcheck="false"></div>
+      <div class="acc-sec" id="chkPassRow" hidden><input id="chkPass" maxlength="24" placeholder="Код паспорта (PS-…)" autocomplete="off" spellcheck="false"></div>
+      <button type="button" class="acc-btn or" id="chkGo">Проверить по базам</button><p id="chkMsg" style="color:var(--or);min-height:1.4em"></p><div id="chkRes"></div>`;
+    const full = () => level >= 2 && box.querySelector('input[name="chkMode"]:checked')?.value === "1";
+    box.querySelectorAll('input[name="chkMode"]').forEach((x) => x.onchange = () => { $("#chkPassRow").hidden = !full(); });
+    $("#chkGo").onclick = async () => {
+      const go = $("#chkGo"), msg = $("#chkMsg"), res = $("#chkRes");
+      go.disabled = true; msg.textContent = "Проверяю по базам…"; res.innerHTML = "";
+      const f = full();
+      const q = await api({ type: "acc_check", token: st.token, full: f, id_code: $("#chkId").value, lic_code: $("#chkLic").value, pass_code: f ? $("#chkPass").value : "" });
+      go.disabled = false;
+      if (!q.ok || !q.res) { msg.textContent = (CHK_ERR[q.error] || "Не получилось проверить.") + (q.error === "nf" && Number.isFinite(q.left) ? " Осталось попыток в этот час: " + q.left + "." : ""); return; }
+      msg.textContent = "";
+      const x = q.res, row = (k, v) => `<div class="acc-row"><span>${H(k)}</span><b>${H(v)}</b></div>`;
+      const HI = { rank_up: "⬆️", rank_down: "⬇️", chance: "🎯", full: "🏅", unban: "✅", docs: "🪪", apply: "📝" };
+      res.innerHTML = `<div class="mod-talk"><b>✅ Документы действительны</b>
+        ${row("Имя на документах", x.name)}${row("Ник в клане", x.nick || "—")}${row("Звание", x.rank)}${row("Раздел", x.dept)}${row("Класс", x.cls)}
+        ${x.type ? row("Тип класса", x.type) : ""}${x.weapon ? row("Класс орудия", x.weapon) : ""}${row("Игры", (x.games || []).join(" · ") || "—")}${row("Активные варны", x.warnsActive + " / 5")}
+        ${x.full ? row("Telegram", x.username ? "@" + x.username : "—") + row("Telegram ID", x.uid) + row("В составе с", dday(x.joined)) + row("Шанс на повышение", x.chance + "%")
+          + row("Документы", "версия " + x.docs.ver + " · выданы " + dday(x.docs.issued)) : ""}
+        ${x.full && x.app ? `<h3 style="margin:14px 0 6px">Заявка #${H(x.app.id)} · ${H(dday(x.app.at))}</h3>${row("Возраст", x.app.age || "—")}${row("Пояс", x.app.tz || "—")}${row("Платформа", x.app.platform || "—")}${row("Опыт", x.app.exp || "—")}${row("Почему RDX", x.app.why || "—")}` : ""}
+        <h3 style="margin:14px 0 6px">Варны${x.full ? " (все)" : ""}</h3>${(x.warns || []).map((w) => `<div class="acc-row"><span>${H(dday(w.at))} → ${H(dday(w.until))}</span><b>${H(w.reason || "без причины")}</b></div>`).join("") || '<p style="margin:0;color:var(--dim)">Нет</p>'}
+        <h3 style="margin:14px 0 6px">${x.full ? "История" : "История повышений"}</h3><ul class="acc-hist">${(x.history || []).map((h) => `<li><time>${H(tm(h.at))}</time><span>${HI[h.kind] || "•"} ${H(h.text)}</span></li>`).join("") || '<li><span style="color:var(--dim)">Пусто</span></li>'}</ul></div>`;
+    };
+  }
   async function modPanel(){
     const box = $("#accMod"); if (!box) return;
     const r = await api({ type: "acc_mod", token: st.token });
@@ -1949,7 +2039,6 @@ function form(){
     editCode = code;
     $("#editBar").hidden = !code; if (code) $("#eNum").textContent = id;
     f.querySelector('[data-i18n="f.send"]').textContent = I18N[lang][code ? "f.save" : "f.send"];
-    $("#a_tg").disabled = !!code;
   };
   $("#eCancel").addEventListener("click", () => { setMode(null); f.reset(); });
   const wCustom = $("#a_wpn"), wRadios = () => [...f.querySelectorAll('input[name="weapon"]')];
@@ -1958,17 +2047,20 @@ function form(){
   f.addEventListener("submit", async e => {
     e.preventDefault(); err.textContent = "";
     const d = Object.fromEntries(new FormData(f).entries()), t = I18N[lang];
-    d.tg = String(d.tg || $("#a_tg").value || "").trim().replace(/^@/, "").replace(/^https?:\/\/t\.me\//, "");
-    if (!d.nick?.trim() || !d.tg || !d.why?.trim()) { err.textContent = t["f.req"]; shake(); return; }
+    d.games = [...f.querySelectorAll('input[name="games"]:checked')].map((x) => x.value).join("|");
+    if (!d.nick?.trim() || !d.why?.trim()) { err.textContent = t["f.req"]; shake(); return; }
     if (String(d.weapon_custom || "").trim()) d.weapon = String(d.weapon_custom).trim().slice(0, 40);
     delete d.weapon_custom;
     if (!d.weapon) { err.textContent = t["f.wreq"]; shake(); return; }
     if (!["Экономика", "Штурм", "Наука"].includes(d.dept)) { err.textContent = t["f.dreq"]; shake(); return; }
-    if (!editCode && !/^[A-Za-z0-9_]{5,32}$/.test(d.tg)) { err.textContent = t["f.tgbad"]; return; }
+    if (!d.games) { err.textContent = t["f.greq"]; shake(); return; }
+    if (!editCode && !ACC.token()) { err.textContent = t["f.login"]; shake(); ACC.login?.(); return; }
     btn.classList.add("loading"); btn.disabled = true;
     try {
-      const { r, j } = await api(editCode ? { type: "edit", code: editCode, lang, ...d } : { type: "apply", lang, ...d });
-      if (r.status === 429) throw new Error("rate");
+      const { r, j } = editCode ? await api({ type: "edit", code: editCode, lang, ...d }) : { r: { ok: true, status: 200 }, j: await ACC.call({ type: "acc_apply", token: ACC.token(), lang, ...d }) };
+      if (r.status === 429 || j.error === "rate") throw new Error("rate");
+      if (j.error === "session") { ACC.login?.(); throw new Error("login"); }
+      if (["email", "member", "open", "owner"].includes(j.error)) throw new Error(j.error);
       if (j.error === "locked") throw new Error("locked");
       if (!r.ok || !j.ok) throw new Error("fail");
       if (editCode) { err.style.color = "var(--or2)"; err.textContent = t["f.saved"]; setTimeout(() => { err.style.color = ""; }, 4000); const bb = btn.getBoundingClientRect(); burstAt(bb.left + bb.width / 2, bb.top); return; }
@@ -1976,7 +2068,7 @@ function form(){
       try { localStorage.setItem("rdx_app_code", j.code); } catch (x) {}
       f.classList.add("sent");
       const b = btn.getBoundingClientRect(); burstAt(b.left + b.width / 2, b.top);
-    } catch (x) { err.textContent = x.message === "rate" ? t["f.rate"] : x.message === "locked" ? t["f.locked"] : t["f.fail"]; }
+    } catch (x) { err.textContent = x.message === "rate" ? t["f.rate"] : x.message === "locked" ? t["f.locked"] : ["login", "email", "member", "open", "owner"].includes(x.message) ? t["f." + x.message] : t["f.fail"]; }
     finally { btn.classList.remove("loading"); btn.disabled = false; }
   });
   $("#tCopy").addEventListener("click", async () => {
@@ -1996,7 +2088,10 @@ function form(){
       if (!j.ok) throw new Error("code");
       if (!j.editable) throw new Error("locked");
       f.classList.remove("sent"); f.reset();
+      const gs = String(j.data?.games || "").split("|");
+      f.querySelectorAll('input[name="games"]').forEach((x) => { x.checked = gs.includes(x.value); });
       for (const [k, v] of Object.entries(j.data || {})) {
+        if (k === "games") continue;
         const el = f.elements[k]; if (!el || v == null) continue;
         if (el instanceof RadioNodeList) { for (const o of el) o.checked = o.value === v; } else el.value = v;
       }
