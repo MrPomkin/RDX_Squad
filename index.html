@@ -494,6 +494,31 @@ footer{position:relative}
 .acc-sec{display:flex;gap:8px;margin:10px 0}
 .acc-sec input{flex:1;min-width:0;background:#16181b;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
 .acc-row b .acc-btn{margin-left:6px}
+/* вкладки аккаунта: переключатель с перетекающей подсветкой */
+.acc-tabs{position:relative;display:flex;gap:4px;margin-top:20px;padding:5px;border:1px solid var(--line);border-radius:16px;background:#111215;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.acc-tabs::-webkit-scrollbar{display:none}
+.acc-tab{position:relative;z-index:1;flex:1 1 0;min-width:max-content;border:0;background:none;color:var(--muted);font:700 13px var(--body);letter-spacing:.01em;padding:12px 16px;border-radius:12px;cursor:pointer;white-space:nowrap;transition:color .35s,transform .2s}
+.acc-tab:hover{color:var(--ink)}
+.acc-tab:active{transform:scale(.96)}
+.acc-tab:focus-visible{outline:2px solid var(--or2);outline-offset:-2px}
+.acc-tab[aria-selected="true"]{color:#141414}
+.acc-ind{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:12px;pointer-events:none;overflow:hidden;
+  background:linear-gradient(135deg,#ffb347,var(--or) 55%,var(--or3));box-shadow:0 6px 24px rgba(255,122,26,.45),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .55s cubic-bezier(.2,.9,.25,1.18),width .55s cubic-bezier(.2,.9,.25,1.18)}
+.acc-ind::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);background-size:220% 100%;animation:accShine 3.2s ease-in-out infinite}
+.acc-ind.bump{animation:accBump .55s cubic-bezier(.2,.9,.25,1.2)}
+@keyframes accShine{0%{background-position:130% 0}55%,100%{background-position:-130% 0}}
+@keyframes accBump{0%{filter:brightness(1)}40%{filter:brightness(1.35)}100%{filter:brightness(1)}}
+.acc-pane[hidden]{display:none}
+.acc-pane.in-r{animation:accInR .5s cubic-bezier(.2,.8,.2,1) both}
+.acc-pane.in-l{animation:accInL .5s cubic-bezier(.2,.8,.2,1) both}
+.acc-pane.in-r .acc-card,.acc-pane.in-l .acc-card{animation:accCard .55s cubic-bezier(.2,.8,.2,1) both}
+.acc-pane .acc-card:nth-child(2){animation-delay:.06s}.acc-pane .acc-card:nth-child(3){animation-delay:.12s}.acc-pane .acc-card:nth-child(4){animation-delay:.18s}
+@keyframes accInR{from{opacity:0;transform:translateX(34px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes accInL{from{opacity:0;transform:translateX(-34px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes accCard{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media (max-width:560px){.acc-tab{padding:11px 13px;font-size:12px}.acc-tabs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}}
+@media (prefers-reduced-motion:reduce){.acc-ind,.acc-tab{transition:none!important}.acc-ind::after,.acc-ind.bump,.acc-pane.in-r,.acc-pane.in-l,.acc-pane .acc-card{animation:none!important}}
 @media (prefers-reduced-motion:reduce){#axw{display:none}}
 /* секции «наезжают» при прокрутке */
 .curtain>.wrap{transform-origin:50% 30%;will-change:transform,opacity}
@@ -1251,15 +1276,51 @@ function account(){
   }
   const tm = (x) => { const d = new Date(x); return d.toLocaleDateString(lang === "en" ? "en-GB" : "ru-RU", { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }); };
   const H = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  // вкладки аккаунта: подсветка перетекает к нажатой кнопке, раздел въезжает с той стороны, куда переключили
+  let accPlace = null;
+  function accTabs(TABS){
+    const bar = $("#accTabs"), ind = bar.querySelector(".acc-ind"), order = TABS.map(([k]) => k);
+    const place = (anim) => {
+      const b = bar.querySelector(`.acc-tab[data-tab="${accTab}"]`); if (!b) return;
+      if (!anim) ind.style.transition = "none";
+      ind.style.width = b.offsetWidth + "px"; ind.style.transform = `translateX(${b.offsetLeft}px)`;
+      if (!anim) { void ind.offsetWidth; ind.style.transition = ""; }
+      const to = b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2;
+      bar.scrollTo({ left: Math.max(0, to), behavior: anim ? "smooth" : "auto" });
+    };
+    const show = (k, first) => {
+      const dir = order.indexOf(k) >= order.indexOf(accTab) ? "in-r" : "in-l";
+      accTab = k;
+      bar.querySelectorAll(".acc-tab").forEach((b) => { const on = b.dataset.tab === k; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
+      C.querySelectorAll(".acc-pane").forEach((p) => { const on = p.dataset.pane === k; p.hidden = !on; p.classList.remove("in-r", "in-l"); if (on) { void p.offsetWidth; p.classList.add(first ? "in-r" : dir); } });
+      if (!first) { ind.classList.remove("bump"); void ind.offsetWidth; ind.classList.add("bump"); }
+      place(!first);
+    };
+    bar.onclick = (e) => { const b = e.target.closest(".acc-tab"); if (b && b.dataset.tab !== accTab) show(b.dataset.tab, false); };
+    bar.onkeydown = (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const i = order.indexOf(accTab), k = order[(i + (e.key === "ArrowRight" ? 1 : order.length - 1)) % order.length];
+      e.preventDefault(); show(k, false); bar.querySelector(`.acc-tab[data-tab="${k}"]`)?.focus();
+    };
+    show(accTab, true);
+    requestAnimationFrame(() => place(false));
+    document.fonts?.ready?.then(() => place(false));
+    accPlace = () => place(false);
+  }
+  addEventListener("resize", () => { if (accPlace && $("#accTabs")) accPlace(); });
+  let accTab = "home";   // открытая вкладка аккаунта (не сбрасывается, когда страница аккаунта перерисовывается после действия)
   async function openAccount(){
     const r = await api({ type: "acc_me", token: st.token });
     if (!r.ok) { try { localStorage.removeItem("rdx_tok"); sessionStorage.removeItem("rdx_tok"); } catch {} st.token = ""; slots(false); return openAuth("login"); }
     const me = r.me, m = me.member;
-    const ICON = { rank_up: "⬆️", rank_down: "⬇️", warn: "⚠️", login: "🔐", security: "🛡", dept: "🗂", weapon: "🔫", chance: "🎯", kick: "👢", fire: "📄" };
+    const ICON = { rank_up: "⬆️", rank_down: "⬇️", warn: "⚠️", login: "🔐", security: "🛡", dept: "🗂", weapon: "🔫", chance: "🎯", kick: "👢", fire: "📄", docs: "🪪", games: "🎮", apply: "📝", unban: "✅", full: "🏅" };
+    const TABS = [["home", "👤 Аккаунт"], ...(me.staff ? [["mod", "🛡 Панель модератора"]] : []), ...(me.owner ? [["adm", "👑 Панель админа"]] : []), ...(m || me.check ? [["docs", "🪪 Документы"]] : []), ["sec", "🔐 Безопасность"]];
+    if (!TABS.some(([k]) => k === accTab)) accTab = "home";
     $("#accBody").innerHTML = `
       <div class="acc-top"><div><div class="mono" style="color:var(--or);letter-spacing:.14em;font-size:12px">RDX · ACCOUNT</div><h2 class="ax-h" style="margin:8px 0 0">${H(m?.nick || me.name || me.username)}</h2><div style="color:var(--muted)">@${H(me.username)}${me.owner ? " · 👑 создатель" : me.staff ? " · 🛡 модератор" : ""}</div></div>
         <button type="button" class="acc-btn red" id="accOut">Выйти</button></div>
-      <div class="acc-grid">
+      <div class="acc-tabs" id="accTabs" role="tablist" aria-label="Разделы аккаунта"><i class="acc-ind" aria-hidden="true"></i>${TABS.map(([k, n]) => `<button type="button" role="tab" class="acc-tab" id="accT-${k}" data-tab="${k}" aria-controls="accP-${k}" aria-selected="${k === accTab}" tabindex="${k === accTab ? 0 : -1}">${n}</button>`).join("")}</div>
+      <div class="acc-pane" id="accP-home" data-pane="home" role="tabpanel" aria-labelledby="accT-home"><div class="acc-grid">
         ${m ? `<div class="acc-card"><h3>Звание</h3><div class="acc-rank">${H(m.rankName)}</div><div style="color:var(--dim);font:600 12px var(--mono);margin-top:6px">${me.owner ? "выше всех званий" : m.rank + " / " + m.top}</div>
           ${m.next ? `<div class="acc-bar"><i style="--w:${m.chance}%"></i></div><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>Шанс на повышение до «${H(m.next)}»</span><b style="color:var(--ink)">${m.chance}%</b></div>` : ""}</div>
         <div class="acc-card"><h3>Служба</h3>
@@ -1267,7 +1328,9 @@ function account(){
           ${m.type ? `<div class="acc-row"><span>Тип класса</span><b>${H(m.type)}</b></div>` : ""}${m.weapon ? `<div class="acc-row"><span>Класс орудия</span><b>${H(m.weapon)}</b></div>` : ""}
           <div class="acc-row"><span>Варны</span><b>${me.warns} / 5</b></div><div class="acc-row"><span>В составе с</span><b>${H(new Date(m.joined).toLocaleDateString("ru-RU"))}</b></div></div>`
         : `<div class="acc-card full"><h3>Статус</h3><p style="margin:0;color:var(--muted)">Ты пока не в составе RDX. Подай заявку на сайте или в боте — после принятия здесь появятся звание, раздел и класс.</p></div>`}
-        <div class="acc-card"><h3>История</h3><ul class="acc-hist">${(me.history || []).map((h) => `<li><time>${tm(h.created_at)}</time><span>${ICON[h.kind] || "•"} ${H(h.text)}</span></li>`).join("") || '<li><span style="color:var(--dim)">Пока пусто</span></li>'}</ul></div>
+        <div class="acc-card full"><h3>История</h3><ul class="acc-hist">${(me.history || []).map((h) => `<li><time>${tm(h.created_at)}</time><span>${ICON[h.kind] || "•"} ${H(h.text)}</span></li>`).join("") || '<li><span style="color:var(--dim)">Пока пусто</span></li>'}</ul></div>
+      </div></div>
+      <div class="acc-pane" id="accP-sec" data-pane="sec" role="tabpanel" aria-labelledby="accT-sec"><div class="acc-grid">
         <div class="acc-card"><h3>Безопасность</h3>
           <div class="acc-row"><span>Почта</span><b>${me.security?.email ? H(me.security.email) + ' <button type="button" class="acc-btn" data-sec="mdel">Отвязать</button>' : '<span style="color:var(--dim)">не привязана</span>'}</b></div>
           ${me.security?.email ? "" : `<div class="acc-sec" id="secMail"><input type="email" placeholder="почта" id="secMailIn"><button type="button" class="acc-btn or" data-sec="msend">Код на почту</button></div>`}
@@ -1276,12 +1339,16 @@ function account(){
           <div id="secBox"></div><p id="secMsg" style="color:var(--or);min-height:1.3em;margin:8px 0 0;font-size:13px"></p></div>
         <div class="acc-card"><h3>Входы в аккаунт</h3>${(me.sessions || []).map((x) => `<div class="acc-sess"><div>${H(x.country || "—")} · <code>${H(x.ip)}</code>${x.current ? ' <span class="tag">● это устройство</span>' : ""}<small>${H(x.dev || "")} · ${tm(x.last_seen)}${x.remember ? " · запомнен" : ""}</small></div>${x.current ? "" : `<button type="button" class="acc-btn red" data-kill="${x.id}">Выкинуть</button>`}</div>`).join("")}
           <button type="button" class="acc-btn red" data-kill="all" style="margin-top:14px">Выкинуть всех, кроме меня</button></div>
+      </div></div>
+      ${m || me.check ? `<div class="acc-pane" id="accP-docs" data-pane="docs" role="tabpanel" aria-labelledby="accT-docs"><div class="acc-grid">
         ${m ? '<div class="acc-card full"><h3>🪪 Документы</h3><div id="accDocs" style="color:var(--dim)">Загрузка…</div></div>' : ""}
         ${me.check ? '<div class="acc-card full"><h3>🔎 Проверка удостоверения</h3><div id="accChk"></div></div>' : ""}
-        ${me.staff ? '<div class="acc-card full"><h3>Панель модератора</h3><div id="accMod" style="color:var(--dim)">Загрузка…</div></div>' : ""}
-        ${me.owner ? '<div class="acc-card full"><h3>Админ-панель</h3><div id="accAdm" style="color:var(--dim)">Загрузка…</div></div>' : ""}
-      </div>`;
+      </div></div>` : ""}
+      ${me.staff ? '<div class="acc-pane" id="accP-mod" data-pane="mod" role="tabpanel" aria-labelledby="accT-mod"><div class="acc-grid"><div class="acc-card full"><h3>Панель модератора</h3><div id="accMod" style="color:var(--dim)">Загрузка…</div></div></div></div>' : ""}
+      ${me.owner ? '<div class="acc-pane" id="accP-adm" data-pane="adm" role="tabpanel" aria-labelledby="accT-adm"><div class="acc-grid"><div class="acc-card full"><h3>Панель админа</h3><div id="accAdm" style="color:var(--dim)">Загрузка…</div></div></div></div>' : ""}`;
+    accTabs(TABS);
     if (C.hidden) await openPage(C);
+    accPlace?.();   // окно уже видно — подсветку ставим по настоящим размерам кнопок
     requestAnimationFrame(() => C.querySelectorAll(".acc-bar i").forEach((i) => i.style.width = i.style.getPropertyValue("--w")));
     $("#accOut").onclick = async () => { await api({ type: "acc_logout", token: st.token }); try { localStorage.removeItem("rdx_tok"); sessionStorage.removeItem("rdx_tok"); } catch {} st.token = ""; slots(false); closePage(C); };
     C.querySelectorAll("[data-kill]").forEach((b) => b.onclick = async () => { b.disabled = true; await api({ type: "acc_kill", token: st.token, id: b.dataset.kill === "all" ? "all" : Number(b.dataset.kill) }); openAccount(); });
