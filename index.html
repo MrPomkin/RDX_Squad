@@ -1352,6 +1352,9 @@ function account(){
     const codes = d.list.map((x) => String(x.code || ""));
     box.innerHTML = `<div class="acc-row"><span>Имя на документах</span><b>${H(d.name)}</b></div>
       <div class="acc-row"><span>Выданы</span><b>${H(dday(d.issued))}</b></div>
+      <div class="acc-row"><span>Удостоверение и паспорт</span><b${d.expired?.id ? ' style="color:#ff8a7a"' : ""}>${d.expired?.id ? "⛔ просрочены с " : "до "}${H(dday(d.exp?.id))}</b></div>
+      <div class="acc-row"><span>Лицензия</span><b${d.expired?.lic ? ' style="color:#ff8a7a"' : ""}>${d.expired?.lic ? "⛔ просрочена с " : "до "}${H(dday(d.exp?.lic))}</b></div>
+      <div class="acc-row"><span>Продлить (в боте RDX, коды те же)</span><b>${d.renew ? "можно сейчас" : "за 3 дня до окончания"}</b></div>
       <div class="acc-row"><span>Переоформить (в боте RDX)</span><b>${d.next ? "с " + H(dday(d.next)) : "можно сейчас"}</b></div>
       ${d.list.map((x, i) => `<div class="mod-talk" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><b>${H(x.title)}</b><span class="mono" style="color:var(--muted)">№ ${H(x.num)}</span></div>
         <div class="acc-row"><span>Код</span><b><code data-dcode="${i}">••••-••••</code> <button type="button" class="acc-btn" data-dshow="${i}">Показать</button></b></div>
@@ -1380,7 +1383,7 @@ function account(){
   // ===== проверка удостоверения: с 6-го звания; полная (с кодом паспорта) — модераторы =====
   const CHK_ERR = { forbidden: "Нет прав на эту проверку.", locked: "Слишком много неудачных проверок — проверки закрыты на час.", rate: "Слишком часто — попробуй позже.",
     format: "Коды введены неверно. Формат: ID-XXXX-XXXX, LC-XXXX-XXXX, паспорт PS-XXXX-XXXX-XXXX.", nf: "Коды не подходят.", invalid: "Документы недействительны: аннулированы или боец не в составе.",
-    rank: "Этого бойца проверить нельзя: для проверки нужно быть на 2 звания выше, для полной — выше по званию.", bot: "Проверка на робота не прошла — попробуй ещё раз.", session: "Войди в аккаунт заново." };
+    rank: "Этого бойца проверить нельзя: для проверки нужно быть на 2 звания выше, для полной — выше по званию.", expired: "⛔ Документ просрочен — данные не показываются. Бойцу нужно продлить документы в боте RDX.", bot: "Проверка на робота не прошла — попробуй ещё раз.", session: "Войди в аккаунт заново." };
   function checkPanel(level){
     const box = $("#accChk"); if (!box) return;
     box.innerHTML = `<p style="margin:0 0 10px;color:var(--muted)">Попроси у бойца код удостоверения и код лицензии. Проверить можно бойца на 2 звания ниже тебя. Боец получит уведомление о проверке.</p>
@@ -1397,7 +1400,9 @@ function account(){
       const f = full();
       const q = await api({ type: "acc_check", token: st.token, full: f, id_code: $("#chkId").value, lic_code: $("#chkLic").value, pass_code: f ? $("#chkPass").value : "" });
       go.disabled = false;
-      if (!q.ok || !q.res) { msg.textContent = (CHK_ERR[q.error] || "Не получилось проверить.") + (q.error === "nf" && Number.isFinite(q.left) ? " Осталось попыток в этот час: " + q.left + "." : ""); return; }
+      const EXP_N = { id: "удостоверение", pass: "паспорт", lic: "лицензия" };
+      const expT = q.error === "expired" && Array.isArray(q.exp) ? " " + q.exp.map((e) => (EXP_N[e.k] || "документ") + " — до " + dday(e.until)).join(", ") + "." : "";
+      if (!q.ok || !q.res) { msg.textContent = (CHK_ERR[q.error] || "Не получилось проверить.") + expT + (q.error === "nf" && Number.isFinite(q.left) ? " Осталось попыток в этот час: " + q.left + "." : ""); return; }
       msg.textContent = "";
       const x = q.res, row = (k, v) => `<div class="acc-row"><span>${H(k)}</span><b>${H(v)}</b></div>`;
       const HI = { rank_up: "⬆️", rank_down: "⬇️", chance: "🎯", full: "🏅", unban: "✅", docs: "🪪", apply: "📝" };
@@ -1405,7 +1410,7 @@ function account(){
         ${row("Имя на документах", x.name)}${row("Ник в клане", x.nick || "—")}${row("Звание", x.rank)}${row("Раздел", x.dept)}${row("Класс", x.cls)}
         ${x.type ? row("Тип класса", x.type) : ""}${x.weapon ? row("Класс орудия", x.weapon) : ""}${row("Игры", (x.games || []).join(" · ") || "—")}${row("Активные варны", x.warnsActive + " / 5")}
         ${x.full ? row("Telegram", x.username ? "@" + x.username : "—") + row("Telegram ID", x.uid) + row("В составе с", dday(x.joined)) + row("Шанс на повышение", x.chance + "%")
-          + row("Документы", "версия " + x.docs.ver + " · выданы " + dday(x.docs.issued)) : ""}
+          + row("Документы", "версия " + x.docs.ver + " · выданы " + dday(x.docs.issued)) + row("Срок", "удостоверение и паспорт до " + dday(x.docs.exp) + " · лицензия до " + dday(x.docs.licExp)) : ""}
         ${x.full && x.app ? `<h3 style="margin:14px 0 6px">Заявка #${H(x.app.id)} · ${H(dday(x.app.at))}</h3>${row("Возраст", x.app.age || "—")}${row("Пояс", x.app.tz || "—")}${row("Платформа", x.app.platform || "—")}${row("Опыт", x.app.exp || "—")}${row("Почему RDX", x.app.why || "—")}` : ""}
         <h3 style="margin:14px 0 6px">Варны${x.full ? " (все)" : ""}</h3>${(x.warns || []).map((w) => `<div class="acc-row"><span>${H(dday(w.at))} → ${H(dday(w.until))}</span><b>${H(w.reason || "без причины")}</b></div>`).join("") || '<p style="margin:0;color:var(--dim)">Нет</p>'}
         <h3 style="margin:14px 0 6px">${x.full ? "История" : "История повышений"}</h3><ul class="acc-hist">${(x.history || []).map((h) => `<li><time>${H(tm(h.at))}</time><span>${HI[h.kind] || "•"} ${H(h.text)}</span></li>`).join("") || '<li><span style="color:var(--dim)">Пусто</span></li>'}</ul></div>`;
