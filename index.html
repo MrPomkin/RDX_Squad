@@ -19,7 +19,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>
 /* масштаб под экран: большие и ультраширокие мониторы — крупнее, узкие телефоны — чуть мельче */
-(function(){var r=document.documentElement;function fit(){var w=innerWidth,h=innerHeight,z=1;if(w>=1500)z=Math.min(w/1440,h/860);else if(w<360)z=w/360;z=Math.max(.85,Math.min(2.6,z));r.style.setProperty("--fit",z.toFixed(3))}fit();addEventListener("resize",fit)})();
+/* оптимизированный режим: выбор человека из меню важнее; иначе включается сам на старых телефонах */
+(function(){var r=document.documentElement,s=null;try{s=localStorage.getItem("rdx_lite")}catch(e){}
+var u=navigator.userAgent,mob=/Android|iPhone|iPad|iPod|Mobile/i.test(u)||(navigator.maxTouchPoints>1&&/Macintosh/.test(u)),a=/Android (\d+)/.exec(u),i=/OS (\d+)_\d+(_\d+)? like Mac OS X/.exec(u),old=false;
+if(mob){if((navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4)old=true;if(a&&+a[1]<=12)old=true;if(i&&+i[1]<=16)old=true}
+window.RDX_LITE=s==="1"||(s!=="0"&&old);window.RDX_LITE_AUTO=s==null;window.RDX_MOB=mob;if(window.RDX_LITE)r.classList.add("lite")})();
+(function(){var r=document.documentElement;function fit(){var w=innerWidth,h=innerHeight,z=1;if(w>=1500)z=Math.min(w/1440,h/860);else if(w<360)z=w/360;z=Math.max(.85,Math.min(2.6,z));r.style.setProperty("--fit",z.toFixed(3));window.RDX_FIT=parseFloat(z.toFixed(3))}fit();addEventListener("resize",fit)})();
 </script>
 <style>
 :root{
@@ -203,7 +208,7 @@ section{position:relative;padding:120px 0}
 .card.wide{grid-column:span 8}
 .card.tall{grid-row:span 2}
 .card .tag{position:absolute;top:22px;right:22px;font:600 11px/1 var(--mono);color:var(--dim);letter-spacing:.14em}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
 .stat b{display:block;font:900 clamp(34px,4.6vw,58px)/1 var(--display);color:var(--ink)}
 .stat span{font-size:13px;color:var(--muted)}
 .manifest{font:500 clamp(20px,2.3vw,28px)/1.35 var(--display);letter-spacing:-.01em;margin:16px 0 0}
@@ -230,6 +235,10 @@ section{position:relative;padding:120px 0}
 .gal.drag{cursor:grabbing;scroll-snap-type:none}
 .shot{position:relative;flex:none;width:clamp(260px,34vw,460px);aspect-ratio:4/5;border-radius:20px;overflow:hidden;scroll-snap-align:center;background:var(--panel);border:1px solid var(--line)}
 .shot:nth-child(even){aspect-ratio:4/4.4;align-self:end}
+.shot.wide{width:clamp(300px,58vw,760px);align-self:center}
+.shot.wide img{filter:contrast(1.03)}
+.shot img{max-width:none}   /* запас по краям для параллакса (иначе общий img{max-width:100%} его съедает) */
+@media (max-width:700px){.shot.wide{width:86vw}}
 .shot img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;transform:translateX(var(--px,0));transition:transform .2s linear,scale .8s var(--ease),filter .6s;filter:grayscale(.35) contrast(1.05)}
 .shot:hover img{scale:1.06;filter:none}
 .shot .ph{position:absolute;inset:0;display:grid;place-items:center;background:
@@ -383,6 +392,33 @@ html.lenis{scroll-behavior:auto}
 #bg3d{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;perspective:1100px}
 .o3{position:absolute;left:0;top:0;width:var(--s);height:var(--s);transform-style:preserve-3d;will-change:transform}
 .o3>.rot{position:absolute;inset:0;transform-style:preserve-3d;animation:o3spin var(--t,30s) linear infinite;animation-delay:var(--dl,0s)}
+/* анимации того, что сейчас за пределами экрана, стоят на паузе — их всё равно не видно */
+.zz,.zz *{animation-play-state:paused!important}
+.zz .drop-lines{display:none}
+/* ===== оптимизированный режим: меньше объектов и тяжёлых эффектов ===== */
+.lite #bg3d,.lite .grain{display:none}
+.lite header.nav.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(22,23,26,.96)}
+.lite .rv,.lite .wd{filter:none}
+.lite .title .row{filter:none!important;will-change:transform,opacity}
+.lite .title .ch{will-change:auto}
+.lite .t3d,.lite .fullname.t3d{text-shadow:0 .03em 0 #b8520c,0 .06em 0 #522506;will-change:auto}
+.lite .shard{filter:none}
+.lite #faller.falling .face{filter:none}
+.lite #faller .face{filter:none}
+.lite .drop-lines i:nth-child(3n),.lite .drop-lines i:nth-child(3n+1){display:none}
+.lite .title.glitch .row:first-child{animation:none}
+.lite .o3{display:none}
+/* тумблер в меню */
+.mlite{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);cursor:pointer;opacity:0;transform:translateY(20px);transition:opacity .4s .3s,transform .5s var(--ease) .3s;-webkit-tap-highlight-color:transparent}
+body.menu .mlite{opacity:1;transform:none}
+.mlite b{display:block;font:700 15px/1.25 var(--display);color:var(--ink)}
+.mlite small{display:block;margin-top:4px;font:400 12px/1.35 var(--body);color:var(--muted)}
+.mlite input{position:absolute;opacity:0;pointer-events:none}
+.mlite .sw{flex:none;position:relative;width:48px;height:28px;border-radius:99px;background:var(--panel2);border:1px solid var(--line2);transition:background .25s,border-color .25s}
+.mlite .sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:transform .3s var(--ease),background .25s}
+.mlite input:checked+.sw{background:var(--or);border-color:var(--or)}
+.mlite input:checked+.sw::after{transform:translateX(20px);background:#fff}
+.mlite input:focus-visible+.sw{outline:2px solid var(--or2);outline-offset:2px}
 @keyframes o3spin{from{transform:rotateX(var(--ax,20deg)) rotateY(0deg) rotateZ(var(--az,0deg))}to{transform:rotateX(calc(var(--ax,20deg) + 360deg)) rotateY(360deg) rotateZ(var(--az,0deg))}}
 .o3 .f{position:absolute;inset:0;border:1.5px solid rgba(255,122,26,var(--al,.32));background:linear-gradient(135deg,rgba(255,122,26,.05),rgba(255,255,255,.012));backface-visibility:visible}
 .o3.cube .f:nth-child(1){transform:translateZ(calc(var(--s)/2))}
@@ -701,6 +737,7 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
   <a href="#help" data-i18n="nav.help">Нужна помощь</a>
   <a href="#" class="tg-link or" target="_blank" rel="noopener" data-i18n="nav.bot">Открыть бота</a>
   <span class="acc-slot m"><a href="#" class="acc-open" data-mode="login">Log_In</a><a href="#" class="acc-open" data-mode="signup">Sign_In</a></span>
+  <label class="mlite"><span><b data-i18n="lite.t">Оптимизированный режим</b><small data-i18n="lite.d">Меньше эффектов — плавнее на слабых телефонах</small></span><input type="checkbox" id="liteSw" role="switch"><i class="sw"></i></label>
 </div>
 
 <!-- эмблема (используется в нескольких местах) -->
@@ -779,7 +816,6 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
           <div class="stats">
             <div class="stat"><b data-count="4" id="statMembers">0</b><span data-i18n="about.s1">бойцов в составе</span></div>
             <div class="stat"><b data-count="100" data-suffix="%">0</b><span data-i18n="about.s2">эффективность</span></div>
-            <div class="stat"><b data-count="7">0</b><span data-i18n="about.s3">дней в неделю онлайн</span></div>
           </div>
         </article>
         <article class="card tall tilt rv">
@@ -858,7 +894,7 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
         <div class="f-grid">
           <div class="fld"><input id="a_nick" name="nick" placeholder=" " required maxlength="40" autocomplete="nickname"><label for="a_nick" data-i18n="f.nick">Ник в Animal Company</label><i class="bar"></i></div>
           <div class="fld"><input id="a_age" name="age" placeholder=" " inputmode="numeric" maxlength="3"><label for="a_age" data-i18n="f.age">Возраст</label><i class="bar"></i></div>
-          <div class="fld"><select id="a_tz" name="tz"><option value="" data-i18n="f.tz0">—</option><option>UTC+2 / Калининград</option><option>UTC+3 / Москва</option><option>UTC+4…+5</option><option>UTC+6…+8</option><option>UTC+9…+12</option><option>Europe</option><option>Other</option></select><label for="a_tz" data-i18n="f.tz">Часовой пояс</label><i class="bar"></i></div>
+          <div class="fld"><select id="a_tz" name="tz"><option value="" data-i18n="f.tz0">—</option><option value="UTC+2 / Калининград" data-i18n="f.tzK">UTC+2 / Калининград</option><option value="UTC+3 / Москва" data-i18n="f.tzM">UTC+3 / Москва</option><option>UTC+4…+5</option><option>UTC+6…+8</option><option>UTC+9…+12</option><option value="Europe" data-i18n="f.tzE">Европа</option><option value="Other" data-i18n="f.tzO">Другое</option></select><label for="a_tz" data-i18n="f.tz">Часовой пояс</label><i class="bar"></i></div>
           <div class="fld full"><div class="f-legend" data-i18n="f.platform">Где играешь</div>
             <div class="chips">
               <label class="chip"><input type="radio" name="platform" value="Quest 3/3S"><span>Quest 3 / 3S</span></label>
@@ -964,15 +1000,15 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
   <section class="outro" id="outro" aria-hidden="true">
     <div class="orow back solid r3a" data-dir="-1" style="top:3%"><span>REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES</span></div>
     <div class="orow front out r3b" data-dir="1" style="top:11%"><span>ANIMAL COMPANY · VR &nbsp;·&nbsp; ANIMAL COMPANY · VR &nbsp;·&nbsp; ANIMAL COMPANY · VR</span></div>
-    <div class="orow back out" data-dir="-1" style="top:19%"><span>РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ</span></div>
+    <div class="orow back out" data-dir="-1" style="top:19%"><span data-i18n="o.1">РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ</span></div>
     <div class="orow back solid r3a" data-dir="1" style="top:27%"><span>RDX SQUAD · EST. 2026 &nbsp;·&nbsp; RDX SQUAD · EST. 2026 &nbsp;·&nbsp; RDX SQUAD · EST. 2026</span></div>
-    <div class="orow front solid r3b" data-dir="-1" style="top:35%"><span>ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ</span></div>
-    <div class="orow back out" data-dir="1" style="top:43%"><span>РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА</span></div>
-    <div class="orow back solid r3a" data-dir="-1" style="top:51%"><span>ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ</span></div>
+    <div class="orow front solid r3b" data-dir="-1" style="top:35%"><span data-i18n="o.2">ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ</span></div>
+    <div class="orow back out" data-dir="1" style="top:43%"><span data-i18n="o.3">РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА</span></div>
+    <div class="orow back solid r3a" data-dir="-1" style="top:51%"><span data-i18n="o.4">ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ</span></div>
     <div class="orow front out r3b" data-dir="1" style="top:59%"><span>ANIMAL COMPANY &nbsp;·&nbsp; ANIMAL COMPANY &nbsp;·&nbsp; ANIMAL COMPANY</span></div>
-    <div class="orow back out" data-dir="-1" style="top:67%"><span>НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА</span></div>
+    <div class="orow back out" data-dir="-1" style="top:67%"><span data-i18n="o.5">НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА</span></div>
     <div class="orow back solid r3a" data-dir="1" style="top:75%"><span>REVOLVERS · EXPLOSIVES &nbsp;·&nbsp; REVOLVERS · EXPLOSIVES &nbsp;·&nbsp; REVOLVERS · EXPLOSIVES</span></div>
-    <div class="orow front solid r3b" data-dir="-1" style="top:83%"><span>НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ</span></div>
+    <div class="orow front solid r3b" data-dir="-1" style="top:83%"><span data-i18n="o.6">НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ</span></div>
     <div class="orow back out" data-dir="1" style="top:91%"><span>RDX SQUAD &nbsp;·&nbsp; RDX SQUAD &nbsp;·&nbsp; RDX SQUAD</span></div>
     <div class="outro-tag mono">RDX · LOOP · <span id="loopN">01</span></div>
   </section>
@@ -993,7 +1029,7 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
 const CFG = {
   api: "https://esrtcgptxemaphbteokx.supabase.co/functions/v1/rdx-api",
   bot: "RDX_Squad_OfficialBot",  // @ник бота RDX (без @)
-  gallery: ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg"],   // скриншоты из Animal Company: img/gallery/1.jpg … 8.jpg
+  gallery: [{ f: "1.jpg", ar: "1300/1091" }, { f: "2.jpg", ar: "16/9" }, { f: "3.jpg", ar: "16/9" }, { f: "4.jpg", ar: "16/9" }],   // снимки в img/gallery; ar — пропорции кадра (широкие снимки — широкая карточка)
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 /* ===== второй слой шифрования поверх HTTPS: даже если трафик перехватят (кафе, чужой Wi-Fi), запросы и ответы — шифр =====
@@ -1035,12 +1071,26 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const TRAIL = { pts: [] };   // общие искры для курсора и взрывов
-const fit = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fit")) || 1;
+const fit = () => window.RDX_FIT || 1;   // масштаб берём из переменной, без пересчёта стилей на каждый кадр
+/* все записи стилей за кадр копятся и применяются разом в конце кадра; одинаковые значения не пишутся повторно */
+const WQ = [];
+function ws(el, k, v){
+  const c = el._ws || (el._ws = {});
+  if (c[k] === v) return;
+  c[k] = v; WQ.push(el, k, v);
+}
+function wflush(){
+  for (let i = 0; i < WQ.length; i += 3) {
+    const el = WQ[i], k = WQ[i + 1], v = WQ[i + 2];
+    if (k === "text") el.textContent = v; else if (k.charCodeAt(0) === 45) el.style.setProperty(k, v); else el.style[k] = v;
+  }
+  WQ.length = 0;
+}
 
 /* ===== языки ===== */
 const I18N = {
   ru: {
-    "nav.about":"Кто мы","nav.gallery":"Снимки","nav.apply":"Заявка","nav.help":"Нужна помощь","nav.bot":"Открыть бота",
+    "nav.about":"Кто мы","nav.gallery":"Снимки","nav.apply":"Заявка","nav.help":"Нужна помощь","nav.bot":"Открыть бота","o.1":"РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ","o.2":"ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ","o.3":"РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА","o.4":"ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ","o.5":"НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА","o.6":"НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ","f.tzK":"UTC+2 / Калининград","f.tzM":"UTC+3 / Москва","f.tzE":"Европа","f.tzO":"Другое","lite.t":"Оптимизированный режим","lite.d":"Меньше эффектов — плавнее на слабых телефонах","lite.on":"Включён оптимизированный режим","lite.off":"Оптимизированный режим выключен","lite.auto":"Телефон не тянет все эффекты — включён оптимизированный режим (☰ → выключить)",
     "hero.tag1":"Animal Company","hero.tag2":"Сквад","hero.tag3":"Набор открыт",
     "hero.lead":"<b>Revolvers and Explosives.</b> Мы исследуем каждый уголок Animal Company, проводим регулярные рейды и захватываем позиции других кланов.",
     "hero.apply":"Подать заявку","hero.bot":"Открыть бота","hero.scroll":"Листай",
@@ -1048,7 +1098,7 @@ const I18N = {
     "drop.label":"Свободное падение","band.b":"Набор открыт <em></em> Заявка за 2 минуты <em></em> Ответ в Telegram <em></em>",
     "about.idx":"Досье","about.h":"Кто мы","about.p":"Небольшая команда игроков, которые любят разбирать игру до винтика и играть вместе, а не каждый сам за себя.",
     "about.manifest":"Мы — <span class=\"hl\">Revolvers and Explosives</span>: револьверы и взрывчатка. Сквад <span class=\"hl\">гриферов</span>: изучаем карты и механики, грифим чужие базы, ведём рейды и захватываем позиции, а потом разбираем каждый бой. <span class=\"hl\">Взрывные</span> — потому что так мы и играем.",
-    "about.s1":"бойцов в составе","about.s2":"эффективность","about.s3":"дней в неделю онлайн",
+    "about.s1":"бойцов в составе","about.s2":"эффективность",
     "about.c2h":"Кодекс","about.c2p":"Своих не бросаем и не подводим. Проиграли — разбираем ошибки, выиграли — разбираем, что сработало.",
     "about.c3h":"Операции","about.c3p":"Совместные заходы, тренировки и ивенты внутри сквада. Расписание и сборы — в Telegram.",
     "about.c4h":"Рост","about.c4p":"Новичков учим. Звания внутри сквада получают за вклад и активность, а не за то, кто громче.",
@@ -1074,7 +1124,7 @@ const I18N = {
     "fin.tag":"Конец досье","fin.sub":"RDX Squad · Animal Company","foot.na":"Фан-сквад. Не связан с разработчиками Animal Company.","toast.copy":"Скопировано"
   },
   en: {
-    "nav.about":"Who we are","nav.gallery":"Shots","nav.apply":"Apply","nav.help":"Need help","nav.bot":"Open the bot",
+    "nav.about":"Who we are","nav.gallery":"Shots","nav.apply":"Apply","nav.help":"Need help","nav.bot":"Open the bot","o.1":"RAIDS · CAPTURE &nbsp;·&nbsp; RAIDS · CAPTURE &nbsp;·&nbsp; RAIDS · CAPTURE","o.2":"ECONOMY · ASSAULT &nbsp;·&nbsp; ECONOMY · ASSAULT &nbsp;·&nbsp; ECONOMY · ASSAULT","o.3":"REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES","o.4":"CHAIN REACTION &nbsp;·&nbsp; CHAIN REACTION &nbsp;·&nbsp; CHAIN REACTION","o.5":"SCIENCE · ECONOMY &nbsp;·&nbsp; SCIENCE · ECONOMY &nbsp;·&nbsp; SCIENCE · ECONOMY","o.6":"RECRUITING OPEN &nbsp;·&nbsp; RECRUITING OPEN &nbsp;·&nbsp; RECRUITING OPEN","f.tzK":"UTC+2 / Kaliningrad","f.tzM":"UTC+3 / Moscow","f.tzE":"Europe","f.tzO":"Other","lite.t":"Optimized mode","lite.d":"Fewer effects — smoother on weaker phones","lite.on":"Optimized mode is on","lite.off":"Optimized mode is off","lite.auto":"Your phone struggles with all the effects — optimized mode is on (☰ to turn off)",
     "hero.tag1":"Animal Company","hero.tag2":"Squad","hero.tag3":"Recruiting",
     "hero.lead":"<b>Revolvers and Explosives.</b> We explore every corner of Animal Company, run regular raids and take over the positions of other clans.",
     "hero.apply":"Apply now","hero.bot":"Open the bot","hero.scroll":"Scroll",
@@ -1082,7 +1132,7 @@ const I18N = {
     "drop.label":"Free fall","band.b":"Recruiting <em></em> Apply in 2 minutes <em></em> Reply in Telegram <em></em>",
     "about.idx":"Dossier","about.h":"Who we are","about.p":"A small team of players who love taking the game apart and playing together instead of solo.",
     "about.manifest":"We are <span class=\"hl\">Revolvers and Explosives</span>, a squad of <span class=\"hl\">griefers</span>. We study maps and mechanics, grief other bases, run raids and take positions, then break down every fight. <span class=\"hl\">Explosive</span> — because that's how we play.",
-    "about.s1":"members","about.s2":"efficiency","about.s3":"days a week online",
+    "about.s1":"members","about.s2":"efficiency",
     "about.c2h":"Code","about.c2p":"We never leave our own behind. Lost — we review the mistakes; won — we review what worked.",
     "about.c3h":"Operations","about.c3p":"Squad runs, training and internal events. Schedules live in Telegram.",
     "about.c4h":"Growth","about.c4p":"We teach newcomers. Ranks are earned by contribution and activity, not by who is loudest.",
@@ -1107,7 +1157,7 @@ const I18N = {
     "fin.tag":"End of dossier","fin.sub":"RDX Squad · Animal Company","foot.na":"Fan squad. Not affiliated with the Animal Company developers.","toast.copy":"Copied"
   },
   uk: {
-    "nav.about":"Хто ми","nav.gallery":"Знімки","nav.apply":"Заявка","nav.help":"Потрібна допомога","nav.bot":"Відкрити бота",
+    "nav.about":"Хто ми","nav.gallery":"Знімки","nav.apply":"Заявка","nav.help":"Потрібна допомога","nav.bot":"Відкрити бота","o.1":"РЕЙДИ · ЗАХОПЛЕННЯ &nbsp;·&nbsp; РЕЙДИ · ЗАХОПЛЕННЯ &nbsp;·&nbsp; РЕЙДИ · ЗАХОПЛЕННЯ","o.2":"ЕКОНОМІКА · ШТУРМ &nbsp;·&nbsp; ЕКОНОМІКА · ШТУРМ &nbsp;·&nbsp; ЕКОНОМІКА · ШТУРМ","o.3":"РЕВОЛЬВЕРИ Й ВИБУХІВКА &nbsp;·&nbsp; РЕВОЛЬВЕРИ Й ВИБУХІВКА &nbsp;·&nbsp; РЕВОЛЬВЕРИ Й ВИБУХІВКА","o.4":"ЛАНЦЮГОВА РЕАКЦІЯ &nbsp;·&nbsp; ЛАНЦЮГОВА РЕАКЦІЯ &nbsp;·&nbsp; ЛАНЦЮГОВА РЕАКЦІЯ","o.5":"НАУКА · ЕКОНОМІКА &nbsp;·&nbsp; НАУКА · ЕКОНОМІКА &nbsp;·&nbsp; НАУКА · ЕКОНОМІКА","o.6":"НАБІР ВІДКРИТО &nbsp;·&nbsp; НАБІР ВІДКРИТО &nbsp;·&nbsp; НАБІР ВІДКРИТО","f.tzK":"UTC+2 / Калінінград","f.tzM":"UTC+3 / Москва","f.tzE":"Європа","f.tzO":"Інше","lite.t":"Оптимізований режим","lite.d":"Менше ефектів — плавніше на слабких телефонах","lite.on":"Увімкнено оптимізований режим","lite.off":"Оптимізований режим вимкнено","lite.auto":"Телефон не тягне всі ефекти — увімкнено оптимізований режим (☰ → вимкнути)",
     "hero.tag1":"Animal Company","hero.tag2":"Сквад","hero.tag3":"Набір відкрито",
     "hero.lead":"<b>Revolvers and Explosives.</b> Ми досліджуємо кожен куточок Animal Company, проводимо регулярні рейди та захоплюємо позиції інших кланів.",
     "hero.apply":"Подати заявку","hero.bot":"Відкрити бота","hero.scroll":"Гортай",
@@ -1115,7 +1165,7 @@ const I18N = {
     "drop.label":"Вільне падіння","band.b":"Набір відкрито <em></em> Заявка за 2 хвилини <em></em> Відповідь у Telegram <em></em>",
     "about.idx":"Досьє","about.h":"Хто ми","about.p":"Невелика команда гравців, які люблять розбирати гру до гвинтика й грати разом.",
     "about.manifest":"Ми — <span class=\"hl\">Revolvers and Explosives</span>: револьвери й вибухівка. Сквад <span class=\"hl\">гриферів</span>: вивчаємо карти й механіки, грифимо чужі бази, ведемо рейди й захоплюємо позиції, а потім розбираємо кожен бій. <span class=\"hl\">Вибухові</span> — бо так ми й граємо.",
-    "about.s1":"бійців у складі","about.s2":"ефективність","about.s3":"днів на тиждень онлайн",
+    "about.s1":"бійців у складі","about.s2":"ефективність",
     "about.c2h":"Кодекс","about.c2p":"Своїх не кидаємо й не підводимо. Програли — розбираємо помилки, виграли — розбираємо, що спрацювало.",
     "about.c3h":"Операції","about.c3p":"Спільні заходи, тренування та івенти. Розклад — у Telegram.",
     "about.c4h":"Ріст","about.c4p":"Новачків навчаємо. Звання — за внесок і активність.",
@@ -1147,6 +1197,215 @@ let lang = (() => {
   }
   return "en";
 })();
+/* ===== перевод входа, аккаунта, панелей и ответов сервера (исходный текст — русский) ===== */
+const CYR = /[А-Яа-яЁёІіЇїЄєҐґ]/;
+const LI = () => lang === "en" ? 0 : 1;
+const LOC = () => lang === "en" ? "en-GB" : lang === "uk" ? "uk-UA" : "ru-RU";
+const TR = {
+  // окно входа
+  "Ник в Telegram (@username)": ["Telegram @username", "Нік у Telegram (@username)"],
+  "Запомнить меня на этом устройстве": ["Remember me on this device", "Запам'ятати мене на цьому пристрої"],
+  "Получить код в Telegram": ["Get a code in Telegram", "Отримати код у Telegram"],
+  "Код из Telegram": ["Code from Telegram", "Код із Telegram"],
+  "Войти": ["Log in", "Увійти"],
+  "← Другой ник": ["← Another username", "← Інший нік"],
+  "Для аккаунта создателя нужна защита: подтверди почту — придёт письмо со ссылкой.": ["The creator's account needs extra protection: confirm your email — a link will arrive.", "Акаунт творця потребує захисту: підтверди пошту — прийде лист із посиланням."],
+  "Отправить письмо": ["Send email", "Надіслати лист"],
+  "Письмо от RDX Squad с кодом отправлено на твою почту.": ["An email from RDX Squad with a code has been sent to you.", "Лист від RDX Squad із кодом надіслано на твою пошту."],
+  "Код из письма": ["Code from the email", "Код із листа"],
+  "Подтвердить почту": ["Confirm email", "Підтвердити пошту"],
+  "Открой Google Authenticator → «+» → «Сканировать QR-код» (или введи ключ вручную), затем введи 6 цифр из приложения.": ["Open Google Authenticator → “+” → “Scan a QR code” (or enter the key manually), then enter the 6 digits from the app.", "Відкрий Google Authenticator → «+» → «Сканувати QR-код» (або введи ключ вручну), потім введи 6 цифр із застосунку."],
+  "Код из Google Authenticator": ["Google Authenticator code", "Код із Google Authenticator"],
+  "🔒 Вход привязан к этому устройству. О каждом входе бот RDX пишет тебе в Telegram.": ["🔒 The login is tied to this device. The RDX bot tells you about every login in Telegram.", "🔒 Вхід прив'язаний до цього пристрою. Про кожен вхід бот RDX пише тобі в Telegram."],
+  "Закрыть": ["Close", "Закрити"], "Аккаунт": ["Account", "Акаунт"], "Меню": ["Menu", "Меню"],
+  // аккаунт
+  "👤 Аккаунт": ["👤 Account", "👤 Акаунт"], "🛡 Панель модератора": ["🛡 Moderator panel", "🛡 Панель модератора"], "👑 Панель админа": ["👑 Admin panel", "👑 Панель адміна"],
+  "🪪 Документы": ["🪪 Documents", "🪪 Документи"], "🔐 Безопасность": ["🔐 Security", "🔐 Безпека"], "Разделы аккаунта": ["Account sections", "Розділи акаунта"],
+  "Выйти": ["Log out", "Вийти"], "Звание": ["Rank", "Звання"], "выше всех званий": ["above all ranks", "вище за всі звання"], "Служба": ["Service", "Служба"],
+  "Раздел": ["Section", "Розділ"], "Класс": ["Class", "Клас"], "Тип класса": ["Class type", "Тип класу"], "Класс орудия": ["Weapon class", "Клас зброї"], "Варны": ["Warns", "Варни"],
+  "В составе с": ["Member since", "У складі з"], "Статус": ["Status", "Статус"],
+  "Ты пока не в составе RDX. Подай заявку на сайте или в боте — после принятия здесь появятся звание, раздел и класс.": ["You're not in RDX yet. Apply on the site or in the bot — once accepted, your rank, section and class will appear here.", "Ти поки не в складі RDX. Подай заявку на сайті або в боті — після прийняття тут з'являться звання, розділ і клас."],
+  "История": ["History", "Історія"], "Пока пусто": ["Nothing yet", "Поки порожньо"], "Пусто": ["Empty", "Порожньо"], "Безопасность": ["Security", "Безпека"], "Почта": ["Email", "Пошта"],
+  "Отвязать": ["Unlink", "Відв'язати"], "не привязана": ["not linked", "не прив'язана"], "почта": ["email", "пошта"], "Код на почту": ["Email me a code", "Код на пошту"],
+  "Телефон": ["Phone", "Телефон"], "Привязать через Telegram": ["Link via Telegram", "Прив'язати через Telegram"], "✅ включён": ["✅ on", "✅ увімкнено"],
+  "Выключить": ["Turn off", "Вимкнути"], "Включить": ["Turn on", "Увімкнути"], "Входы в аккаунт": ["Account logins", "Входи в акаунт"], "● это устройство": ["● this device", "● цей пристрій"],
+  "Выкинуть": ["Kick out", "Викинути"], "Выкинуть всех, кроме меня": ["Kick out everyone but me", "Викинути всіх, крім мене"], "Загрузка…": ["Loading…", "Завантаження…"],
+  "🔎 Проверка удостоверения": ["🔎 ID check", "🔎 Перевірка посвідчення"], "Панель модератора": ["Moderator panel", "Панель модератора"], "Панель админа": ["Admin panel", "Панель адміна"],
+  "Письмо от RDX Squad отправлено — введи код.": ["Email from RDX Squad sent — enter the code.", "Лист від RDX Squad надіслано — введи код."], "код из письма": ["code from the email", "код із листа"],
+  "Отвязать почту?": ["Unlink the email?", "Відв'язати пошту?"], "Отсканируй QR в Google Authenticator и введи 6 цифр.": ["Scan the QR in Google Authenticator and enter 6 digits.", "Відскануй QR у Google Authenticator і введи 6 цифр."],
+  "код из приложения": ["code from the app", "код із застосунку"], "код из Google Authenticator": ["Google Authenticator code", "код із Google Authenticator"],
+  // админ
+  "Нет доступа": ["No access", "Немає доступу"], "БОЕЦ": ["MEMBER", "БОЄЦЬ"], "ЗВАНИЕ": ["RANK", "ЗВАННЯ"], "ШАНС": ["CHANCE", "ШАНС"], "РАЗДЕЛ": ["SECTION", "РОЗДІЛ"], "ОРУДИЕ": ["WEAPON", "ЗБРОЯ"], "ОСОБОЕ": ["SPECIAL", "ОСОБЛИВЕ"], "ВАРНЫ": ["WARNS", "ВАРНИ"],
+  "оружие": ["weapon", "зброя"], "👑 всё": ["👑 all", "👑 усе"], "Все разделы": ["All sections", "Усі розділи"], "Все классы орудия": ["All weapon classes", "Усі класи зброї"], "Полный класс": ["Full class", "Повний клас"], "Полный тип класса": ["Full class type", "Повний тип класу"],
+  "Варн": ["Warn", "Варн"], "Последние входы": ["Latest logins", "Останні входи"], "Пока нет": ["None yet", "Поки немає"], "Готово": ["Done", "Готово"], "Ошибка": ["Error", "Помилка"], "Выдать варн?": ["Give a warn?", "Видати варн?"],
+  // модератор
+  "Заявка в сквад": ["Squad application", "Заявка в сквад"], "Обжалование бана": ["Ban appeal", "Оскарження бану"], "Сообщение командирам": ["Message to commanders", "Повідомлення командирам"], "Выход из сквада": ["Leaving the squad", "Вихід зі скваду"],
+  "новая": ["new", "нова"], "есть ответ": ["answered", "є відповідь"], "одобрена": ["approved", "схвалена"], "отклонена": ["rejected", "відхилена"], "в составе": ["in the squad", "у складі"], "отпущен": ["released", "відпущений"], "оставлен": ["kept", "залишений"],
+  "✅ Принять": ["✅ Accept", "✅ Прийняти"], "❌ Отклонить": ["❌ Reject", "❌ Відхилити"], "🔒 Закрыть заявку — в состав": ["🔒 Close — into the squad", "🔒 Закрити заявку — до складу"], "✅ Снять бан": ["✅ Lift the ban", "✅ Зняти бан"], "❌ Оставить бан": ["❌ Keep the ban", "❌ Залишити бан"],
+  "✅ Прочитано": ["✅ Read", "✅ Прочитано"], "✅ Отпустить": ["✅ Release", "✅ Відпустити"], "❌ Оставить": ["❌ Keep", "❌ Залишити"],
+  "Ник": ["Nickname", "Нік"], "Возраст": ["Age", "Вік"], "Пояс": ["Time zone", "Пояс"], "Платформа": ["Platform", "Платформа"], "Опыт": ["Experience", "Досвід"], "Любимое оружие": ["Favourite weapon", "Улюблена зброя"], "Отдел": ["Department", "Відділ"],
+  "Игры": ["Games", "Ігри"], "За что бан": ["Ban reason", "За що бан"], "Сообщение": ["Message", "Повідомлення"], "От": ["From", "Від"], "Почему снять": ["Why lift it", "Чому зняти"], "Почему RDX": ["Why RDX", "Чому RDX"],
+  "Кик": ["Kick", "Кік"], "Бан": ["Ban", "Бан"], "Уволить": ["Dismiss", "Звільнити"], "Ответ": ["Answer", "Відповідь"], "Ответ человеку — придёт в бот RDX": ["Reply to the person — it goes to the RDX bot", "Відповідь людині — прийде в бот RDX"], "Ответить": ["Reply", "Відповісти"],
+  "🕵️ Допрос": ["🕵️ Interrogation", "🕵️ Допит"], "Завершить": ["End", "Завершити"], "Начать допрос": ["Start interrogation", "Почати допит"], "Вопрос — бот перешлёт человеку": ["Question — the bot forwards it to the person", "Питання — бот перешле людині"], "Отправить": ["Send", "Надіслати"],
+  "📜 Переписка": ["📜 Conversation", "📜 Листування"], "Обновить": ["Refresh", "Оновити"], "показать закрытые": ["show closed", "показати закриті"], "🕵️ допрос": ["🕵️ interrogation", "🕵️ допит"], "с сайта": ["from the site", "із сайту"], "из бота": ["from the bot", "із бота"],
+  "Открытых заявок нет": ["No open applications", "Відкритих заявок немає"], "🪪 Карточка": ["🪪 Card", "🪪 Картка"], "🎮 Игры": ["🎮 Games", "🎮 Ігри"], "Сохранить игры": ["Save games", "Зберегти ігри"], "Отмена": ["Cancel", "Скасувати"], "👑 Создатель": ["👑 Creator", "👑 Творець"],
+  "Звания меняет только создатель.": ["Only the creator changes ranks.", "Звання змінює лише творець."], "Снять бан": ["Lift the ban", "Зняти бан"], "Забаненных нет": ["No banned users", "Забанених немає"], "Не загрузилось": ["Failed to load", "Не завантажилось"],
+  "Переписки ещё нет.": ["No messages yet.", "Листування ще немає."], "командир": ["commander", "командир"], "заявитель": ["applicant", "заявник"], "Снять бан?": ["Lift the ban?", "Зняти бан?"], "Причина варна (можно оставить пустой):": ["Warn reason (can be left empty):", "Причина варну (можна залишити порожньою):"],
+  "Кикнуть из клана?": ["Kick from the clan?", "Кікнути з клану?"], "Забанить? Боты RDX перестанут ему отвечать.": ["Ban? RDX bots will stop answering them.", "Забанити? Боти RDX перестануть йому відповідати."], "Уволить по заявлению?": ["Dismiss at their request?", "Звільнити за заявою?"], "Завершить допрос?": ["End the interrogation?", "Завершити допит?"],
+  // документы
+  "Не удалось загрузить документы.": ["Couldn't load documents.", "Не вдалося завантажити документи."], "Открыть бота RDX": ["Open the RDX bot", "Відкрити бота RDX"],
+  "Документов ещё нет. Оформи их в боте RDX: кнопка «🪪 Получить документы» — там придумаешь имя для документов.": ["No documents yet. Get them in the RDX bot: the “🪪 Получить документы” button — you'll pick a name for them there.", "Документів ще немає. Оформи їх у боті RDX: кнопка «🪪 Получить документы» — там придумаєш ім'я для документів."],
+  "⛔ Документы аннулированы создателем. Напиши командирам в боте RDX: «🆘 Написать командирам».": ["⛔ Documents were revoked by the creator. Write to the commanders in the RDX bot: “🆘 Написать командирам”.", "⛔ Документи анульовані творцем. Напиши командирам у боті RDX: «🆘 Написать командирам»."],
+  "Документы выданы до твоего вступления в состав — оформи новые в боте RDX: «🪪 Получить документы» → «🔄 Переоформить».": ["The documents were issued before you joined — get new ones in the RDX bot: “🪪 Получить документы” → “🔄 Переоформить”.", "Документи видані до твого вступу до складу — оформи нові в боті RDX: «🪪 Получить документы» → «🔄 Переоформить»."],
+  "Имя на документах": ["Name on documents", "Ім'я в документах"], "Выданы": ["Issued", "Видані"], "Удостоверение и паспорт": ["ID card and passport", "Посвідчення і паспорт"], "Лицензия": ["Licence", "Ліцензія"],
+  "Продлить (в боте RDX, коды те же)": ["Renew (in the RDX bot, same codes)", "Продовжити (у боті RDX, коди ті самі)"], "можно сейчас": ["available now", "можна зараз"], "за 3 дня до окончания": ["3 days before expiry", "за 3 дні до закінчення"], "Переоформить (в боте RDX)": ["Reissue (in the RDX bot)", "Переоформити (у боті RDX)"],
+  "Код": ["Code", "Код"], "Показать": ["Show", "Показати"], "Скрыть": ["Hide", "Сховати"], "Открыть документ": ["Open document", "Відкрити документ"], "Прислать в бот RDX": ["Send to the RDX bot", "Надіслати в бот RDX"],
+  "Код увидел не тот человек? Напиши командирам в боте RDX — создатель переоформит документы.": ["Someone saw your code who shouldn't have? Write to the commanders in the RDX bot — the creator will reissue the documents.", "Код побачила не та людина? Напиши командирам у боті RDX — творець переоформить документи."],
+  "Загружаю документ…": ["Loading the document…", "Завантажую документ…"], "Не получилось загрузить документ.": ["Couldn't load the document.", "Не вдалося завантажити документ."], "Документ RDX": ["RDX document", "Документ RDX"], "Отправлено в бот RDX.": ["Sent to the RDX bot.", "Надіслано в бот RDX."], "Не получилось.": ["Didn't work.", "Не вийшло."],
+  "Удостоверение личности": ["ID card", "Посвідчення особи"], "Лицензия RDX": ["RDX licence", "Ліцензія RDX"], "Паспорт бойца": ["Member passport", "Паспорт бійця"],
+  "Только тем, кто старше тебя по званию": ["Only to those who outrank you", "Лише тим, хто старший за тебе званням"], "Только тем, кто на 2 звания выше тебя": ["Only to those 2 ranks above you", "Лише тим, хто на 2 звання вищий за тебе"], "Только модераторам RDX и выше": ["Only to RDX moderators and above", "Лише модераторам RDX і вище"],
+  // проверка
+  "Нет прав на эту проверку.": ["You have no rights for this check.", "Немає прав на цю перевірку."], "Слишком много неудачных проверок — проверки закрыты на час.": ["Too many failed checks — checks are closed for an hour.", "Забагато невдалих перевірок — перевірки закрито на годину."],
+  "Слишком часто — попробуй позже.": ["Too often — try later.", "Занадто часто — спробуй пізніше."], "Коды введены неверно. Формат: ID-XXXX-XXXX, LC-XXXX-XXXX, паспорт PS-XXXX-XXXX-XXXX.": ["Codes are wrong. Format: ID-XXXX-XXXX, LC-XXXX-XXXX, passport PS-XXXX-XXXX-XXXX.", "Коди введено неправильно. Формат: ID-XXXX-XXXX, LC-XXXX-XXXX, паспорт PS-XXXX-XXXX-XXXX."],
+  "Коды не подходят.": ["The codes don't match.", "Коди не підходять."], "Документы недействительны: аннулированы или боец не в составе.": ["Documents are invalid: revoked, or the member isn't in the squad.", "Документи недійсні: анульовані або боєць не в складі."],
+  "Этого бойца проверить нельзя: для проверки нужно быть на 2 звания выше, для полной — выше по званию.": ["You can't check this member: a check needs you 2 ranks higher, a full check — higher in rank.", "Цього бійця перевірити не можна: для перевірки треба бути на 2 звання вище, для повної — вище за званням."],
+  "⛔ Документ просрочен — данные не показываются. Бойцу нужно продлить документы в боте RDX.": ["⛔ The document has expired — data is hidden. The member needs to renew it in the RDX bot.", "⛔ Документ прострочений — дані не показуються. Бійцю треба продовжити документи в боті RDX."],
+  "Проверка на робота не прошла — попробуй ещё раз.": ["The bot check failed — try again.", "Перевірка на робота не пройшла — спробуй ще раз."], "Войди в аккаунт заново.": ["Log in again.", "Увійди в акаунт заново."],
+  "Попроси у бойца код удостоверения и код лицензии. Проверить можно бойца на 2 звания ниже тебя. Боец получит уведомление о проверке.": ["Ask the member for their ID code and licence code. You can check members 2 ranks below you. The member will be notified about the check.", "Попроси в бійця код посвідчення і код ліцензії. Перевірити можна бійця на 2 звання нижчого за тебе. Боєць отримає сповіщення про перевірку."],
+  "Проверка": ["Check", "Перевірка"], "Полная проверка": ["Full check", "Повна перевірка"], "Код удостоверения (ID-…)": ["ID code (ID-…)", "Код посвідчення (ID-…)"], "Код лицензии (LC-…)": ["Licence code (LC-…)", "Код ліцензії (LC-…)"], "Код паспорта (PS-…)": ["Passport code (PS-…)", "Код паспорта (PS-…)"],
+  "Проверить по базам": ["Check the records", "Перевірити за базами"], "Проверяю по базам…": ["Checking the records…", "Перевіряю за базами…"], "Не получилось проверить.": ["The check didn't work.", "Не вдалося перевірити."],
+  "✅ Документы действительны": ["✅ Documents are valid", "✅ Документи дійсні"], "Ник в клане": ["Clan nickname", "Нік у клані"], "Активные варны": ["Active warns", "Активні варни"], "Telegram ID": ["Telegram ID", "Telegram ID"],
+  "Шанс на повышение": ["Promotion chance", "Шанс на підвищення"], "Документы": ["Documents", "Документи"], "Срок": ["Valid", "Термін"], "без причины": ["no reason", "без причини"], "Нет": ["None", "Немає"], "История повышений": ["Promotion history", "Історія підвищень"], "Варны (все)": ["Warns (all)", "Варни (усі)"],
+  "удостоверение": ["ID card", "посвідчення"], "паспорт": ["passport", "паспорт"], "лицензия": ["licence", "ліцензія"], "документ": ["document", "документ"],
+  // частые ответы сервера
+  "Не понял действие.": ["Unknown action.", "Не зрозумів дію."], "Неверный номер.": ["Wrong number.", "Неправильний номер."], "Этого бойца нет в составе.": ["This member isn't in the squad.", "Цього бійця немає в складі."], "🎖 Карточка отправлена тебе в бот RDX.": ["🎖 The card was sent to you in the RDX bot.", "🎖 Картку надіслано тобі в бот RDX."],
+  "Не получилось нарисовать документ — попробуй через минуту.": ["Couldn't draw the document — try in a minute.", "Не вдалося намалювати документ — спробуй за хвилину."],
+  "Выгнан из клана": ["Kicked from the clan", "Вигнаний з клану"], "Уволен по заявлению": ["Dismissed at own request", "Звільнений за заявою"], "Бан снят по обжалованию": ["Ban lifted on appeal", "Бан знято за оскарженням"], "Бан снят": ["Ban lifted", "Бан знято"],
+  "Документы аннулированы создателем": ["Documents revoked by the creator", "Документи анульовані творцем"], "Все входы на сайт сброшены из Telegram": ["All site logins were reset from Telegram", "Усі входи на сайт скинуто з Telegram"],
+  "5 неверных кодов подряд — вход сброшен": ["5 wrong codes in a row — login reset", "5 неправильних кодів поспіль — вхід скинуто"], "Google Authenticator подключён": ["Google Authenticator connected", "Google Authenticator підключено"],
+  "Google Authenticator включён": ["Google Authenticator turned on", "Google Authenticator увімкнено"], "Google Authenticator выключен": ["Google Authenticator turned off", "Google Authenticator вимкнено"], "Почта отвязана": ["Email unlinked", "Пошту відв'язано"],
+  "Все другие входы сброшены с сайта": ["All other logins were reset from the site", "Усі інші входи скинуто із сайту"], "Вход сброшен с сайта": ["Login reset from the site", "Вхід скинуто із сайту"], "не выбран": ["not chosen", "не обрано"],
+  // часовые пояса формы
+  "UTC+2 / Калининград": ["UTC+2 / Kaliningrad", "UTC+2 / Калінінград"], "UTC+3 / Москва": ["UTC+3 / Moscow", "UTC+3 / Москва"], "Европа": ["Europe", "Європа"], "Другое": ["Other", "Інше"],
+};
+// звания, разделы, оружие (приходят с сервера по-русски)
+const VOC = {
+  "Рядовой": ["Private", "Рядовий"], "Ефрейтор": ["Lance Corporal", "Єфрейтор"], "Младший сержант": ["Junior Sergeant", "Молодший сержант"], "Сержант": ["Sergeant", "Сержант"], "Старшина": ["Sergeant Major", "Старшина"],
+  "Прапорщик": ["Warrant Officer", "Прапорщик"], "Лейтенант": ["Lieutenant", "Лейтенант"], "Старший лейтенант": ["Senior Lieutenant", "Старший лейтенант"], "Капитан": ["Captain", "Капітан"], "Майор": ["Major", "Майор"],
+  "Полковник": ["Colonel", "Полковник"], "Генерал": ["General", "Генерал"], "Маршал": ["Marshal", "Маршал"], "Модератор": ["Moderator", "Модератор"], "Админ": ["Admin", "Адмін"], "Создатель": ["Creator", "Творець"],
+  "Экономика": ["Economy", "Економіка"], "Штурм": ["Assault", "Штурм"], "Наука": ["Science", "Наука"],
+  "Россия": ["Russia", "Росія"], "Украина": ["Ukraine", "Україна"], "Беларусь": ["Belarus", "Білорусь"], "Казахстан": ["Kazakhstan", "Казахстан"], "Германия": ["Germany", "Німеччина"], "Польша": ["Poland", "Польща"],
+  "РПГ": ["RPG", "РПГ"], "Гранатомёт": ["Grenade launcher", "Гранатомет"], "Медик": ["Medic", "Медик"], "Ближний бой": ["Melee", "Ближній бій"], "Револьверы": ["Revolvers", "Револьвери"], "Гранаты": ["Grenades", "Гранати"],
+  "Все разделы": ["All sections", "Усі розділи"], "Все классы орудия": ["All weapon classes", "Усі класи зброї"], "Полный класс": ["Full class", "Повний клас"], "Полный тип класса": ["Full class type", "Повний тип класу"], "не выбран": ["not chosen", "не обрано"], "не выбраны": ["none chosen", "не обрано"],
+};
+const VPRE = { "Стажёр": ["Trainee", "Стажер"], "Новичок": ["Rookie", "Новачок"], "Старший": ["Senior", "Старший"], "Командир": ["Commander", "Командир"], "Главный": ["Chief", "Головний"] };
+const VNOUN = {
+  "учёный": ["scientist", "науковець"], "учёных": ["scientists", "науковців", 1], "экономист": ["economist", "економіст"], "экономистов": ["economists", "економістів", 1], "штурмовик": ["assault trooper", "штурмовик"], "штурмовиков": ["assault troopers", "штурмовиків", 1],
+  "боец": ["fighter", "боєць"], "бойцов": ["fighters", "бійців", 1], "подрывник": ["demolitionist", "підривник"], "подрывников": ["demolitionists", "підривників", 1], "револьверщик": ["revolver gunner", "револьверник"], "револьверов": ["revolver gunners", "револьверників", 1],
+  "боец ближнего боя": ["melee fighter", "боєць ближнього бою"], "бойцов ближнего боя": ["melee fighters", "бійців ближнього бою", 1], "медик": ["medic", "медик"], "медиков": ["medics", "медиків", 1],
+  "стрелок дальнего боя": ["ranged shooter", "стрілець далекого бою"], "стрелков дальнего боя": ["ranged shooters", "стрільців далекого бою", 1],
+};
+function V(s){
+  s = String(s ?? ""); if (lang === "ru") return s;
+  const i = LI(); let m;
+  if (VOC[s]) return VOC[s][i];
+  if ((m = /^(.+) \((\d+\/\d+)\)$/.exec(s)) && VOC[m[1]]) return VOC[m[1]][i] + " (" + m[2] + ")";
+  if ((m = /^(\S+) (Экономика|Штурм|Наука)$/u.exec(s))) return m[1] + " " + VOC[m[2]][i];
+  if ((m = /^(Все разделы|Все классы орудия) \((.+)\)$/.exec(s))) return VOC[m[1]][i] + " (" + V(m[2]) + ")";
+  if ((m = /^(Стажёр|Новичок|Старший|Командир|Главный) (.+?)(?:, (.+))?$/.exec(s)) && VNOUN[m[2]]) {
+    const n = VNOUN[m[2]], head = i === 0 && m[1] === "Главный" && n[2] ? "Head of " + n[0] : VPRE[m[1]][i] + " " + n[i];
+    return head + (m[3] ? ", " + V(m[3]) : "");
+  }
+  return s;
+}
+// строки с данными внутри: история, сообщения проверки и т.п.
+const TRX = [
+  [/^Шанс на повышение до «(.+)»$/, (m) => [`Chance of promotion to “${V(m[1])}”`, `Шанс на підвищення до «${V(m[1])}»`]],
+  [/^(Повышение|Понижение): (.+?) → (.+?) \((\d+\/\d+)\)(?: — (.+))?$/, (m) => [`${m[1] === "Повышение" ? "Promotion" : "Demotion"}: ${V(m[2])} → ${V(m[3])} (${m[4]})${m[5] ? " — " + m[5] : ""}`, `${m[1] === "Повышение" ? "Підвищення" : "Пониження"}: ${V(m[2])} → ${V(m[3])} (${m[4]})${m[5] ? " — " + m[5] : ""}`]],
+  [/^Предупреждение (\d+\/5)(?:: (.+?))? \(сгорит через месяц\)$/, (m) => [`Warning ${m[1]}${m[2] ? ": " + m[2] : ""} (expires in a month)`, `Попередження ${m[1]}${m[2] ? ": " + m[2] : ""} (згорить за місяць)`]],
+  [/^Шанс на повышение: (\d+%)(?: \((.+)\))?$/, (m) => [`Promotion chance: ${m[1]}${m[2] ? " (" + m[2] + ")" : ""}`, `Шанс на підвищення: ${m[1]}${m[2] ? " (" + m[2] + ")" : ""}`]],
+  [/^Перевод в раздел: (.+)$/, (m) => [`Moved to section: ${V(m[1])}`, `Переведення в розділ: ${V(m[1])}`]],
+  [/^Класс орудия: (.+)$/, (m) => [`Weapon class: ${V(m[1])}`, `Клас зброї: ${V(m[1])}`]],
+  [/^Игры: (.+)$/, (m) => [`Games: ${V(m[1])}`, `Ігри: ${V(m[1])}`]],
+  [/^(Назначено|Снято): (.+)$/, (m) => [`${m[1] === "Назначено" ? "Granted" : "Removed"}: ${V(m[2])}`, `${m[1] === "Назначено" ? "Призначено" : "Знято"}: ${V(m[2])}`]],
+  [/^(Возвращён в состав\. )?Модератор: звание «(.+)»$/, (m) => [`${m[1] ? "Returned to the squad. " : ""}Moderator: rank “${V(m[2])}”`, `${m[1] ? "Повернений до складу. " : ""}Модератор: звання «${V(m[2])}»`]],
+  [/^Снят с модераторов: звание «(.+)»$/, (m) => [`Removed from moderators: rank “${V(m[1])}”`, `Знятий з модераторів: звання «${V(m[1])}»`]],
+  [/^Система безопасности: Админ → Генерал \((.+)\)$/, (m) => [`Security system: Admin → General (${m[1]})`, `Система безпеки: Адмін → Генерал (${m[1]})`]],
+  [/^Создатель отменил действие Админа: (.+)$/, (m) => [`The creator undid an Admin action: ${m[1]}`, `Творець скасував дію Адміна: ${m[1]}`]],
+  [/^Документы (оформлены|переоформлены)( создателем)? · имя «(.+)»$/, (m) => [`Documents ${m[1] === "оформлены" ? "issued" : "reissued"}${m[2] ? " by the creator" : ""} · name “${m[3]}”`, `Документи ${m[1] === "оформлены" ? "оформлені" : "переоформлені"}${m[2] ? " творцем" : ""} · ім'я «${m[3]}»`]],
+  [/^Документы продлены: (.+)$/, (m) => [`Documents renewed: ${m[1].replace(/удостоверение и паспорт/g, "ID card and passport").replace(/лицензия/g, "licence").replace(/ — до /g, " — until ")}`, `Документи продовжено: ${m[1].replace(/удостоверение и паспорт/g, "посвідчення і паспорт").replace(/лицензия/g, "ліцензія")}`]],
+  [/^Вход на сайт: (.+)$/, (m) => { const c = m[1].replace(/^[^·]+/, (x) => V(x.trim()) + (x.endsWith(" ") ? " " : "")); return [`Site login: ${c}`, `Вхід на сайт: ${c}`]; }],
+  [/^Почта (подтверждена|привязана): (.+)$/, (m) => [`Email ${m[1] === "подтверждена" ? "confirmed" : "linked"}: ${m[2]}`, `Пошту ${m[1] === "подтверждена" ? "підтверджено" : "прив'язано"}: ${m[2]}`]],
+  [/^Телефон привязан: (.+)$/, (m) => [`Phone linked: ${m[1]}`, `Телефон прив'язано: ${m[1]}`]],
+  [/^Заявка в RDX с сайта #(\d+)$/, (m) => [`RDX application from the site #${m[1]}`, `Заявка в RDX із сайту #${m[1]}`]],
+  [/^Заявка #(\d+) · (.+)$/, (m) => [`Application #${m[1]} · ${m[2]}`, `Заявка #${m[1]} · ${m[2]}`]],
+  [/^(Заявки|Состав|Баны) · (\d+)$/, (m) => [`${{ "Заявки": "Applications", "Состав": "Members", "Баны": "Bans" }[m[1]]} · ${m[2]}`, `${{ "Заявки": "Заявки", "Состав": "Склад", "Баны": "Бани" }[m[1]]} · ${m[2]}`]],
+  [/^(Заявка в сквад|Обжалование бана|Сообщение командирам|Выход из сквада) · (.*)$/, (m) => [`${TR[m[1]][0]} · ${m[2]}`, `${TR[m[1]][1]} · ${m[2]}`]],
+  [/^(.+) · (с сайта|из бота)$/, (m) => [`${m[1]} · ${TR[m[2]][0]}`, `${m[1]} · ${TR[m[2]][1]}`]],
+  [/^(\d+) · (.+)$/, (m) => [`${m[1]} · ${V(m[2])}`, `${m[1]} · ${V(m[2])}`]],
+  [/^забанен (.+)$/, (m) => [`banned ${m[1]}`, `забанений ${m[1]}`]],
+  [/^(.+) · запомнен$/, (m) => [`${m[1]} · remembered`, `${m[1]} · запам'ятований`]],
+  [/^@(.+) · 👑 создатель$/, (m) => [`@${m[1]} · 👑 creator`, `@${m[1]} · 👑 творець`]],
+  [/^@(.+) · 🛡 модератор$/, (m) => [`@${m[1]} · 🛡 moderator`, `@${m[1]} · 🛡 модератор`]],
+  [/^(\d+) \/ (\d+)$/, () => null],
+  [/^⛔ просрочен[аы]? с (.+)$/, (m) => [`⛔ expired on ${m[1]}`, `⛔ прострочено з ${m[1]}`]],
+  [/^до (.+)$/, (m) => [`until ${m[1]}`, `до ${m[1]}`]],
+  [/^с (.+)$/, (m) => [`from ${m[1]}`, `з ${m[1]}`]],
+  [/^⏳ Документы на имя «(.+)» оформляются — обнови страницу через минуту\.$/, (m) => [`⏳ Documents for “${m[1]}” are being issued — refresh the page in a minute.`, `⏳ Документи на ім'я «${m[1]}» оформлюються — онови сторінку за хвилину.`]],
+  [/^📬 (\S+) (.+) — в боте RDX\.$/, (m) => [`📬 ${m[1]} ${T(m[2])} — in the RDX bot.`, `📬 ${m[1]} ${T(m[2])} — у боті RDX.`]],
+  [/^Осталось попыток в этот час: (\d+)\.$/, (m) => [`Attempts left this hour: ${m[1]}.`, `Залишилось спроб цієї години: ${m[1]}.`]],
+  [/^версия (\d+) · выданы (.+)$/, (m) => [`version ${m[1]} · issued ${m[2]}`, `версія ${m[1]} · видані ${m[2]}`]],
+  [/^удостоверение и паспорт до (.+) · лицензия до (.+)$/, (m) => [`ID card and passport until ${m[1]} · licence until ${m[2]}`, `посвідчення і паспорт до ${m[1]} · ліцензія до ${m[2]}`]],
+  [/^(.+) → (.+)$/, () => null],
+  [/^Поставить звание «(.+)»\?$/, (m) => [`Set the rank “${V(m[1].replace(/^\d+ · /, ""))}”?`, `Поставити звання «${V(m[1].replace(/^\d+ · /, ""))}»?`]],
+  [/^(Назначить|Снять) «(.+)»\?$/, (m) => [`${m[1] === "Назначить" ? "Grant" : "Remove"} “${m[2]}”?`, `${m[1] === "Назначить" ? "Призначити" : "Зняти"} «${m[2]}»?`]],
+];
+function T(s){
+  s = String(s ?? ""); if (lang === "ru" || !s || !CYR.test(s)) return s;
+  const i = LI(), c = s.trim(), lead = s.slice(0, s.indexOf(c)), tail = s.slice(s.indexOf(c) + c.length);
+  let r = TR[c] ? TR[c][i] : null;
+  if (r == null) { const v = V(c); if (v !== c) r = v; }
+  if (r == null) for (const [re, f] of TRX) { const m = re.exec(c); if (m) { const o = f(m); if (o) r = o[i]; break; } }
+  if (r == null) { const m = /^([^А-Яа-яЁёA-Za-z0-9«"(]+) (.+)$/u.exec(c); if (m) { const t = T(m[2]); if (t !== m[2]) r = m[1] + " " + t; } }   // значок в начале строки («⬆️ Повышение…»)
+  if (r == null && /[.:]\s/.test(c)) {   // несколько фраз подряд (например, ошибка + число попыток) — переводим по частям
+    const parts = c.split(/(?<=[.!?])\s+/);
+    if (parts.length > 1) { const t = parts.map((p) => T(p)); if (t.some((x, k) => x !== parts[k])) r = t.join(" "); }
+  }
+  return r == null ? s : lead + r + tail;
+}
+// перевод уже нарисованных узлов: исходный русский текст запоминается, чтобы переключать язык туда-обратно
+function trNode(n){
+  if (n._ru == null) { if (!CYR.test(n.nodeValue)) return; n._ru = n.nodeValue; }
+  const v = T(n._ru); n._w = v; if (n.nodeValue !== v) n.nodeValue = v;
+}
+const TRA = ["placeholder", "aria-label", "title", "alt"];
+function trEl(el){
+  if (!el.getAttribute) return;
+  for (const a of TRA) {
+    const v = el.getAttribute(a); if (v == null) continue;
+    const k = "_ra_" + a;
+    if (el[k] == null || v !== el[k + "w"]) { if (!CYR.test(v)) continue; el[k] = v; }
+    const t = T(el[k]); el[k + "w"] = t; if (v !== t) el.setAttribute(a, t);
+  }
+}
+function trTree(root){
+  if (!root) return;
+  if (root.nodeType === 3) return trNode(root);
+  if (root.nodeType !== 1 || root.closest?.("script,style,[data-i18n],[data-i18n-html]")) return;
+  trEl(root);
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, { acceptNode: (n) => n.nodeType === 1 && (n.matches("script,style,[data-i18n],[data-i18n-html],code")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  while (w.nextNode()) { const n = w.currentNode; n.nodeType === 3 ? trNode(n) : trEl(n); }
+}
+const trMO = new MutationObserver((rs) => {
+  for (const r of rs) {
+    if (r.type === "characterData") { const n = r.target; if (n.nodeValue !== n._w) { n._ru = null; trNode(n); } }
+    else if (r.type === "attributes") trEl(r.target);
+    else r.addedNodes.forEach(trTree);
+  }
+});
+function trWatch(el){ if (!el) return; trTree(el); trMO.observe(el, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: TRA }); }
+const trDlg = { confirm: (s) => confirm(T(s)), prompt: (s, d) => prompt(T(s), d) };
+
 function applyLang(){
   const d = I18N[lang];
   document.documentElement.lang = lang;
@@ -1155,6 +1414,7 @@ function applyLang(){
   $$("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
   renderFaq(); renderGallery(); splitAll(); rollLinks(); wordify(); buildClone();
   document.querySelector("#gal")?.dispatchEvent(new Event("scroll"));
+  trTree($("#burger")); ACC.relang?.();
 }
 $("#lang").innerHTML = LANGS.map(l => `<button type="button" data-l="${l}">${l.toUpperCase()}</button>`).join("");
 $("#lang").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lang = b.dataset.l; try { localStorage.setItem("rdx_lang", lang); } catch (er) {} applyLang(); });
@@ -1189,8 +1449,16 @@ function account(){
       need_bot: "Open the bot and press Start first, then come back and request the code again:", exists: "You already have an account — switch to Log_In.", no_account: "No account yet — sign up first (Sign_In).",
       bot: "Bot check failed — reload the page and try again.", locked: "The service is temporarily closed.", rate: "Too many attempts. Wait an hour.", banned: "Access denied: you are banned in RDX.", code: "Wrong code.", expired: "The code expired — request a new one.", session: "Session expired — log in again.",
       mail: "Couldn't send the email. Try later.", email: "Check the email address.", email_mismatch: "Email didn't match — send it again.", err: "Server error. Try again.", sent: "Code sent to Telegram.",
-      mailSent: "Email sent. Open it on this device and tap the link — the site will continue.", account: "Account", nick: "Telegram @username", badnick: "Enter your Telegram username, e.g. @Mr_Wugi4." },
+      mailSent: "Email sent. Open it on this device and tap the link — the site will continue.", account: "Account", nick: "Telegram @username", badnick: "Enter your Telegram username, e.g. @Mr_Wugi4.",
+      nomail: "Email on the site isn't connected yet — coming soon.", already: "Already on.", owner_2fa: "The creator can't turn off 2FA.", owner_mail: "The creator can't unlink the email." },
+    uk: { login: "Вхід в акаунт RDX: введи свій @нік — код прийде в Telegram від бота RDX.", signup: "Реєстрація: спершу відкрий бота RDX і натисни «Старт», потім введи свій @нік — прийде код.",
+      need_bot: "Спершу відкрий бота й натисни «Старт», потім повернись сюди й запроси код знову:", exists: "Акаунт уже є — перемкнись на Log_In.", no_account: "Акаунта немає — спершу зареєструйся (Sign_In).",
+      bot: "Не пройшла перевірка на робота — онови сторінку й спробуй ще раз.", locked: "Сервіс тимчасово закритий.", rate: "Забагато спроб. Зачекай годину.", banned: "Доступ закрито: тебе заблоковано в RDX.", code: "Неправильний код.", expired: "Код застарів — запроси новий.", session: "Сесія застаріла — увійди знову.",
+      mail: "Не вдалося надіслати лист. Спробуй пізніше.", email: "Перевір адресу пошти.", email_mismatch: "Пошта не збіглася — надішли лист ще раз.", err: "Помилка сервера. Спробуй ще раз.", sent: "Код надіслано в Telegram.",
+      nomail: "Пошту на сайті ще не підключено — скоро буде.", already: "Уже увімкнено.", owner_2fa: "Творцю не можна вимкнути 2FA.", owner_mail: "Творцю не можна відв'язати пошту.",
+      mailSent: "Лист надіслано. Відкрий його на цьому пристрої й натисни посилання — сайт продовжить вхід.", account: "Акаунт", nick: "Нік у Telegram (@username)", badnick: "Введи свій нік у Telegram, наприклад @Mr_Wugi4." },
   };
+  const confirm = (s) => window.confirm(T(s)), prompt = (s, d) => window.prompt(T(s), d);   // окна подтверждения — на выбранном языке
   const ax = (k) => (AX[lang] || AX.ru)[k] || AX.ru[k] || k;
   const st = { mode: "login", nick: "", pending: localStorage.getItem("rdx_pending") || "", token: "" };
   try { st.token = localStorage.getItem("rdx_tok") || sessionStorage.getItem("rdx_tok") || ""; } catch {}
@@ -1209,6 +1477,8 @@ function account(){
   const api = async (body) => { try { return (await sealedPost({ ...body, fp: await fp(), dev: dev() })).j; } catch { return { ok: false, error: "err" }; } };
   ACC.call = api; ACC.token = () => st.token; ACC.login = () => openAuth("login"); ACC.open = () => openAccount();
   const W = $("#axw"), A = $("#authx"), C = $("#accx");
+  trWatch(A); trWatch(C); $$(".acc-slot").forEach(trWatch);
+  ACC.relang = () => { trTree(A); $$(".acc-slot").forEach(trTree); tabs(st.mode); slots(slotsOn); $("#axErr").textContent = ""; if (!C.hidden) openAccount(); };
   let busy = false;
   // переход: клинья падают сверху в 3D, закрывают экран — и открывается страница
   const openPage = (el) => new Promise((res) => {
@@ -1265,7 +1535,9 @@ function account(){
     if (b.dataset.mode === "account") openAccount(); else openAuth(b.dataset.mode);
   });
   // кнопки в шапке: до входа — Log_In / Sign_In, после — «Аккаунт»
+  let slotsOn = false;
   function slots(on){
+    slotsOn = on;
     $$(".acc-slot").forEach((sl) => {
       const big = sl.classList.contains("inline"), mob = sl.classList.contains("m");
       sl.innerHTML = on
@@ -1274,7 +1546,7 @@ function account(){
                : ["login", "signup"].map((m) => '<button type="button" class="btn ' + (big ? "" : "btn-sm ") + 'btn-ghost acc-open" data-mode="' + m + '" data-cursor="' + (m === "login" ? "IN" : "UP") + '"><span class="lbl">' + (m === "login" ? "Log_In" : "Sign_In") + '</span></button>').join(""));
     });
   }
-  const tm = (x) => { const d = new Date(x); return d.toLocaleDateString(lang === "en" ? "en-GB" : "ru-RU", { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }); };
+  const tm = (x) => { const d = new Date(x); return d.toLocaleDateString(LOC(), { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }); };
   const H = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   // вкладки аккаунта: подсветка перетекает к нажатой кнопке, раздел въезжает с той стороны, куда переключили
   let accPlace = null;
@@ -1326,7 +1598,7 @@ function account(){
         <div class="acc-card"><h3>Служба</h3>
           <div class="acc-row"><span>Раздел</span><b>${H(m.dept)}</b></div><div class="acc-row"><span>Класс</span><b>${H(m.cls)}</b></div>
           ${m.type ? `<div class="acc-row"><span>Тип класса</span><b>${H(m.type)}</b></div>` : ""}${m.weapon ? `<div class="acc-row"><span>Класс орудия</span><b>${H(m.weapon)}</b></div>` : ""}
-          <div class="acc-row"><span>Варны</span><b>${me.warns} / 5</b></div><div class="acc-row"><span>В составе с</span><b>${H(new Date(m.joined).toLocaleDateString("ru-RU"))}</b></div></div>`
+          <div class="acc-row"><span>Варны</span><b>${me.warns} / 5</b></div><div class="acc-row"><span>В составе с</span><b>${H(new Date(m.joined).toLocaleDateString(LOC()))}</b></div></div>`
         : `<div class="acc-card full"><h3>Статус</h3><p style="margin:0;color:var(--muted)">Ты пока не в составе RDX. Подай заявку на сайте или в боте — после принятия здесь появятся звание, раздел и класс.</p></div>`}
         <div class="acc-card full"><h3>История</h3><ul class="acc-hist">${(me.history || []).map((h) => `<li><time>${tm(h.created_at)}</time><span>${ICON[h.kind] || "•"} ${H(h.text)}</span></li>`).join("") || '<li><span style="color:var(--dim)">Пока пусто</span></li>'}</ul></div>
       </div></div>
@@ -1403,7 +1675,7 @@ function account(){
   const OPEN = (a) => a.can.length > 0 || a.talk;
   const MA = [["warn", "Варн", ""], ["kick", "Кик", "red"], ["ban", "Бан", "red"], ["fire", "Уволить", "red"]];
   // ===== документы: удостоверение личности, паспорт, лицензия (коды видит только хозяин аккаунта) =====
-  const dday = (x) => { const d = new Date(x); return isNaN(+d) ? "—" : d.toLocaleDateString("ru-RU"); };
+  const dday = (x) => { const d = new Date(x); return isNaN(+d) ? "—" : d.toLocaleDateString(LOC()); };
   const IMG_OK = /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/;
   async function docsPanel(me){
     const box = $("#accDocs"); if (!box) return;
@@ -1432,7 +1704,7 @@ function account(){
     const msg = (t) => { $("#docMsg").textContent = t; };
     box.querySelectorAll("[data-dshow]").forEach((b) => b.onclick = () => {
       const c = box.querySelector(`[data-dcode="${Number(b.dataset.dshow)}"]`); if (!c) return;
-      const on = b.textContent === "Показать"; c.textContent = on ? codes[Number(b.dataset.dshow)] : "••••-••••"; b.textContent = on ? "Скрыть" : "Показать";
+      const on = b.dataset.on !== "1"; b.dataset.on = on ? "1" : ""; c.textContent = on ? codes[Number(b.dataset.dshow)] : "••••-••••"; b.textContent = on ? "Скрыть" : "Показать";
     });
     box.querySelectorAll("[data-dimg]").forEach((b) => b.onclick = async () => {
       b.disabled = true; msg("Загружаю документ…");
@@ -1611,7 +1883,7 @@ $("#faq").addEventListener("click", e => {
 const PH = `<svg viewBox="0 0 512 512"><use href="#emb"/></svg>`;
 function renderGallery(){
   const cap = I18N[lang]["gal.cap"];
-  $("#gal").innerHTML = CFG.gallery.map((f, i) => `<figure class="shot" data-cursor="DRAG"><div class="ph">${PH}</div><img src="img/gallery/${f}" alt="${cap} ${i + 1}" loading="lazy" draggable="false" onerror="this.remove()"><figcaption><span>RDX · ${String(i + 1).padStart(3, "0")}</span><span>AC/VR</span></figcaption></figure>`).join("");
+  $("#gal").innerHTML = CFG.gallery.map((g, i) => { const f = g.f || g, w = g.ar ? ` wide" style="aspect-ratio:${g.ar}` : ""; return `<figure class="shot${w}" data-cursor="DRAG"><div class="ph">${PH}</div><img src="img/gallery/${f}" alt="${cap} ${i + 1}" loading="lazy" draggable="false" onerror="this.remove()"><figcaption><span>RDX · ${String(i + 1).padStart(3, "0")}</span><span>AC/VR</span></figcaption></figure>`; }).join("");
 }
 (() => {
   const g = $("#gal"); let down = false, sx = 0, sl = 0, v = 0, lx = 0, raf;
@@ -1619,9 +1891,10 @@ function renderGallery(){
   addEventListener("pointermove", e => { if (!down) return; const f = fit(); g.scrollLeft = sl - (e.clientX - sx) / f; v = (e.clientX - lx) / f; lx = e.clientX; });
   addEventListener("pointerup", () => { if (!down) return; down = false; g.classList.remove("drag"); (function glide(){ v *= .94; g.scrollLeft -= v; if (Math.abs(v) > .5) raf = requestAnimationFrame(glide); })(); });
   g.addEventListener("scroll", () => {
-    const p = g.scrollLeft / Math.max(1, g.scrollWidth - g.clientWidth); $("#galBar").style.setProperty("--gp", p.toFixed(3));
+    const p = g.scrollLeft / Math.max(1, g.scrollWidth - g.clientWidth); ws($("#galBar"), "--gp", p.toFixed(3));
     const mid = g.getBoundingClientRect().width / 2;
-    g.querySelectorAll(".shot img").forEach(img => { const sh = img.parentElement, r = sh.getBoundingClientRect(), o = (r.left + r.width / 2 - mid) / mid; img.style.setProperty("--px", (o * -18).toFixed(1) + "px"); sh.style.setProperty("--gr", clamp(o * -14, -20, 20).toFixed(2) + "deg"); sh.style.setProperty("--gs", (1 - Math.min(.12, Math.abs(o) * .08)).toFixed(3)); });
+    const os = [...g.querySelectorAll(".shot img")].map(img => { const r = img.parentElement.getBoundingClientRect(); return [img, (r.left + r.width / 2 - mid) / mid]; });
+    for (const [img, o] of os) { const sh = img.parentElement; ws(img, "--px", clamp(o * -18, -16, 16).toFixed(1) + "px"); ws(sh, "--gr", clamp(o * -14, -20, 20).toFixed(2) + "deg"); ws(sh, "--gs", (1 - Math.min(.12, Math.abs(o) * .08)).toFixed(3)); }
   }, { passive: true });
 })();
 
@@ -1706,9 +1979,9 @@ function cursor(){
   (function loop(now){
     const k = last ? Math.min(3, (now - last) / 16.667) : 1; last = now;
     rx = lerp(rx, mx, 1 - Math.pow(.86, k)); ry = lerp(ry, my, 1 - Math.pow(.86, k));
-    dot.style.transform = `translate(${mx}px,${my}px)`;
+    ws(dot, "transform", `translate(${mx}px,${my}px)`);
     const vx = mx - rx, vy2 = my - ry, sp = Math.min(1, Math.hypot(vx, vy2) / 120), ang = Math.atan2(vy2, vx);
-    ring.style.transform = `translate(${rx}px,${ry}px) rotate(${ang}rad) scale(${(1 + sp * .6).toFixed(3)},${(1 - sp * .3).toFixed(3)}) rotate(${-ang}rad)` + (ring.classList.contains("down") ? " scale(.8)" : "");
+    ws(ring, "transform", `translate(${rx}px,${ry}px) rotate(${ang}rad) scale(${(1 + sp * .6).toFixed(3)},${(1 - sp * .3).toFixed(3)}) rotate(${-ang}rad)` + (ring.classList.contains("down") ? " scale(.8)" : ""));
     if (TRAIL.pts.length || TRAIL.dirty) ctx.clearRect(0, 0, innerWidth, innerHeight);   // пустой холст не трогаем
     TRAIL.pts = TRAIL.pts.filter(p => (p.life -= (p.decay || .028) * k) > 0);
     TRAIL.dirty = TRAIL.pts.length > 0;
@@ -1746,11 +2019,12 @@ function titleFx(){
   if (still) return;
   const chars = $$("#title .ch"); let mx = -9999, my = -9999, raf = 0;
   const st = chars.map(() => ({ x: 0, y: 0, r: 0 }));
-  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(step); }, { passive: true });
+  addEventListener("pointermove", e => { if (window.RDX_LITE) return; mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(step); }, { passive: true });
   function step(){
     raf = 0; let moving = false;
+    const rs = chars.map(c => c.getBoundingClientRect());
     chars.forEach((c, i) => {
-      const r = c.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const r = rs[i], cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       const dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy), R = 320 * fit();
       const f = d < R ? (1 - d / R) : 0;
       const tx = -dx * f * .12, ty = -dy * f * .16 - f * 18, tr = dx / R * f * 10;
@@ -1779,12 +2053,14 @@ function embers(){
     if (!vis) return;
     const k = last ? Math.min(3, (now - last) / 16.667) : 1; last = now;
     ctx.clearRect(0, 0, W, H);
-    for (const p of ps){
+    const lite = window.RDX_LITE;
+    for (let pi = 0, pn = lite ? Math.ceil(ps.length / 3) : ps.length; pi < pn; pi++){ const p = ps[pi];
       const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
       if (d2 < 22000){ const f = (1 - d2 / 22000) * 1.6; p.vx += dx / Math.sqrt(d2 + 1) * f * .3 * k; p.vy += dy / Math.sqrt(d2 + 1) * f * .3 * k; }
       p.w += .03 * k; p.x += (p.vx + Math.sin(p.w) * .25) * k; p.y += p.vy * k;
       p.vx *= Math.pow(.97, k); p.vy = lerp(p.vy, -(.25 + p.s * .3), .02 * k);
       if (p.y < -10 || p.x < -20 || p.x > W + 20) Object.assign(p, mk(false));
+      if (lite) { ctx.fillStyle = `rgba(255,150,60,${(p.a * .6).toFixed(2)})`; ctx.fillRect(p.x - p.s, p.y - p.s, p.s * 2, p.s * 2); continue; }
       const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s * 4);
       g.addColorStop(0, `rgba(255,170,90,${p.a})`); g.addColorStop(.4, `rgba(255,122,26,${p.a * .5})`); g.addColorStop(1, "rgba(255,122,26,0)");
       ctx.fillStyle = g; ctx.fillRect(p.x - p.s * 4, p.y - p.s * 4, p.s * 8, p.s * 8);
@@ -1801,15 +2077,15 @@ function bands(){
   const io = new IntersectionObserver(es => es.forEach(e => { const o = tracks.find(o => o.t === e.target); if (o) o.vis = e.isIntersecting; }), { rootMargin: "900px 0px" });
   tracks.forEach(o => { ro.observe(o.t); io.observe(o.t); });
   let vel = 0, lastY = scrollY, last = 0;
-  addEventListener("scroll", () => { vel = clamp(vel + (scrollY - lastY) * .08, -30, 30); lastY = scrollY; }, { passive: true });
   (function loop(now){
     const k = last ? Math.min(3, (now - last) / 16.667) : 1; last = now;
+    const sy = scrollY; if (sy !== lastY) { vel = clamp(vel + (sy - lastY) * .08, -30, 30); lastY = sy; }   // прокрутку читаем в кадре, а не в событии — без лишнего пересчёта стилей
     vel *= Math.pow(.92, k);
     for (const o of tracks){
       const w = o.w || (o.w = o.t.scrollWidth / 6);
       o.x -= (1.1 + Math.abs(vel)) * o.dir * k;
       if (o.x <= -w) o.x += w; if (o.x > 0) o.x -= w;
-      if (o.vis) o.t.style.transform = `translateX(${o.x.toFixed(1)}px) skewX(${clamp(-vel * .4, -10, 10).toFixed(2)}deg)`;
+      if (o.vis) ws(o.t, "transform", `translateX(${o.x.toFixed(1)}px) skewX(${clamp(-vel * .4, -10, 10).toFixed(2)}deg)`);
     }
     if (!still) requestAnimationFrame(loop);
   })(performance.now());
@@ -1872,7 +2148,9 @@ function faller(){
       b.vx *= .9; b.va += (b.vx - rvx) * .8 + (Math.random() - .5) * 1.2;
     }
   }
-  function placeMain(x, y, sc, rot = 0){ main.style.transform = `translate(${(x - main.offsetWidth / 2).toFixed(1)}px,${(y - main.offsetWidth / 2).toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${sc})`; }
+  const mw = () => main._mw || (main._mw = main.offsetWidth);   // ширина эмблемы меняется только при смене размера окна
+  addEventListener("resize", () => { main._mw = 0; });
+  function placeMain(x, y, sc, rot = 0){ ws(main, "transform", `translate(${(x - mw() / 2).toFixed(1)}px,${(y - mw() / 2).toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${sc})`); }
   const drop = $("#drop"), band = $("#impactBand"), dropIn = drop, alt = $("#dropAlt"), flash = $("#flash");
   let midDone = false, fallX = 0, fallY = 0, fallR = 0, fallStart = 0;
   const outro = $("#outro"), orows = $$("#outro .orow"), veil = $("#veil"), mini = $("#mini"), title = $("#title"), loopN = $("#loopN");
@@ -1891,7 +2169,7 @@ function faller(){
     const pr = pad.getBoundingClientRect(), px = pr.left + pr.width / 2, py = pr.top + pr.height / 2;
     const near = pr.top < vh * .8 && pr.bottom > 0;
     const M = { x: px, y: Math.max(70, py - pr.height * 1.05) };   // точка слияния над площадкой
-    if (now - collT > 120) { collect(); collT = now; }
+    if (now - collT > (window.RDX_LITE ? 300 : 120)) { collect(); collT = now; }
 
     // падают, только когда листают вниз; в самом начале страницы и при прокрутке вверх — не падают
     drive = lerp(drive, dScroll > .5 ? 1 : 0, dScroll > .5 ? .25 : .03);
@@ -1947,7 +2225,7 @@ function faller(){
     }
     if (state === "midfall") {
       // эмблема держится в верхней части экрана, страница листается как обычно — кажется, что она долго летит вниз
-      const dr = drop.getBoundingClientRect(), br = band.getBoundingClientRect(), size = main.offsetWidth * 1.3;
+      const dr = drop.getBoundingClientRect(), br = band.getBoundingClientRect(), size = mw() * 1.3;
       const p = clamp((vh * .5 - dr.top) / Math.max(1, dr.height), 0, 1);
       // до 3,2 с лента не может подняться к точке удара
       const early = now - fallStart < MIN_FALL;
@@ -1958,12 +2236,12 @@ function faller(){
       fallX = lerp(fallX, tx, 1 - Math.pow(.88, k)); fallY = lerp(fallY, ty, 1 - Math.pow(dive > .1 ? .7 : .86, k));
       fallR += (1.4 + Math.abs(dScroll) * .25 + dive * 8) * k;
       placeMain(fallX, fallY, 1.3 + dive * .2, fallR * .3);
-      main.style.setProperty("--spy", (fallR * 2.2).toFixed(1) + "deg");
-      dropIn.style.setProperty("--fall", clamp(Math.abs(dScroll) / 14 + .4, 0, 1).toFixed(2));
-      alt.textContent = String(Math.max(0, Math.round((1 - Math.max(p, dive)) * 999))).padStart(4, "0");
+      ws(main, "--spy", (fallR * 2.2).toFixed(1) + "deg");
+      ws(dropIn, "--fall", clamp(Math.abs(dScroll) / 14 + .4, 0, 1).toFixed(2));
+      ws(alt, "text", String(Math.max(0, Math.round((1 - Math.max(p, dive)) * 999))).padStart(4, "0"));
       // удар — раньше: как только лента поднялась к середине экрана
       if (!early && (br.top < vh * .72 || (dive > .6 && Math.abs(fallY - hitY) < 10))) {
-        state = "fall"; midDone = true; alt.textContent = "0000"; main.style.setProperty("--spy", "0deg");
+        state = "fall"; midDone = true; ws(alt, "text", "0000"); ws(main, "--spy", "0deg");
         const ix = vw / 2, iy = Math.min(Math.max(hitY + size * .45, vh * .2), vh * .8);
         band.classList.remove("hit"); void band.offsetWidth; band.classList.add("hit");
         flash.style.setProperty("--fx", ix + "px"); flash.style.setProperty("--fy", iy + "px");
@@ -1976,9 +2254,9 @@ function faller(){
           boom.animate([{ transform: "scale(.4)", opacity: 1, borderWidth: "4px" }, { transform: `scale(${sc})`, opacity: 0, borderWidth: "1px" }], { duration: 1000, delay: dl, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = () => boom.remove();
         }
         shatter(ix, iy - 20, true);
-        dropIn.style.setProperty("--fall", .35);
+        ws(dropIn, "--fall", "0.35");
       } else if (dr.top > vh * .7) {   // пролистали обратно вверх — снова на части
-        state = "fall"; shatter(fallX, fallY, false); dropIn.style.setProperty("--fall", .35);
+        state = "fall"; shatter(fallX, fallY, false); ws(dropIn, "--fall", "0.35");
       }
     }
     if (state === "gather") {
@@ -1998,7 +2276,7 @@ function faller(){
         placeMain(M.x, M.y, 1);
         burstAt(M.x, M.y, 30);
         // прыжок на площадку: вверх и вниз по дуге
-        const dx = px - M.x, dy = py - M.y, w = main.offsetWidth / 2;
+        const dx = px - M.x, dy = py - M.y, w = mw() / 2;
         main.animate([
           { transform: `translate(${M.x - w}px,${M.y - w}px) scale(.6)` },
           { transform: `translate(${M.x - w}px,${M.y - w}px) scale(1.15)`, offset: .18 },
@@ -2007,8 +2285,8 @@ function faller(){
           { transform: `translate(${px - w}px,${py - w}px) scale(1.45)` },
         ], { duration: 1150, easing: "cubic-bezier(.3,.7,.3,1)" }).onfinish = () => {
           if (state !== "merged") return;
-          state = "landed"; placeMain(px, py, 1.45); main.style.setProperty("--spy", "0deg"); main.style.setProperty("--spx", "0deg");
-          main.classList.add("landed"); fin.classList.add("hit"); burstAt(px, py + main.offsetWidth * .5, 46);
+          state = "landed"; placeMain(px, py, 1.45); ws(main, "--spy", "0deg"); ws(main, "--spx", "0deg");
+          main.classList.add("landed"); fin.classList.add("hit"); burstAt(px, py + mw() * .5, 46);
           setTimeout(() => fin.classList.add("named"), 450);
         };
         setTimeout(() => main.classList.remove("merge"), 800);
@@ -2019,19 +2297,19 @@ function faller(){
     // ---- конец страницы: монета падает между надписями, внизу ждёт начало ----
     const orc = outro.getBoundingClientRect(), crc = clone.getBoundingClientRect();
     const op = clamp((vh - orc.top) / Math.max(1, orc.height + vh), 0, 1);
-    orows.forEach((r, i) => r.style.setProperty("--ox", (Number(r.dataset.dir) * (op * vw * 1.1 + i * 30) - vw * (.1 + (i % 3) * .1)).toFixed(1) + "px"));
+    orows.forEach((r, i) => ws(r, "--ox", (Number(r.dataset.dir) * (op * vw * 1.1 + i * 30) - vw * (.1 + (i % 3) * .1)).toFixed(1) + "px"));
     // минимум 4,5 с на этой части: скорость = путь / 5 с
     FX.outro = orc.top < vh * .3 && orc.bottom > vh * .3 ? Math.max(.12, orc.height / vh / 2.4) : 0;
     if (state === "landed" && orc.top < vh * .75) { state = "outro"; outroX = px; outroY = py; outroS = 1.45; main.classList.remove("landed"); }
     if (state === "outro" || state === "loopfall") {
       spinY += (2.2 + Math.abs(dScroll) * 1.1) * k;   // монета переворачивается: орёл — решка
-      main.style.setProperty("--spy", spinY.toFixed(1) + "deg"); main.style.setProperty("--spx", (Math.sin(now / 900) * 16).toFixed(1) + "deg");
+      ws(main, "--spy", spinY.toFixed(1) + "deg"); ws(main, "--spx", (Math.sin(now / 900) * 16).toFixed(1) + "deg");
     }
     if (state === "outro") {
       const tx = vw / 2 + Math.sin(op * Math.PI * 4) * vw * (phone ? .12 : .2), ty = vh * .42;
       outroX = lerp(outroX, tx, 1 - Math.pow(.93, k)); outroY = lerp(outroY, ty, 1 - Math.pow(.9, k)); outroS = lerp(outroS, phone ? 2.1 : 2.6, .04 * k);
       placeMain(outroX, outroY, outroS, Math.sin(now / 1300) * 8);
-      if (orc.top > vh * .8) { state = "landed"; main.style.setProperty("--spy", "0deg"); main.style.setProperty("--spx", "0deg"); main.classList.add("landed"); }
+      if (orc.top > vh * .8) { state = "landed"; ws(main, "--spy", "0deg"); ws(main, "--spx", "0deg"); main.classList.add("landed"); }
       if (crc.top < vh * .85) state = "loopfall";
     }
     // заголовок, на который падает монета: копия внизу или настоящий наверху (после переноса)
@@ -2044,7 +2322,7 @@ function faller(){
       if (crc.top > vh * .95 && tEl === ctl) state = "outro";
       else if (hitY > 0 && hitY < vh && Math.hypot(outroX - hitX, outroY - hitY) < 14) {
         state = "fall"; main.classList.remove("show", "falling");
-        main.style.setProperty("--spy", "0deg"); main.style.setProperty("--spx", "0deg");
+        ws(main, "--spy", "0deg"); ws(main, "--spx", "0deg");
         tEl.classList.remove("hit"); void tEl.offsetWidth; tEl.classList.add("hit");
         burstAt(hitX, hitY, 80);
         flash.style.setProperty("--fx", hitX + "px"); flash.style.setProperty("--fy", hitY + "px");
@@ -2078,7 +2356,7 @@ function faller(){
       main.classList.remove("show", "landed"); fin.classList.remove("hit");
       B.forEach((b) => { b.x = px; b.y = Math.min(py, vh - 40); b.vx = (Math.random() - .5) * 5; b.vy = -2 - Math.random() * 3; b.va = (Math.random() - .5) * 5; b.alive = true; b.el.classList.add("on"); });
     }
-    for (const b of B) b.el.style.transform = `translate(${(b.x - b.r).toFixed(1)}px,${(b.y - b.r).toFixed(1)}px) rotate(${(b.a % 360).toFixed(1)}deg)`;
+    for (const b of B) ws(b.el, "transform", `translate(${(b.x - b.r).toFixed(1)}px,${(b.y - b.r).toFixed(1)}px) rotate(${(b.a % 360).toFixed(1)}deg)`);
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
@@ -2106,7 +2384,7 @@ function burstAt(x, y, count = 46){
 /* ===== шапка: прячется при прокрутке вниз ===== */
 function navFx(){
   const nav = $("#nav"); let ly = scrollY;
-  addEventListener("scroll", () => { const y = scrollY; nav.classList.toggle("scrolled", y > 30); nav.classList.toggle("hide", y > 300 && y > ly && !document.body.classList.contains("menu")); ly = y; }, { passive: true });
+  (function nl(){ const y = scrollY; if (y !== ly) { nav.classList.toggle("scrolled", y > 30); nav.classList.toggle("hide", y > 300 && y > ly && !document.body.classList.contains("menu")); ly = y; } requestAnimationFrame(nl); })();
   $("#burger").addEventListener("click", () => document.body.classList.toggle("menu"));
   $$("#mmenu a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("menu")));
   const clock = $("#clock"); setInterval(() => { clock.textContent = new Date().toISOString().slice(11, 19); }, 1000);
@@ -2296,6 +2574,7 @@ function bg3d(){
   let mx = 0, my = 0, sx = 0, sy = 0;
   addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
   (function tick(){
+    if (window.RDX_LITE) return requestAnimationFrame(tick);   // в оптимизированном режиме фигур нет
     const vw = innerWidth, vh = innerHeight, span = vh * 1.5, y = scrollY;
     sx = lerp(sx, mx, .05); sy = lerp(sy, my, .05);
     for (const it of items) {
@@ -2303,8 +2582,8 @@ function bg3d(){
       const py = (((it.y * span - y * it.d) % span) + span) % span - vh * .25 - it.sz / 2;
       const px = it.x * vw - it.sz / 2 + sx * 60 * it.d * 2;
       const fy = py + sy * 40 * it.d, out = fy > vh + it.sz * .8 || fy < -it.sz * 1.8;
-      if (out !== it.out) { it.out = out; it.el.style.visibility = out ? "hidden" : ""; }
-      if (!out) it.el.style.transform = `translate3d(${px.toFixed(1)}px,${fy.toFixed(1)}px,${it.z.toFixed(0)}px)`;
+      if (out !== it.out) { it.out = out; ws(it.el, "display", out ? "none" : ""); }
+      if (!out) ws(it.el, "transform", `translate3d(${px.toFixed(1)}px,${fy.toFixed(1)}px,${it.z.toFixed(0)}px)`);
     }
     requestAnimationFrame(tick);
   })();
@@ -2329,45 +2608,45 @@ function scrollFx(){
     const y = scrollY, vh = innerHeight, max = Math.max(1, root.scrollHeight - vh), f = fit();
     vy = lerp(vy, y - ly, .2 * k); ly = y;
     const p = clamp(y / max, 0, 1);
-    prog.style.transform = `scaleX(${p.toFixed(4)})`;
-    depthN.textContent = String(Math.round(p * 999)).padStart(3, "0");
+    ws(prog, "transform", `scaleX(${p.toFixed(4)})`);
+    ws(depthN, "text", String(Math.round(p * 999)).padStart(3, "0"));
     // объёмные заголовки наклоняются: ниже середины экрана — «лежат», у середины — встают ровно
     t3.forEach((el, i) => {
       const r = el.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
       const c = clamp(((r.top + r.height / 2) - vh * .45) / vh, -1, 1);
       t3s[i].x = lerp(t3s[i].x, c * 34, .12 * k); t3s[i].y = lerp(t3s[i].y, mx * 14, .08 * k);
-      el.style.setProperty("--trx", t3s[i].x.toFixed(2) + "deg"); el.style.setProperty("--try", t3s[i].y.toFixed(2) + "deg");
+      ws(el, "--trx", t3s[i].x.toFixed(2) + "deg"); ws(el, "--try", t3s[i].y.toFixed(2) + "deg");
     });
     // герой разлетается
     hpS = window.RDX_SNAP ? clamp(y / (vh * .85), 0, 1) : lerp(hpS, clamp(y / (vh * .85), 0, 1), 1 - Math.pow(.8, k)); const hp = hpS;
     if (window.RDX_SNAP) { window.RDX_SNAP = false; vy = 0; ly = y; }
     if (rows[0]) {
-      rows[0].style.transform = `translateX(${(-hp * 22).toFixed(2)}vw) scale(${(1 - hp * .1).toFixed(3)})`;
-      rows[1].style.transform = `translateX(${(hp * 22).toFixed(2)}vw) scale(${(1 - hp * .1).toFixed(3)})`;
-      rows.forEach(r => { r.style.opacity = (1 - hp * 1.1).toFixed(3); r.style.filter = hp > .02 ? `blur(${(hp * 10).toFixed(1)}px)` : ""; });
-      lead.style.transform = `translateY(${(-hp * 80).toFixed(1)}px)`; lead.style.opacity = (1 - hp * 1.4).toFixed(3);
+      ws(rows[0], "transform", `translateX(${(-hp * 22).toFixed(2)}vw) scale(${(1 - hp * .1).toFixed(3)})`);
+      ws(rows[1], "transform", `translateX(${(hp * 22).toFixed(2)}vw) scale(${(1 - hp * .1).toFixed(3)})`);
+      rows.forEach(r => { ws(r, "opacity", (1 - hp * 1.1).toFixed(3)); ws(r, "filter", hp > .02 ? `blur(${(hp * 10).toFixed(1)}px)` : ""); });
+      ws(lead, "transform", `translateY(${(-hp * 80).toFixed(1)}px)`); ws(lead, "opacity", (1 - hp * 1.4).toFixed(3));
     }
-    emb.style.setProperty("--hr", (y * .06).toFixed(2) + "deg"); emb.style.setProperty("--hy", (mx * 24).toFixed(2) + "deg"); emb.style.setProperty("--hx", (-my * 18).toFixed(2) + "deg");
+    ws(emb, "--hr", (y * .06).toFixed(2) + "deg"); ws(emb, "--hy", (mx * 24).toFixed(2) + "deg"); ws(emb, "--hx", (-my * 18).toFixed(2) + "deg");
     // секции наезжают
     for (const c of curtains) {
       const r = c.getBoundingClientRect(); const e = clamp((vh - r.top) / (vh * .7), 0, 1);
       const x = clamp((-r.bottom + vh * .9) / (vh * .7), 0, 1);   // секция уходит вверх — отъезжает назад
       const cw = c._w || (c._w = c.querySelector(":scope>.wrap") || c);   // переменные — прямо на блок, который двигается
-      cw.style.setProperty("--e", (e * e * (3 - 2 * e)).toFixed(3)); cw.style.setProperty("--x", (x * x).toFixed(3));
+      ws(cw, "--e", (e * e * (3 - 2 * e)).toFixed(3)); ws(cw, "--x", (x * x).toFixed(3));
     }
-    for (const t of tapes) { const r = t.getBoundingClientRect(); t.style.setProperty("--t", clamp((vh - r.top) / (vh * .8), 0, 1).toFixed(3)); }
+    for (const t of tapes) { const r = t.getBoundingClientRect(); ws(t, "--t", clamp((vh - r.top) / (vh * .8), 0, 1).toFixed(3)); }
     // горизонтальный трек
     if (pin && innerWidth > 900) {
       const r = pin.getBoundingClientRect(), total = pin.offsetHeight * f - vh;
       ppS = lerp(ppS, clamp(-r.top / Math.max(1, total), 0, 1), 1 - Math.pow(.82, k)); const pp = ppS;
       const dist = track.scrollWidth - innerWidth / f + 40;
       track.style.transform = `translateX(${(-pp * dist).toFixed(1)}px)`;
-      pinBar.style.setProperty("--pp", pp.toFixed(3));
-      pinN.textContent = String(Math.min(4, 1 + Math.floor(pp * 4))).padStart(2, "0") + "/04";
+      ws(pinBar, "--pp", pp.toFixed(3));
+      ws(pinN, "text", String(Math.min(4, 1 + Math.floor(pp * 4))).padStart(2, "0") + "/04");
       cards.forEach((c, i) => {
         const cr = c.getBoundingClientRect(), mid = (cr.left + cr.width / 2) / innerWidth - .5;
-        c.style.setProperty("--pr", (mid * -6).toFixed(2) + "deg"); c.style.setProperty("--py", (Math.abs(mid) * 60).toFixed(1) + "px");
-        c.querySelector(".bigN").style.setProperty("--nx", (mid * 120).toFixed(1) + "px");
+        ws(c, "--pr", (mid * -6).toFixed(2) + "deg"); ws(c, "--py", (Math.abs(mid) * 60).toFixed(1) + "px");
+        ws(c._n || (c._n = c.querySelector(".bigN")), "--nx", (mid * 120).toFixed(1) + "px");
         if (mid < .35 && !pinDone.has(i)) { pinDone.add(i); const b = c.querySelector(".bar i"); if (b) b.style.setProperty("--fill", 1); }
         if (mid < .42) c.classList.add("in");   // описание отдела проявляется по словам, когда карточка выехала на экран
       });
@@ -2384,7 +2663,7 @@ function scrollFx(){
   }
   requestAnimationFrame(frame);
   // периодический глитч заголовка
-  setInterval(() => { if (scrollY < innerHeight && !document.hidden) { const t = $("#title"); t.classList.remove("glitch"); void t.offsetWidth; t.classList.add("glitch"); } }, 4200);
+  setInterval(() => { if (scrollY < innerHeight && !document.hidden && !window.RDX_LITE) { const t = $("#title"); t.classList.remove("glitch"); void t.offsetWidth; t.classList.add("glitch"); } }, 4200);
 }
 
 /* ===== расшифровка заголовков при появлении ===== */
@@ -2431,6 +2710,32 @@ $("#year").textContent = new Date().getFullYear();
 splitTitle(); applyLang(); tgLinks();
 boot(() => { reveals(); titleFx(); scrambleWatch(); });
 smooth(); bg3d(); account(); cursor(); embers(); bands(); navFx(); form(); faller(); scrollFx(); clickBoom(); liveStats();
+(function flushLoop(){ wflush(); requestAnimationFrame(flushLoop); })();
+(function liteMode(){
+  const sw = $("#liteSw"), root = document.documentElement;
+  const set = (on, save, msg) => {
+    window.RDX_LITE = on; root.classList.toggle("lite", on); sw.checked = on;
+    if (on) $$("#title .row").forEach(r => { r.style.filter = ""; if (r._ws) r._ws.filter = ""; });
+    if (save) { try { localStorage.setItem("rdx_lite", on ? "1" : "0"); } catch (e) {} window.RDX_LITE_AUTO = false; }
+    if (msg) toast(I18N[lang][msg]);
+  };
+  sw.checked = !!window.RDX_LITE;
+  sw.addEventListener("change", () => set(sw.checked, true, sw.checked ? "lite.on" : "lite.off"));
+  // телефон сам не тянет: замер плавности в первые секунды (только если человек ещё не выбирал)
+  if (window.RDX_LITE || !window.RDX_LITE_AUTO || !window.RDX_MOB) return;
+  setTimeout(() => {
+    const t = []; let last = 0, t0 = performance.now();
+    (function m(now){ if (last) t.push(now - last); last = now; if (now - t0 < 3000) return requestAnimationFrame(m);
+      if (document.hidden || t.length < 10) return;
+      t.sort((a, b) => a - b); const med = t[t.length >> 1], slow = t.filter(x => x > 50).length / t.length;
+      if (med > 40 || slow > .3) set(true, false, "lite.auto");
+    })(t0);
+  }, 3500);
+})();
+(function pauseOff(){
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("zz", !e.isIntersecting)), { rootMargin: "300px 0px" });
+  $$("main > section, footer").forEach(s => io.observe(s));
+})();
 </script>
 </body>
 </html>
