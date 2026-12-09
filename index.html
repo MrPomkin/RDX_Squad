@@ -19,11 +19,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>
 /* масштаб под экран: большие и ультраширокие мониторы — крупнее, узкие телефоны — чуть мельче */
-/* оптимизированный режим: выбор человека из меню важнее; иначе включается сам на старых телефонах */
-(function(){var r=document.documentElement,s=null;try{s=localStorage.getItem("rdx_lite")}catch(e){}
-var u=navigator.userAgent,mob=/Android|iPhone|iPad|iPod|Mobile/i.test(u)||(navigator.maxTouchPoints>1&&/Macintosh/.test(u)),a=/Android (\d+)/.exec(u),i=/OS (\d+)_\d+(_\d+)? like Mac OS X/.exec(u),old=false;
-if(mob){if((navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4)old=true;if(a&&+a[1]<=12)old=true;if(i&&+i[1]<=16)old=true}
-window.RDX_LITE=s==="1"||(s!=="0"&&old);window.RDX_LITE_AUTO=s==null;window.RDX_MOB=mob;if(window.RDX_LITE)r.classList.add("lite")})();
+/* оптимизированный режим: по умолчанию выключен, включает сам человек в меню ☰ */
+(function(){var s=null;try{s=localStorage.getItem("rdx_lite")}catch(e){}window.RDX_LITE=s==="1";if(window.RDX_LITE)document.documentElement.classList.add("lite")})();
 (function(){var r=document.documentElement;function fit(){var w=innerWidth,h=innerHeight,z=1;if(w>=1500)z=Math.min(w/1440,h/860);else if(w<360)z=w/360;z=Math.max(.85,Math.min(2.6,z));r.style.setProperty("--fit",z.toFixed(3));window.RDX_FIT=parseFloat(z.toFixed(3))}fit();addEventListener("resize",fit)})();
 </script>
 <style>
@@ -411,7 +408,8 @@ html.lenis{scroll-behavior:auto}
 /* тумблер в меню */
 .mlite{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);cursor:pointer;opacity:0;transform:translateY(20px);transition:opacity .4s .3s,transform .5s var(--ease) .3s;-webkit-tap-highlight-color:transparent}
 body.menu .mlite{opacity:1;transform:none}
-.mlite b{display:block;font:700 15px/1.25 var(--display);color:var(--ink)}
+.mlite>span{flex:1 1 auto;min-width:0}
+.mlite b{display:block;font:700 clamp(12px,3.6vw,15px)/1.25 var(--display);color:var(--ink);overflow-wrap:anywhere}
 .mlite small{display:block;margin-top:4px;font:400 12px/1.35 var(--body);color:var(--muted)}
 .mlite input{position:absolute;opacity:0;pointer-events:none}
 .mlite .sw{flex:none;position:relative;width:48px;height:28px;border-radius:99px;background:var(--panel2);border:1px solid var(--line2);transition:background .25s,border-color .25s}
@@ -1090,7 +1088,7 @@ function wflush(){
 /* ===== языки ===== */
 const I18N = {
   ru: {
-    "nav.about":"Кто мы","nav.gallery":"Снимки","nav.apply":"Заявка","nav.help":"Нужна помощь","nav.bot":"Открыть бота","o.1":"РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ","o.2":"ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ","o.3":"РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА","o.4":"ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ","o.5":"НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА","o.6":"НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ","f.tzK":"UTC+2 / Калининград","f.tzM":"UTC+3 / Москва","f.tzE":"Европа","f.tzO":"Другое","lite.t":"Оптимизированный режим","lite.d":"Меньше эффектов — плавнее на слабых телефонах","lite.on":"Включён оптимизированный режим","lite.off":"Оптимизированный режим выключен","lite.auto":"Телефон не тянет все эффекты — включён оптимизированный режим (☰ → выключить)",
+    "nav.about":"Кто мы","nav.gallery":"Снимки","nav.apply":"Заявка","nav.help":"Нужна помощь","nav.bot":"Открыть бота","o.1":"РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ","o.2":"ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ","o.3":"РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА","o.4":"ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ","o.5":"НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА","o.6":"НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ","f.tzK":"UTC+2 / Калининград","f.tzM":"UTC+3 / Москва","f.tzE":"Европа","f.tzO":"Другое","lite.t":"Оптимизированный режим","lite.d":"Меньше эффектов — плавнее на слабых телефонах","lite.on":"Включён оптимизированный режим","lite.off":"Оптимизированный режим выключен",
     "hero.tag1":"Animal Company","hero.tag2":"Сквад","hero.tag3":"Набор открыт",
     "hero.lead":"<b>Revolvers and Explosives.</b> Мы исследуем каждый уголок Animal Company, проводим регулярные рейды и захватываем позиции других кланов.",
     "hero.apply":"Подать заявку","hero.bot":"Открыть бота","hero.scroll":"Листай",
@@ -1124,7 +1122,7 @@ const I18N = {
     "fin.tag":"Конец досье","fin.sub":"RDX Squad · Animal Company","foot.na":"Фан-сквад. Не связан с разработчиками Animal Company.","toast.copy":"Скопировано"
   },
   en: {
-    "nav.about":"Who we are","nav.gallery":"Shots","nav.apply":"Apply","nav.help":"Need help","nav.bot":"Open the bot","o.1":"RAIDS · CAPTURE &nbsp;·&nbsp; RAIDS · CAPTURE &nbsp;·&nbsp; RAIDS · CAPTURE","o.2":"ECONOMY · ASSAULT &nbsp;·&nbsp; ECONOMY · ASSAULT &nbsp;·&nbsp; ECONOMY · ASSAULT","o.3":"REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES","o.4":"CHAIN REACTION &nbsp;·&nbsp; CHAIN REACTION &nbsp;·&nbsp; CHAIN REACTION","o.5":"SCIENCE · ECONOMY &nbsp;·&nbsp; SCIENCE · ECONOMY &nbsp;·&nbsp; SCIENCE · ECONOMY","o.6":"RECRUITING OPEN &nbsp;·&nbsp; RECRUITING OPEN &nbsp;·&nbsp; RECRUITING OPEN","f.tzK":"UTC+2 / Kaliningrad","f.tzM":"UTC+3 / Moscow","f.tzE":"Europe","f.tzO":"Other","lite.t":"Optimized mode","lite.d":"Fewer effects — smoother on weaker phones","lite.on":"Optimized mode is on","lite.off":"Optimized mode is off","lite.auto":"Your phone struggles with all the effects — optimized mode is on (☰ to turn off)",
+    "nav.about":"Who we are","nav.gallery":"Shots","nav.apply":"Apply","nav.help":"Need help","nav.bot":"Open the bot","o.1":"RAIDS · CAPTURE &nbsp;·&nbsp; RAIDS · CAPTURE &nbsp;·&nbsp; RAIDS · CAPTURE","o.2":"ECONOMY · ASSAULT &nbsp;·&nbsp; ECONOMY · ASSAULT &nbsp;·&nbsp; ECONOMY · ASSAULT","o.3":"REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES","o.4":"CHAIN REACTION &nbsp;·&nbsp; CHAIN REACTION &nbsp;·&nbsp; CHAIN REACTION","o.5":"SCIENCE · ECONOMY &nbsp;·&nbsp; SCIENCE · ECONOMY &nbsp;·&nbsp; SCIENCE · ECONOMY","o.6":"RECRUITING OPEN &nbsp;·&nbsp; RECRUITING OPEN &nbsp;·&nbsp; RECRUITING OPEN","f.tzK":"UTC+2 / Kaliningrad","f.tzM":"UTC+3 / Moscow","f.tzE":"Europe","f.tzO":"Other","lite.t":"Optimized mode","lite.d":"Fewer effects — smoother on weaker phones","lite.on":"Optimized mode is on","lite.off":"Optimized mode is off",
     "hero.tag1":"Animal Company","hero.tag2":"Squad","hero.tag3":"Recruiting",
     "hero.lead":"<b>Revolvers and Explosives.</b> We explore every corner of Animal Company, run regular raids and take over the positions of other clans.",
     "hero.apply":"Apply now","hero.bot":"Open the bot","hero.scroll":"Scroll",
@@ -1157,7 +1155,7 @@ const I18N = {
     "fin.tag":"End of dossier","fin.sub":"RDX Squad · Animal Company","foot.na":"Fan squad. Not affiliated with the Animal Company developers.","toast.copy":"Copied"
   },
   uk: {
-    "nav.about":"Хто ми","nav.gallery":"Знімки","nav.apply":"Заявка","nav.help":"Потрібна допомога","nav.bot":"Відкрити бота","o.1":"РЕЙДИ · ЗАХОПЛЕННЯ &nbsp;·&nbsp; РЕЙДИ · ЗАХОПЛЕННЯ &nbsp;·&nbsp; РЕЙДИ · ЗАХОПЛЕННЯ","o.2":"ЕКОНОМІКА · ШТУРМ &nbsp;·&nbsp; ЕКОНОМІКА · ШТУРМ &nbsp;·&nbsp; ЕКОНОМІКА · ШТУРМ","o.3":"РЕВОЛЬВЕРИ Й ВИБУХІВКА &nbsp;·&nbsp; РЕВОЛЬВЕРИ Й ВИБУХІВКА &nbsp;·&nbsp; РЕВОЛЬВЕРИ Й ВИБУХІВКА","o.4":"ЛАНЦЮГОВА РЕАКЦІЯ &nbsp;·&nbsp; ЛАНЦЮГОВА РЕАКЦІЯ &nbsp;·&nbsp; ЛАНЦЮГОВА РЕАКЦІЯ","o.5":"НАУКА · ЕКОНОМІКА &nbsp;·&nbsp; НАУКА · ЕКОНОМІКА &nbsp;·&nbsp; НАУКА · ЕКОНОМІКА","o.6":"НАБІР ВІДКРИТО &nbsp;·&nbsp; НАБІР ВІДКРИТО &nbsp;·&nbsp; НАБІР ВІДКРИТО","f.tzK":"UTC+2 / Калінінград","f.tzM":"UTC+3 / Москва","f.tzE":"Європа","f.tzO":"Інше","lite.t":"Оптимізований режим","lite.d":"Менше ефектів — плавніше на слабких телефонах","lite.on":"Увімкнено оптимізований режим","lite.off":"Оптимізований режим вимкнено","lite.auto":"Телефон не тягне всі ефекти — увімкнено оптимізований режим (☰ → вимкнути)",
+    "nav.about":"Хто ми","nav.gallery":"Знімки","nav.apply":"Заявка","nav.help":"Потрібна допомога","nav.bot":"Відкрити бота","o.1":"РЕЙДИ · ЗАХОПЛЕННЯ &nbsp;·&nbsp; РЕЙДИ · ЗАХОПЛЕННЯ &nbsp;·&nbsp; РЕЙДИ · ЗАХОПЛЕННЯ","o.2":"ЕКОНОМІКА · ШТУРМ &nbsp;·&nbsp; ЕКОНОМІКА · ШТУРМ &nbsp;·&nbsp; ЕКОНОМІКА · ШТУРМ","o.3":"РЕВОЛЬВЕРИ Й ВИБУХІВКА &nbsp;·&nbsp; РЕВОЛЬВЕРИ Й ВИБУХІВКА &nbsp;·&nbsp; РЕВОЛЬВЕРИ Й ВИБУХІВКА","o.4":"ЛАНЦЮГОВА РЕАКЦІЯ &nbsp;·&nbsp; ЛАНЦЮГОВА РЕАКЦІЯ &nbsp;·&nbsp; ЛАНЦЮГОВА РЕАКЦІЯ","o.5":"НАУКА · ЕКОНОМІКА &nbsp;·&nbsp; НАУКА · ЕКОНОМІКА &nbsp;·&nbsp; НАУКА · ЕКОНОМІКА","o.6":"НАБІР ВІДКРИТО &nbsp;·&nbsp; НАБІР ВІДКРИТО &nbsp;·&nbsp; НАБІР ВІДКРИТО","f.tzK":"UTC+2 / Калінінград","f.tzM":"UTC+3 / Москва","f.tzE":"Європа","f.tzO":"Інше","lite.t":"Оптимізований режим","lite.d":"Менше ефектів — плавніше на слабких телефонах","lite.on":"Увімкнено оптимізований режим","lite.off":"Оптимізований режим вимкнено",
     "hero.tag1":"Animal Company","hero.tag2":"Сквад","hero.tag3":"Набір відкрито",
     "hero.lead":"<b>Revolvers and Explosives.</b> Ми досліджуємо кожен куточок Animal Company, проводимо регулярні рейди та захоплюємо позиції інших кланів.",
     "hero.apply":"Подати заявку","hero.bot":"Відкрити бота","hero.scroll":"Гортай",
@@ -2716,21 +2714,11 @@ smooth(); bg3d(); account(); cursor(); embers(); bands(); navFx(); form(); falle
   const set = (on, save, msg) => {
     window.RDX_LITE = on; root.classList.toggle("lite", on); sw.checked = on;
     if (on) $$("#title .row").forEach(r => { r.style.filter = ""; if (r._ws) r._ws.filter = ""; });
-    if (save) { try { localStorage.setItem("rdx_lite", on ? "1" : "0"); } catch (e) {} window.RDX_LITE_AUTO = false; }
+    if (save) { try { localStorage.setItem("rdx_lite", on ? "1" : "0"); } catch (e) {} }
     if (msg) toast(I18N[lang][msg]);
   };
   sw.checked = !!window.RDX_LITE;
   sw.addEventListener("change", () => set(sw.checked, true, sw.checked ? "lite.on" : "lite.off"));
-  // телефон сам не тянет: замер плавности в первые секунды (только если человек ещё не выбирал)
-  if (window.RDX_LITE || !window.RDX_LITE_AUTO || !window.RDX_MOB) return;
-  setTimeout(() => {
-    const t = []; let last = 0, t0 = performance.now();
-    (function m(now){ if (last) t.push(now - last); last = now; if (now - t0 < 3000) return requestAnimationFrame(m);
-      if (document.hidden || t.length < 10) return;
-      t.sort((a, b) => a - b); const med = t[t.length >> 1], slow = t.filter(x => x > 50).length / t.length;
-      if (med > 40 || slow > .3) set(true, false, "lite.auto");
-    })(t0);
-  }, 3500);
 })();
 (function pauseOff(){
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("zz", !e.isIntersecting)), { rootMargin: "300px 0px" });
