@@ -479,6 +479,7 @@ footer{position:relative}
 .ax-go{justify-content:center}
 .ax-link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;justify-self:start;padding:0;font:inherit}
 .ax-err{color:#ff8a7a;min-height:1.4em;margin:14px 0 0}
+.ax-err.ok{color:#3ddc84}
 .ax-err a{color:var(--or)}
 .ax-safe{color:var(--dim);font-size:11px;letter-spacing:.04em;margin-top:22px;line-height:1.6}
 .ax-qr{background:#fff;padding:12px;border-radius:14px;width:max-content;margin:0 auto}
@@ -804,13 +805,13 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
     <div class="wrap">
       <div class="sec-head">
         <div><div class="idx">01 / <span data-i18n="about.idx">Досье</span></div><h2 class="split" data-i18n="about.h">Кто мы</h2></div>
-        <p class="rv" data-i18n="about.p">Небольшая команда игроков, которые любят разбирать игру до винтика и играть вместе, а не каждый сам за себя.</p>
+        <p class="rv" data-i18n="about.p">Небольшая команда игроков, которые играют вместе и любят грифить.</p>
       </div>
       <div class="about-grid">
         <article class="card wide tilt rv">
           <span class="tag">FILE · 01</span>
           <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3"/><path d="M7 15h10"/></svg></div>
-          <p class="manifest" data-i18n-html="about.manifest">Мы — <span class="hl">Revolvers and Explosives</span>: револьверы и взрывчатка. Сквад <span class="hl">гриферов</span>: изучаем карты и механики, грифим чужие базы, ведём рейды и захватываем позиции, а потом разбираем каждый бой. <span class="hl">Взрывные</span> — потому что так мы и играем.</p>
+          <p class="manifest" data-i18n-html="about.manifest">Мы — <span class="hl">Revolvers and Explosives</span>: револьверы и взрывчатка. Сквад <span class="hl">гриферов</span>: изучаем карты и механики, грифим чужие кланы, ведём рейды и захватываем позиции, а потом разбираем каждый бой. <span class="hl">Взрывные</span> — потому что так мы и играем.</p>
           <div class="stats">
             <div class="stat"><b data-count="4" id="statMembers">0</b><span data-i18n="about.s1">бойцов в составе</span></div>
             <div class="stat"><b data-count="100" data-suffix="%">0</b><span data-i18n="about.s2">эффективность</span></div>
@@ -820,7 +821,7 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
           <span class="tag">FILE · 02</span>
           <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
           <h3 data-i18n="about.c2h">Кодекс</h3>
-          <p data-i18n="about.c2p">Своих не бросаем и не подводим. Проиграли — разбираем ошибки, выиграли — разбираем, что сработало.</p>
+          <p data-i18n="about.c2p">Каждый боец RDX соблюдает четыре правила: без предательства, без деанона, без коррупции и без обмана.</p>
         </article>
         <article class="card tilt rv">
           <span class="tag">FILE · 03</span>
@@ -1094,10 +1095,10 @@ const I18N = {
     "hero.apply":"Подать заявку","hero.bot":"Открыть бота","hero.scroll":"Листай",
     "band.a":"Revolvers <em></em> and <em></em> Explosives <em></em> RDX Squad <em></em>",
     "drop.label":"Свободное падение","band.b":"Набор открыт <em></em> Заявка за 2 минуты <em></em> Ответ в Telegram <em></em>",
-    "about.idx":"Досье","about.h":"Кто мы","about.p":"Небольшая команда игроков, которые любят разбирать игру до винтика и играть вместе, а не каждый сам за себя.",
-    "about.manifest":"Мы — <span class=\"hl\">Revolvers and Explosives</span>: револьверы и взрывчатка. Сквад <span class=\"hl\">гриферов</span>: изучаем карты и механики, грифим чужие базы, ведём рейды и захватываем позиции, а потом разбираем каждый бой. <span class=\"hl\">Взрывные</span> — потому что так мы и играем.",
+    "about.idx":"Досье","about.h":"Кто мы","about.p":"Небольшая команда игроков, которые играют вместе и любят грифить.",
+    "about.manifest":"Мы — <span class=\"hl\">Revolvers and Explosives</span>: револьверы и взрывчатка. Сквад <span class=\"hl\">гриферов</span>: изучаем карты и механики, грифим чужие кланы, ведём рейды и захватываем позиции, а потом разбираем каждый бой. <span class=\"hl\">Взрывные</span> — потому что так мы и играем.",
     "about.s1":"бойцов в составе","about.s2":"эффективность",
-    "about.c2h":"Кодекс","about.c2p":"Своих не бросаем и не подводим. Проиграли — разбираем ошибки, выиграли — разбираем, что сработало.",
+    "about.c2h":"Кодекс","about.c2p":"Каждый боец RDX соблюдает четыре правила: без предательства, без деанона, без коррупции и без обмана.",
     "about.c3h":"Операции","about.c3p":"Совместные заходы, тренировки и ивенты внутри сквада. Расписание и сборы — в Telegram.",
     "about.c4h":"Рост","about.c4p":"Новичков учим. Звания внутри сквада получают за вклад и активность, а не за то, кто громче.",
     "dir.idx":"Направления","dir.h":"Отделы RDX","dir.p":"Каждый в скваде знает свою роль. Листай — отделы проедут мимо.","dir.5h":"Ты?","dir.5p":"Подай заявку — и выбери свой отдел.","dir.1h":"Экономика","dir.1p":"Фармеры и дюперы. Добывают ресурсы и игровую валюту и официально обеспечивают ими сквад.","dir.2h":"Штурм","dir.2p":"Боевое ядро сквада. Ведут рейды, грифят и захватывают позиции, защищают своих в бою.",
@@ -1114,7 +1115,7 @@ const I18N = {
     "help.c1h":"Обжаловать бан","help.c1p":"Считаешь, что тебя забанили зря? Опиши ситуацию — командиры пересмотрят.",
     "help.c2h":"Спросить RDX_AI","help.c2p":"ИИ-помощник сквада: подскажет по игре, правилам и заявке. На обычном тарифе — 5 вопросов.",
     "help.c3h":"Написать командирам","help.c3p":"Проблема с заявкой, жалоба или предложение — бот передаст сообщение командирам.","help.go":"Открыть в Telegram",
-    "faq":[["Как попасть в RDX?","Заполни заявку на этом сайте или в боте RDX. Командиры посмотрят анкету и ответят через бота. Иногда зовём на проверочную катку."],
+    "faq":[["Как попасть в RDX?","Заполни заявку на этом сайте или в боте RDX. Командиры посмотрят анкету и ответят через бота. Иногда зовём на проверочную игру."],
       ["Сколько ждать ответа?","Обычно до 48 часов. Ответ придёт от бота — поэтому открой его и нажми «Старт»."],
       ["Меня забанили. Что делать?","Открой бота RDX → «Обжаловать бан». Напиши ник, за что забанили и почему считаешь бан ошибкой. Решение придёт туда же."],
       ["Что такое RDX_AI?","ИИ-помощник сквада в Telegram. На обычном тарифе — 5 вопросов; больше — для участников с привилегиями."],
@@ -1128,10 +1129,10 @@ const I18N = {
     "hero.apply":"Apply now","hero.bot":"Open the bot","hero.scroll":"Scroll",
     "band.a":"Revolvers <em></em> and <em></em> Explosives <em></em> RDX Squad <em></em>",
     "drop.label":"Free fall","band.b":"Recruiting <em></em> Apply in 2 minutes <em></em> Reply in Telegram <em></em>",
-    "about.idx":"Dossier","about.h":"Who we are","about.p":"A small team of players who love taking the game apart and playing together instead of solo.",
-    "about.manifest":"We are <span class=\"hl\">Revolvers and Explosives</span>, a squad of <span class=\"hl\">griefers</span>. We study maps and mechanics, grief other bases, run raids and take positions, then break down every fight. <span class=\"hl\">Explosive</span> — because that's how we play.",
+    "about.idx":"Dossier","about.h":"Who we are","about.p":"A small team of players who play together and love griefing.",
+    "about.manifest":"We are <span class=\"hl\">Revolvers and Explosives</span>, a squad of <span class=\"hl\">griefers</span>. We study maps and mechanics, grief other clans, run raids and take positions, then break down every fight. <span class=\"hl\">Explosive</span> — because that's how we play.",
     "about.s1":"members","about.s2":"efficiency",
-    "about.c2h":"Code","about.c2p":"We never leave our own behind. Lost — we review the mistakes; won — we review what worked.",
+    "about.c2h":"Code","about.c2p":"Every RDX member follows four rules: no betrayal, no doxxing, no corruption and no deception.",
     "about.c3h":"Operations","about.c3p":"Squad runs, training and internal events. Schedules live in Telegram.",
     "about.c4h":"Growth","about.c4p":"We teach newcomers. Ranks are earned by contribution and activity, not by who is loudest.",
     "dir.idx":"Departments","dir.h":"RDX units","dir.p":"Everyone in the squad knows their role. Keep scrolling — the units roll by.","dir.5h":"You?","dir.5p":"Apply and pick your unit.","dir.1h":"Economy","dir.1p":"Farmers and dupers. They gather resources and in-game currency and officially supply the squad.","dir.2h":"Assault","dir.2p":"The squad's combat core. They lead raids, grief and capture positions, and protect our own in battle.","dir.3h":"Science","dir.3p":"The squad's engineers. They raise structures, objects and RDX base defences, and hunt for bugs, secrets and new game mechanics.",
@@ -1161,10 +1162,10 @@ const I18N = {
     "hero.apply":"Подати заявку","hero.bot":"Відкрити бота","hero.scroll":"Гортай",
     "band.a":"Revolvers <em></em> and <em></em> Explosives <em></em> RDX Squad <em></em>",
     "drop.label":"Вільне падіння","band.b":"Набір відкрито <em></em> Заявка за 2 хвилини <em></em> Відповідь у Telegram <em></em>",
-    "about.idx":"Досьє","about.h":"Хто ми","about.p":"Невелика команда гравців, які люблять розбирати гру до гвинтика й грати разом.",
-    "about.manifest":"Ми — <span class=\"hl\">Revolvers and Explosives</span>: револьвери й вибухівка. Сквад <span class=\"hl\">гриферів</span>: вивчаємо карти й механіки, грифимо чужі бази, ведемо рейди й захоплюємо позиції, а потім розбираємо кожен бій. <span class=\"hl\">Вибухові</span> — бо так ми й граємо.",
+    "about.idx":"Досьє","about.h":"Хто ми","about.p":"Невелика команда гравців, які грають разом і люблять грифити.",
+    "about.manifest":"Ми — <span class=\"hl\">Revolvers and Explosives</span>: револьвери й вибухівка. Сквад <span class=\"hl\">гриферів</span>: вивчаємо карти й механіки, грифимо чужі клани, ведемо рейди й захоплюємо позиції, а потім розбираємо кожен бій. <span class=\"hl\">Вибухові</span> — бо так ми й граємо.",
     "about.s1":"бійців у складі","about.s2":"ефективність",
-    "about.c2h":"Кодекс","about.c2p":"Своїх не кидаємо й не підводимо. Програли — розбираємо помилки, виграли — розбираємо, що спрацювало.",
+    "about.c2h":"Кодекс","about.c2p":"Кожен боєць RDX дотримується чотирьох правил: без зради, без деанону, без корупції та без обману.",
     "about.c3h":"Операції","about.c3p":"Спільні заходи, тренування та івенти. Розклад — у Telegram.",
     "about.c4h":"Ріст","about.c4p":"Новачків навчаємо. Звання — за внесок і активність.",
     "dir.idx":"Напрями","dir.h":"Відділи RDX","dir.p":"Кожен у скваді знає свою роль. Гортай — відділи проїдуть повз.","dir.5h":"Ти?","dir.5p":"Подай заявку й обери свій відділ.","dir.1h":"Економіка","dir.1p":"Фармери й дюпери. Добувають ресурси та ігрову валюту й офіційно забезпечують ними сквад.","dir.2h":"Штурм","dir.2p":"Бойове ядро скваду. Ведуть рейди, грифлять і захоплюють позиції, захищають своїх у бою.","dir.3h":"Наука","dir.3p":"Інженери скваду. Зводять споруди, об'єкти й укріплення бази RDX, а також шукають баги, секрети й нові механіки гри.",
@@ -1490,8 +1491,8 @@ function account(){
     W.classList.remove("out"); W.classList.add("in");
     setTimeout(() => { el.hidden = true; W.classList.remove("in"); void W.offsetWidth; W.classList.add("out"); setTimeout(() => { W.classList.remove("out"); busy = false; window.RDX_LOCK = false; }, 950); }, 420);
   };
-  const step = (n) => { A.querySelectorAll(".ax-step").forEach((e) => e.hidden = e.dataset.step !== n); $("#axErr").textContent = ""; const f = A.querySelector('.ax-step[data-step="' + n + '"] input'); if (f) setTimeout(() => f.focus(), 400); };
-  const err = (e, extra) => { const m = $("#axErr"); m.textContent = ax(e) + (extra ? " " : ""); if (extra) m.append(extra); };
+  const step = (n) => { A.querySelectorAll(".ax-step").forEach((e) => e.hidden = e.dataset.step !== n); $("#axErr").textContent = ""; $("#axErr").classList.remove("ok"); const f = A.querySelector('.ax-step[data-step="' + n + '"] input'); if (f) setTimeout(() => f.focus(), 400); };
+  const err = (e, extra) => { const m = $("#axErr"); m.classList.remove("ok"); m.textContent = ax(e) + (extra ? " " : ""); if (extra) m.append(extra); };
   const tabs = (m) => { st.mode = m; A.querySelectorAll(".ax-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === m)); $("#axH").textContent = m === "signup" ? "Sign_In" : "Log_In"; $("#axSub").textContent = ax(m); };
   const load = async (btn, fn) => { btn.classList.add("loading"); btn.disabled = true; try { await fn(); } finally { btn.classList.remove("loading"); btn.disabled = false; } };
   const saveToken = (t) => { st.token = t; try { (($("#axRem").checked) ? localStorage : sessionStorage).setItem("rdx_tok", t); localStorage.removeItem("rdx_pending"); } catch {} };
@@ -1513,7 +1514,7 @@ function account(){
     st.nick = $("#axNick").value.trim().replace(/^@/, "").replace(/^https?:\/\/t\.me\//, "");
     if (!/^[A-Za-z0-9_]{4,32}$/.test(st.nick)) return err("badnick");
     const r = await api({ type: "acc_code", nick: st.nick, mode: st.mode });
-    if (r.ok) { step("code"); $("#axErr").textContent = ax("sent"); return; }
+    if (r.ok) { step("code"); $("#axErr").textContent = ax("sent"); $("#axErr").classList.add("ok"); return; }
     if (r.error === "need_bot") { const a = document.createElement("a"); a.href = "https://t.me/" + (r.bot || CFG.bot) + "?start=site"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "@" + (r.bot || CFG.bot); return err("need_bot", a); }
     err(r.error);
   }));
