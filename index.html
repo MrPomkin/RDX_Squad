@@ -705,6 +705,26 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
 @media (max-width:520px){.shp-grid{grid-template-columns:1fr}.shp-chips button{min-width:calc(33% - 6px);flex:1}.shp-o{grid-template-columns:1fr auto;}.shp-o span:last-child{grid-column:1/-1}}
 html.lite .shp-art::before,html.lite .shp-art svg,html.lite .shp-art *,html.lite .shp-head h2{animation:none!important}
 @media (prefers-reduced-motion:reduce){.shp-card,.shp-panel,.shp-art::before,.shp-art svg,.shp-art *,.shp-head h2{animation:none!important;opacity:1!important;transform:none!important}}
+/* ===== НОВЫЙ ГОД (временно: до 14 января; копия сайта без него — Seals_Manager/site_backups) ===== */
+#nySnow{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+html:not(.ny) #nySnow,html:not(.ny) .ny-garland,html:not(.ny) .ny-greet{display:none}
+.ny-garland{position:absolute;left:0;right:0;bottom:-14px;height:26px;pointer-events:none;display:flex;justify-content:space-between;padding:0 6px;overflow:hidden}
+.ny-garland::before{content:"";position:absolute;left:-2%;right:-2%;top:-12px;height:24px;border-bottom:2px solid rgba(40,60,45,.9);border-radius:0 0 50% 50%/0 0 100% 100%}
+.ny-garland i{position:relative;width:8px;height:13px;margin-top:4px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--b);box-shadow:0 0 10px 2px var(--b);animation:nyBlink 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.ny-garland i::before{content:"";position:absolute;top:-4px;left:2px;width:4px;height:5px;border-radius:1px;background:#3b4a3e}
+.ny-garland i:nth-child(odd){margin-top:9px}
+@keyframes nyBlink{0%,100%{opacity:1;filter:none}50%{opacity:.35;box-shadow:0 0 2px 0 var(--b)}}
+.ny-hat{transform-origin:256px 120px;animation:nyHat 3.2s ease-in-out infinite}
+@keyframes nyHat{50%{transform:rotate(-6deg)}}
+.ny-greet{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:8px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(90deg,rgba(214,40,57,.22),rgba(255,122,26,.14),rgba(61,220,132,.18));font:700 13px/1.2 var(--body);letter-spacing:.06em;color:#fff}
+.ny-greet b{background:linear-gradient(100deg,#fff 20%,#ffd56a 45%,#fff 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shpShine 5s linear infinite}
+.ny-greet span{display:inline-block;animation:nySpin 6s linear infinite}
+@keyframes nySpin{to{transform:rotate(1turn)}}
+html.ny .shp-card::after{content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:22px;pointer-events:none;border-radius:20px 20px 0 0;background:linear-gradient(#fbfdff,#eaf2fc) 0 0/100% 9px no-repeat,radial-gradient(circle at 50% 8px,#eef5fd 8px,transparent 8.6px) 0 0/26px 22px repeat-x,radial-gradient(circle at 50% 9px,#e4eefa 5px,transparent 5.6px) 13px 3px/41px 22px repeat-x;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+html.ny .shp-head h2::after{content:" ❄";-webkit-text-fill-color:#cfe6ff;color:#cfe6ff}
+html.ny .btn-or{background:linear-gradient(135deg,var(--or) 0 70%,#ff4d4d)}
+html.lite .ny-garland i,html.lite .ny-hat,html.lite .ny-greet b,html.lite .ny-greet span{animation:none}
+@media (prefers-reduced-motion:reduce){.ny-garland i,.ny-hat,.ny-greet b,.ny-greet span{animation:none}}
 </style>
 <!-- QR-код для Google Authenticator: qrcode-generator 2.0.4 (MIT, Kazuhiko Arase) -->
 <script src="assets/qr.js" defer></script>
@@ -2086,6 +2106,55 @@ function shop(){
   setTimeout(fromHash, 300);
 }
 
+/* ===== НОВЫЙ ГОД (временно): снег, гирлянда, колпак, поздравление. Включается само с 1 декабря по 14 января ===== */
+function newYear(){
+  const d = new Date(), m = d.getMonth(), day = d.getDate();
+  if (!(m === 11 || (m === 0 && day <= 14))) return;
+  document.documentElement.classList.add("ny");
+  const yr = m === 11 ? d.getFullYear() + 1 : d.getFullYear();
+  const GREET = { ru: "С Новым " + yr + " годом!", en: "Happy New Year " + yr + "!", uk: "З Новим " + yr + " роком!" };
+  // поздравление на главном экране
+  const greet = () => { $$(".ny-greet b").forEach((b) => b.textContent = GREET[lang] || GREET.ru); };
+  const dos = $("#hero .dossier");
+  if (dos && !$("#hero .ny-greet")) { const g = document.createElement("div"); g.className = "ny-greet"; g.innerHTML = "<span>❄</span><b></b><span>❄</span>"; dos.after(g); if (typeof buildClone === "function") buildClone(); }
+  greet(); const prev = ACC.relang; ACC.relang = () => { prev?.(); greet(); };
+  // гирлянда под шапкой
+  const nav = $("header.nav");
+  if (nav && !nav.querySelector(".ny-garland")) {
+    const gl = document.createElement("div"); gl.className = "ny-garland"; gl.setAttribute("aria-hidden", "true");
+    const C = ["#ff4d4d", "#ffd23f", "#3ddc84", "#4dabff", "#ff7a1a", "#c77dff"], n = Math.max(14, Math.min(40, Math.round(innerWidth / 38)));
+    for (let i = 0; i < n; i++) { const b = document.createElement("i"); b.style.setProperty("--b", C[i % C.length]); b.style.setProperty("--d", ((i * 0.37) % 1.6).toFixed(2) + "s"); gl.append(b); }
+    nav.append(gl);
+  }
+  // колпак на эмблеме в шапке (внутри svg — едет вместе с эмблемой)
+  const bs = $(".brand svg");
+  if (bs && !bs.querySelector(".ny-hat")) {
+    bs.style.overflow = "visible";
+    bs.insertAdjacentHTML("beforeend", '<g class="ny-hat"><path d="M150 150C170 40 300 -10 400 60c-60 0-90 30-100 90Z" fill="#d62839"/><path d="M400 60c40 10 60 40 70 70" fill="none" stroke="#d62839" stroke-width="34" stroke-linecap="round"/><circle cx="472" cy="140" r="34" fill="#fff"/><rect x="128" y="132" width="196" height="46" rx="23" fill="#fff"/></g>');
+  }
+  // снегопад: лёгкий холст, пауза на скрытой вкладке; в оптимизированном режиме и при «меньше движения» — без снега
+  if (window.RDX_LITE || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = document.createElement("canvas"); cv.id = "nySnow"; cv.setAttribute("aria-hidden", "true"); document.body.append(cv);
+  const x = cv.getContext("2d"); let W = 0, H = 0, R = 1, flakes = [];
+  const size = () => { R = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * R; cv.height = H * R; x.setTransform(R, 0, 0, R, 0, 0);
+    const N = Math.round(Math.min(110, W * H / 14000)); while (flakes.length < N) flakes.push(mk(true)); flakes.length = N; };
+  const mk = (any) => ({ x: Math.random() * W, y: any ? Math.random() * H : -10, r: 0.8 + Math.random() * 2.4, s: 0.35 + Math.random() * 0.9, w: Math.random() * 6.28, a: 0.35 + Math.random() * 0.5 });
+  addEventListener("resize", size, { passive: true }); size();
+  let last = 0;
+  (function tick(t){
+    requestAnimationFrame(tick);
+    if (document.hidden || window.RDX_LITE) { if (window.RDX_LITE && cv.isConnected) { x.clearRect(0, 0, W, H); } return; }
+    const dt = Math.min(48, t - (last || t)) / 16.7; last = t;
+    x.clearRect(0, 0, W, H); x.fillStyle = "#fff";
+    for (const f of flakes) {
+      f.y += f.s * dt; f.w += 0.02 * dt; f.x += Math.sin(f.w) * 0.35 * dt;
+      if (f.y > H + 6) Object.assign(f, mk(false));
+      x.globalAlpha = f.a; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill();
+    }
+    x.globalAlpha = 1;
+  })(0);
+}
+
 /* ===== ссылки на бота ===== */
 function tgLinks(){
   $$(".tg-link").forEach(a => { const s = a.dataset.start; a.href = "https://t.me/" + CFG.bot + (s ? "?start=" + s : ""); });
@@ -2932,7 +3001,7 @@ function clickBoom(){
 $("#year").textContent = new Date().getFullYear();
 splitTitle(); applyLang(); tgLinks();
 boot(() => { reveals(); titleFx(); scrambleWatch(); });
-smooth(); bg3d(); account(); shop(); cursor(); embers(); bands(); navFx(); form(); faller(); scrollFx(); clickBoom(); liveStats();
+smooth(); bg3d(); account(); shop(); newYear(); cursor(); embers(); bands(); navFx(); form(); faller(); scrollFx(); clickBoom(); liveStats();
 (function flushLoop(){ wflush(); requestAnimationFrame(flushLoop); })();
 (function liteMode(){
   const sw = $("#liteSw"), root = document.documentElement;
