@@ -738,8 +738,9 @@ html.ny{--nyf-tl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .ny-frost i:nth-child(3){left:0;bottom:0;background-image:var(--nyf-bl)}
 .ny-frost i:nth-child(4){right:0;bottom:0;background-image:var(--nyf-br)}
 html:not(.ny) .ny-frost,html:not(.ny) .ny-s3d,html:not(.ny) .ny-ice,html:not(.ny) .ny-drift{display:none}
-#shopx .ny-frost,#shopx .ny-s3d{z-index:0}
-html.ny #shopx .ax-box{position:relative;z-index:1}
+#shopx .ny-frost,#shopx .ny-s3d,#accx .ny-frost,#accx .ny-s3d,#authx .ny-frost,#authx .ny-s3d{z-index:0}
+html.ny #shopx .ax-box,html.ny #accx .ax-box,html.ny #authx .ax-box{position:relative;z-index:1}
+html.ny #accx,html.ny #authx{background:radial-gradient(circle at 50% 0,rgba(140,200,255,.16),transparent 60%),radial-gradient(circle at 50% 110%,rgba(255,122,26,.08),transparent 55%),#101318}
 html.ny #shopx{background:radial-gradient(circle at 50% 0,rgba(140,200,255,.16),transparent 60%),radial-gradient(circle at 50% 110%,rgba(255,122,26,.08),transparent 55%),#101318}
 .ny-ice{position:absolute;left:0;right:0;bottom:-24px;height:30px;pointer-events:none;background:var(--ny-ice) 0 0/96px 30px repeat-x;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 .ny-drift{position:absolute;left:0;right:0;bottom:-2px;height:clamp(34px,6vw,70px);pointer-events:none;background:var(--ny-drift) 0 0/100% 100% no-repeat;z-index:2;filter:drop-shadow(0 -4px 10px rgba(190,225,255,.25))}
@@ -767,6 +768,16 @@ html.ny .card:nth-child(4n),html.ny .shp-card:nth-child(4n){--nyk:var(--nyf-k4) 
 html:not(.ny) .ny-gl{display:none}
 html.lite .ny-gl i{animation:none}
 @media (prefers-reduced-motion:reduce){.ny-gl i{animation:none}}
+/* аккаунт и вход во льду */
+html.ny .acc-card{--nyk:var(--nyf-k1) right bottom/100px 100px;position:relative;border-color:rgba(170,215,255,.32);background:var(--nyk) no-repeat,linear-gradient(180deg,rgba(160,210,255,.07),transparent 45%),linear-gradient(160deg,var(--panel2),var(--bg2));box-shadow:inset 0 0 24px rgba(160,210,255,.07)}
+html.ny .acc-card:nth-child(4n+2){--nyk:var(--nyf-k2) right bottom/90px 90px}
+html.ny .acc-card:nth-child(4n+3){--nyk:var(--nyf-k3) right top 26px/86px 86px}
+html.ny .acc-card:nth-child(4n){--nyk:var(--nyf-k4) left bottom/96px 96px}
+html.ny .acc-card::before{content:"";position:absolute;top:-1px;left:14px;right:14px;height:26px;pointer-events:none;background:var(--ny-ice) 0 0/80px 26px repeat-x;border-radius:10px 10px 0 0}
+html.ny .acc-tabs,html.ny .ax-tabs{border-color:rgba(170,215,255,.35);box-shadow:inset 0 0 16px rgba(160,210,255,.08)}
+html.ny .acc-bar{border-color:rgba(170,215,255,.3)}
+html.ny .fld>input,html.ny .fld>select,html.ny .fld>textarea{border-color:rgba(170,215,255,.32);box-shadow:inset 0 0 14px rgba(160,210,255,.07)}
+html.ny .ax-h::after{content:" ❄";color:#cfe6ff}
 /* магазин во льду */
 html.ny .shp-head h2{background-image:linear-gradient(100deg,#fff 10%,#bfe3ff 40%,#7cc4ff 55%,#fff 90%)}
 html.ny .shp-card{--nyk:var(--nyf-k1) right bottom/96px 96px;border-color:rgba(170,215,255,.32);background:var(--nyk) no-repeat,linear-gradient(180deg,rgba(160,210,255,.08),rgba(255,255,255,0) 45%),var(--panel);box-shadow:inset 0 0 24px rgba(160,210,255,.08)}
@@ -2260,6 +2271,8 @@ function newYear(){
   const shopx = $("#shopx");
   if (shopx && !shopx.querySelector(".ny-frost")) shopx.prepend(frost());
   garland(shopx, true, 3);
+  const accx = $("#accx"), authx = $("#authx");   // окно аккаунта и окно входа — тоже по-новогоднему
+  [[accx, 5], [authx, 6]].forEach(([el, s]) => { if (el && !el.querySelector(".ny-frost")) { el.prepend(frost()); garland(el, true, s); } });
   // колпак на эмблеме в шапке (внутри svg — едет вместе с эмблемой)
   const bs = $(".brand svg");
   if (bs && !bs.querySelector(".ny-hat")) {
@@ -2270,8 +2283,9 @@ function newYear(){
   if (window.RDX_LITE || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   // объёмные снежинки: на заднем фоне главной и внутри магазина (рисуются, только когда видны)
   const back = document.createElement("div"); back.style.cssText = "position:fixed;inset:0;z-index:0;pointer-events:none"; back.setAttribute("aria-hidden", "true"); document.body.prepend(back);
-  nySnow3d(back, () => !shopx || shopx.hidden);
+  nySnow3d(back, () => [shopx, accx, authx].every((el) => !el || el.hidden));
   if (shopx) nySnow3d(shopx, () => !shopx.hidden);
+  for (const el of [accx, authx]) if (el) nySnow3d(el, () => !el.hidden);
   const cv = document.createElement("canvas"); cv.id = "nySnow"; cv.setAttribute("aria-hidden", "true"); document.body.append(cv);
   const x = cv.getContext("2d"); let W = 0, H = 0, R = 1, flakes = [];
   const size = () => { R = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * R; cv.height = H * R; x.setTransform(R, 0, 0, R, 0, 0);
