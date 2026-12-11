@@ -676,7 +676,6 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
 .shp-from{margin:0;text-align:center;color:var(--muted);font-size:14px}.shp-from b{color:var(--ink);font-size:18px}
 .shp-card ul{list-style:none;margin:4px 0 8px;padding:0;display:grid;align-content:start;gap:7px;font-size:13.5px;line-height:1.45;flex:1}
 .shp-card li{position:relative;padding-left:18px}.shp-card li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--c);transform:rotate(45deg)}
-.shp-card li.cm{color:var(--muted);font-size:12.5px}
 .shp-card .btn{justify-content:center;width:100%}
 .shp-panel{margin:22px 0 0;padding:22px;border-radius:22px;border:1px solid color-mix(in srgb,var(--or) 45%,var(--line));background:var(--panel2);animation:shpIn .45s var(--ease) forwards;opacity:0}
 .shp-pl{display:flex;align-items:center;gap:14px}.shp-pl h3{margin:0;font:800 19px/1.2 var(--display)}.shp-pl .mono{margin:6px 0 0;text-transform:none}
@@ -1949,7 +1948,6 @@ function shop(){
     ru: { h: "Магазин RDX", sub: "Привилегии RDX_AI, промокоды и разбан. Оплата — звёздами Telegram ⭐, подтверждение — в боте RDX.", from: "от", pick: "Выбрать", term: "Срок", d: ["1 день", "7 дней", "14 дней", "30 дней", "60 дней"],
       to: "Кому", self: "Себе", nick: "На ник", promo: "Промокодом", nickPh: "@ник в Telegram", buy: "Оформить и оплатить", login: "Войти и купить", total: "Итого",
       q: (a, b) => a + " вопросов RDX_AI за 5 часов · " + b + " в неделю", gift: "🎁 В подарок: промокод SealsAI Premium на 30 дней — 95 сообщений, 30 картинок и 5 Deep Search за 5 часов",
-      cmds: "Команды: /tokens — уровень, срок и остаток · /promo КОД — активировать промокод · /rdxcodex — кодекс клана",
       best: "Лучший выбор", top: "Максимум возможностей RDX_AI", unbanName: "Разбан RDX", unbanD: ["Снимает бан в RDX: снова отвечают боты RDX и RDX_AI, работает аккаунт на сайте", "Можно купить себе — вход в аккаунт в бане открывает только магазин — или другу по нику"],
       ub: "Разовая покупка", wait: "Счёт отправлен в бот RDX. Открой бота и подтверди оплату — здесь всё обновится само.", openBot: "Открыть бота", cancel: "Отменить заказ",
       done: "Оплата прошла! Покупка выдана — подробности и коды в боте RDX.", paid: "Оплата получена, выдаём…", fail: "Не получилось выдать — звёзды возвращаются автоматически.", refunded: "Звёзды возвращены.",
@@ -1961,7 +1959,6 @@ function shop(){
     en: { h: "RDX Shop", sub: "RDX_AI perks, promo codes and unbans. Pay with Telegram Stars ⭐ and confirm in the RDX bot.", from: "from", pick: "Choose", term: "Duration", d: ["1 day", "7 days", "14 days", "30 days", "60 days"],
       to: "For", self: "Me", nick: "A nick", promo: "Promo code", nickPh: "@Telegram nick", buy: "Order and pay", login: "Log in to buy", total: "Total",
       q: (a, b) => a + " RDX_AI questions per 5 hours · " + b + " per week", gift: "🎁 Gift: SealsAI Premium promo code for 30 days — 95 messages, 30 images and 5 Deep Search per 5 hours",
-      cmds: "Commands: /tokens — tier, term and quota · /promo CODE — redeem a code · /rdxcodex — clan codex",
       best: "Best choice", top: "The most RDX_AI can do", unbanName: "RDX unban", unbanD: ["Lifts your RDX ban: the RDX and RDX_AI bots and your site account work again", "Buy it for yourself — while banned, logging in opens only the shop — or for a friend by nick"],
       ub: "One-time purchase", wait: "The invoice is in the RDX bot. Open it and confirm the payment — this page updates by itself.", openBot: "Open the bot", cancel: "Cancel order",
       done: "Paid! Your purchase is delivered — details and codes are in the RDX bot.", paid: "Payment received, delivering…", fail: "Delivery failed — the Stars are refunded automatically.", refunded: "Stars refunded.",
@@ -1973,7 +1970,6 @@ function shop(){
     uk: { h: "Магазин RDX", sub: "Привілеї RDX_AI, промокоди й розбан. Оплата — зірками Telegram ⭐, підтвердження — у боті RDX.", from: "від", pick: "Обрати", term: "Термін", d: ["1 день", "7 днів", "14 днів", "30 днів", "60 днів"],
       to: "Кому", self: "Собі", nick: "На нік", promo: "Промокодом", nickPh: "@нік у Telegram", buy: "Оформити й оплатити", login: "Увійти й купити", total: "Разом",
       q: (a, b) => a + " питань RDX_AI за 5 годин · " + b + " на тиждень", gift: "🎁 У подарунок: промокод SealsAI Premium на 30 днів — 95 повідомлень, 30 картинок і 5 Deep Search за 5 годин",
-      cmds: "Команди: /tokens — рівень, термін і залишок · /promo КОД — активувати промокод · /rdxcodex — кодекс клану",
       best: "Найкращий вибір", top: "Максимум можливостей RDX_AI", unbanName: "Розбан RDX", unbanD: ["Знімає бан у RDX: знову відповідають боти RDX і RDX_AI, працює акаунт на сайті", "Можна купити собі — вхід в акаунт у бані відкриває лише магазин — або другові за ніком"],
       ub: "Разова покупка", wait: "Рахунок надіслано в бот RDX. Відкрий бота й підтверди оплату — тут усе оновиться саме.", openBot: "Відкрити бота", cancel: "Скасувати замовлення",
       done: "Оплата пройшла! Покупку видано — подробиці й коди в боті RDX.", paid: "Оплату отримано, видаємо…", fail: "Не вдалося видати — зірки повертаються автоматично.", refunded: "Зірки повернуто.",
@@ -2000,7 +1996,7 @@ function shop(){
     const t = L(), min = it.prices[0];
     return '<article class="shp-card t-' + it.id + (st.banned ? " off" : "") + '" data-item="' + it.id + '">' + (it.id === "max" ? '<span class="shp-tag">' + h(t.best) + "</span>" : "")
       + '<div class="shp-art">' + ART[it.id] + "</div><h3>" + h(NAMES[it.id]) + '</h3><p class="shp-from">' + h(t.from) + " <b>⭐" + min.stars + "</b> <span>≈ $" + min.usd.toFixed(2) + "</span></p>"
-      + "<ul><li>" + h(t.q(it.q5, it.qw)) + "</li>" + (it.gift ? "<li>" + h(t.gift) + "</li>" : "") + (it.id === "max" ? "<li>" + h(t.top) + "</li>" : "") + '<li class="cm">' + h(t.cmds) + "</li></ul>"
+      + "<ul><li>" + h(t.q(it.q5, it.qw)) + "</li>" + (it.gift ? "<li>" + h(t.gift) + "</li>" : "") + (it.id === "max" ? "<li>" + h(t.top) + "</li>" : "") + "</ul>"
       + '<button type="button" class="btn btn-or btn-sm" data-pick="' + it.id + '"' + (st.banned ? " disabled" : "") + ">" + h(t.pick) + "</button></article>";
   };
   const unbanCard = () => {
