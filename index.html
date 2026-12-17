@@ -714,6 +714,18 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
 .shp-wait.s-failed,.shp-wait.s-refunded,.shp-wait.s-expired,.shp-wait.s-cancelled{border-color:#ff8a7a}.shp-wait.s-failed .shp-ring,.shp-wait.s-refunded .shp-ring,.shp-wait.s-expired .shp-ring,.shp-wait.s-cancelled .shp-ring{display:none}
 .shp-wait.pop{animation:shpPop .7s var(--spring)}
 @keyframes shpPop{40%{transform:scale(1.05)}}
+.shp-find{margin-top:14px}
+.shp-look{margin:0 0 22px;padding:20px;border-radius:20px;border:1px solid var(--line2);background:var(--panel2);animation:shpIn .4s var(--ease) forwards;opacity:0}
+.shp-look .shp-code{margin-top:0}
+.shp-res{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.shp-res h3{margin:0 0 4px;font:800 18px/1.2 var(--display)}
+.shp-steps{display:flex;gap:6px;margin:14px 0}
+.shp-steps i{flex:1;height:5px;border-radius:3px;background:var(--line2)}
+.shp-steps i.on{background:#3ddc84}.shp-steps i.bad{background:#ff8a7a}
+.shp-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px}
+.shp-kv dt{color:var(--muted)}.shp-kv dd{margin:0}
+.shp-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.shp-o{cursor:pointer}.shp-o:hover{background:var(--panel2)}.shp-o code{color:var(--dim);font-size:12px;margin-left:6px}
 .shp-orders{margin-top:26px}.shp-orders h4{margin:0 0 10px}
 .shp-o{display:grid;grid-template-columns:1fr auto auto;gap:12px;padding:10px 14px;border-radius:12px;background:var(--panel);margin-bottom:6px;font-size:14px}
 .shp-o .s-done{color:#3ddc84}.shp-o .s-invoiced,.shp-o .s-paid{color:var(--or2)}.shp-o .s-failed,.shp-o .s-refunded,.shp-o .s-expired,.shp-o .s-cancelled{color:var(--dim)}
@@ -2040,36 +2052,36 @@ function shop(){
     ru: { h: "Магазин RDX", sub: "Привилегии RDX_AI, промокоды, разбан и пожертвования скваду. Оплата — звёздами Telegram ⭐, подтверждение — в боте RDX.", from: "от", pick: "Выбрать", term: "Срок", d: ["1 день", "7 дней", "14 дней", "30 дней", "60 дней"],
       to: "Кому", self: "Себе", nick: "На ник", promo: "Промокодом", nickPh: "@ник в Telegram", code: "Промокод магазина", codePh: "Введи промокод", apply: "Применить", codeOk: (p) => p >= 100 ? "Промокод применён: бесплатно" : "Промокод применён: скидка " + p + "%", free: "бесплатно", getFree: "Получить бесплатно", waitFree: "Подтверди получение кнопкой в боте RDX — здесь всё обновится само.", buy: "Оформить и оплатить", login: "Войти и купить", total: "Итого",
       q: (a, b) => a + " вопросов RDX_AI за 5 часов · " + b + " в неделю", gift: "🎁 В подарок: промокод SealsAI Premium на 30 дней — 95 сообщений, 30 картинок и 5 Deep Search за 5 часов",
-      donName: "Пожертвование в сквад", donD: ["Поддержи RDX звёздами Telegram — всё идёт на развитие сквада", "Сумму выбираешь сам, ничего не выдаётся — просто спасибо от нас ❤️"], donSum: "Сумма", donOwn: "Своя сумма", donBad: "Сумма — от 1 до 10000 звёзд.", donBtn: "Поддержать", best: "Лучший выбор", top: "Максимум возможностей RDX_AI", unbanName: "Разбан RDX", unbanD: ["Снимает бан в RDX: снова отвечают боты RDX и RDX_AI, работает аккаунт на сайте", "Можно купить себе — вход в аккаунт в бане открывает только магазин — или другу по нику"],
+      find: "Посмотреть заказ", findPh: "Номер заказа — 8 символов из чека", findGo: "Найти", lk: { item: "Покупка", sum: "Сумма", to: "Кому", made: "Создан", paid: "Оплачен", done: "Выдан", till: "Счёт до", buyer: "Покупатель" }, steps: ["создан", "счёт", "оплачен", "выдан"], refund: "Вернуть звёзды", refundQ: "Вернуть звёзды покупателю? Выданное не забирается.", donName: "Пожертвование в сквад", donD: ["Поддержи RDX звёздами Telegram — всё идёт на развитие сквада", "Сумму выбираешь сам, ничего не выдаётся — просто спасибо от нас ❤️"], donSum: "Сумма", donOwn: "Своя сумма", donBad: "Сумма — от 1 до 10000 звёзд.", donBtn: "Поддержать", best: "Лучший выбор", top: "Максимум возможностей RDX_AI", unbanName: "Разбан RDX", unbanD: ["Снимает бан в RDX: снова отвечают боты RDX и RDX_AI, работает аккаунт на сайте", "Можно купить себе — вход в аккаунт в бане открывает только магазин — или другу по нику"],
       ub: "Разовая покупка", wait: "Счёт отправлен в бот RDX. Открой бота и подтверди оплату — здесь всё обновится само.", openBot: "Открыть бота", cancel: "Отменить заказ",
       done: "Оплата прошла! Покупка выдана — подробности и коды в боте RDX.", paid: "Оплата получена, выдаём…", fail: "Не получилось выдать — звёзды возвращаются автоматически.", refunded: "Звёзды возвращены.",
       expired: "Счёт устарел. Оформи заказ заново.", cancelled: "Заказ отменён.", orders: "Мои заказы", none: "Заказов пока нет.", banned: "Ты в бане: в магазине доступен только свой разбан.",
       safe: "🔒 Заказ шифруется до отправки и подписывается ключом магазина. Цену считает сервер, оплату проверяет бот. Данные карты RDX не видит и не хранит — платёж проводит Telegram.",
       st: { new: "создан", invoiced: "ждёт оплаты", paid: "оплачен", done: "выдан", failed: "ошибка выдачи", refunded: "возврат", expired: "устарел", cancelled: "отменён" },
       e: { code_bad: "Такого промокода нет или он не для тебя.", code_used: "Этот промокод уже использован до конца.", code_login: "Войди в аккаунт, чтобы применить промокод.", no_nick: "Такого ника нет среди тех, кто запускал бот RDX. Пусть человек сначала нажмёт /start в боте RDX.", self_nick: "Это твой ник — выбери «Себе».", higher: "У получателя уже есть уровень выше.", not_banned: "Этот человек не в бане.",
-        rate: "Слишком много заказов. Подожди немного.", need_bot: "Сначала запусти бот RDX (/start) — счёт приходит туда.", banned: "В бане можно купить только свой разбан.", shop_off: "Магазин временно недоступен.", session: "Войди в аккаунт заново.", def: "Не получилось. Попробуй ещё раз." } },
+        no_order: "Заказ не найден. Проверь номер — 8 символов из чека в боте RDX.", no_refund: "Этот заказ вернуть нельзя.", refund_fail: "Telegram не принял возврат. Попробуй позже.", rate: "Слишком много заказов. Подожди немного.", need_bot: "Сначала запусти бот RDX (/start) — счёт приходит туда.", banned: "В бане можно купить только свой разбан.", shop_off: "Магазин временно недоступен.", session: "Войди в аккаунт заново.", def: "Не получилось. Попробуй ещё раз." } },
     en: { h: "RDX Shop", sub: "RDX_AI perks, promo codes, unbans and donations to the squad. Pay with Telegram Stars ⭐ and confirm in the RDX bot.", from: "from", pick: "Choose", term: "Duration", d: ["1 day", "7 days", "14 days", "30 days", "60 days"],
       to: "For", self: "Me", nick: "A nick", promo: "Promo code", nickPh: "@Telegram nick", code: "Shop promo code", codePh: "Enter a promo code", apply: "Apply", codeOk: (p) => p >= 100 ? "Promo code applied: free" : "Promo code applied: " + p + "% off", free: "free", getFree: "Get it free", waitFree: "Confirm receipt with the button in the RDX bot — this page updates by itself.", buy: "Order and pay", login: "Log in to buy", total: "Total",
       q: (a, b) => a + " RDX_AI questions per 5 hours · " + b + " per week", gift: "🎁 Gift: SealsAI Premium promo code for 30 days — 95 messages, 30 images and 5 Deep Search per 5 hours",
-      donName: "Donate to the squad", donD: ["Support RDX with Telegram Stars — it all goes into the squad", "You pick the amount, nothing is delivered — just a thank-you from us ❤️"], donSum: "Amount", donOwn: "Your amount", donBad: "Amount: 1 to 10000 Stars.", donBtn: "Support", best: "Best choice", top: "The most RDX_AI can do", unbanName: "RDX unban", unbanD: ["Lifts your RDX ban: the RDX and RDX_AI bots and your site account work again", "Buy it for yourself — while banned, logging in opens only the shop — or for a friend by nick"],
+      find: "Check an order", findPh: "Order number — 8 characters from the receipt", findGo: "Find", lk: { item: "Purchase", sum: "Amount", to: "For", made: "Created", paid: "Paid", done: "Delivered", till: "Invoice until", buyer: "Buyer" }, steps: ["created", "invoice", "paid", "delivered"], refund: "Refund Stars", refundQ: "Refund the buyer? Delivered items are not taken back.", donName: "Donate to the squad", donD: ["Support RDX with Telegram Stars — it all goes into the squad", "You pick the amount, nothing is delivered — just a thank-you from us ❤️"], donSum: "Amount", donOwn: "Your amount", donBad: "Amount: 1 to 10000 Stars.", donBtn: "Support", best: "Best choice", top: "The most RDX_AI can do", unbanName: "RDX unban", unbanD: ["Lifts your RDX ban: the RDX and RDX_AI bots and your site account work again", "Buy it for yourself — while banned, logging in opens only the shop — or for a friend by nick"],
       ub: "One-time purchase", wait: "The invoice is in the RDX bot. Open it and confirm the payment — this page updates by itself.", openBot: "Open the bot", cancel: "Cancel order",
       done: "Paid! Your purchase is delivered — details and codes are in the RDX bot.", paid: "Payment received, delivering…", fail: "Delivery failed — the Stars are refunded automatically.", refunded: "Stars refunded.",
       expired: "The invoice expired. Place the order again.", cancelled: "Order cancelled.", orders: "My orders", none: "No orders yet.", banned: "You are banned: only your own unban is available.",
       safe: "🔒 Orders are encrypted before sending and signed with the shop key. The server sets the price and the bot checks the payment. RDX never sees or stores card details — Telegram processes the payment.",
       st: { new: "created", invoiced: "awaiting payment", paid: "paid", done: "delivered", failed: "delivery error", refunded: "refunded", expired: "expired", cancelled: "cancelled" },
       e: { code_bad: "No such promo code, or it is not yours.", code_used: "This promo code has been used up.", code_login: "Log in to apply a promo code.", no_nick: "No such nick among RDX bot users. Ask them to press /start in the RDX bot first.", self_nick: "That is your nick — choose “Me”.", higher: "The recipient already has a higher tier.", not_banned: "This person is not banned.",
-        rate: "Too many orders. Wait a little.", need_bot: "Start the RDX bot first (/start) — the invoice is sent there.", banned: "While banned you can only buy your own unban.", shop_off: "The shop is temporarily unavailable.", session: "Log in again.", def: "Something went wrong. Try again." } },
+        no_order: "Order not found. Check the number — 8 characters from the receipt in the RDX bot.", no_refund: "This order cannot be refunded.", refund_fail: "Telegram did not accept the refund. Try later.", rate: "Too many orders. Wait a little.", need_bot: "Start the RDX bot first (/start) — the invoice is sent there.", banned: "While banned you can only buy your own unban.", shop_off: "The shop is temporarily unavailable.", session: "Log in again.", def: "Something went wrong. Try again." } },
     uk: { h: "Магазин RDX", sub: "Привілеї RDX_AI, промокоди, розбан і пожертви скваду. Оплата — зірками Telegram ⭐, підтвердження — у боті RDX.", from: "від", pick: "Обрати", term: "Термін", d: ["1 день", "7 днів", "14 днів", "30 днів", "60 днів"],
       to: "Кому", self: "Собі", nick: "На нік", promo: "Промокодом", nickPh: "@нік у Telegram", code: "Промокод магазину", codePh: "Введи промокод", apply: "Застосувати", codeOk: (p) => p >= 100 ? "Промокод застосовано: безкоштовно" : "Промокод застосовано: знижка " + p + "%", free: "безкоштовно", getFree: "Отримати безкоштовно", waitFree: "Підтверди отримання кнопкою в боті RDX — тут усе оновиться саме.", buy: "Оформити й оплатити", login: "Увійти й купити", total: "Разом",
       q: (a, b) => a + " питань RDX_AI за 5 годин · " + b + " на тиждень", gift: "🎁 У подарунок: промокод SealsAI Premium на 30 днів — 95 повідомлень, 30 картинок і 5 Deep Search за 5 годин",
-      donName: "Пожертва для скваду", donD: ["Підтримай RDX зірками Telegram — усе йде на розвиток скваду", "Суму обираєш сам, нічого не видається — просто дякуємо ❤️"], donSum: "Сума", donOwn: "Своя сума", donBad: "Сума — від 1 до 10000 зірок.", donBtn: "Підтримати", best: "Найкращий вибір", top: "Максимум можливостей RDX_AI", unbanName: "Розбан RDX", unbanD: ["Знімає бан у RDX: знову відповідають боти RDX і RDX_AI, працює акаунт на сайті", "Можна купити собі — вхід в акаунт у бані відкриває лише магазин — або другові за ніком"],
+      find: "Переглянути замовлення", findPh: "Номер замовлення — 8 символів із чека", findGo: "Знайти", lk: { item: "Покупка", sum: "Сума", to: "Кому", made: "Створено", paid: "Оплачено", done: "Видано", till: "Рахунок до", buyer: "Покупець" }, steps: ["створено", "рахунок", "оплачено", "видано"], refund: "Повернути зірки", refundQ: "Повернути зірки покупцеві? Видане не забирається.", donName: "Пожертва для скваду", donD: ["Підтримай RDX зірками Telegram — усе йде на розвиток скваду", "Суму обираєш сам, нічого не видається — просто дякуємо ❤️"], donSum: "Сума", donOwn: "Своя сума", donBad: "Сума — від 1 до 10000 зірок.", donBtn: "Підтримати", best: "Найкращий вибір", top: "Максимум можливостей RDX_AI", unbanName: "Розбан RDX", unbanD: ["Знімає бан у RDX: знову відповідають боти RDX і RDX_AI, працює акаунт на сайті", "Можна купити собі — вхід в акаунт у бані відкриває лише магазин — або другові за ніком"],
       ub: "Разова покупка", wait: "Рахунок надіслано в бот RDX. Відкрий бота й підтверди оплату — тут усе оновиться саме.", openBot: "Відкрити бота", cancel: "Скасувати замовлення",
       done: "Оплата пройшла! Покупку видано — подробиці й коди в боті RDX.", paid: "Оплату отримано, видаємо…", fail: "Не вдалося видати — зірки повертаються автоматично.", refunded: "Зірки повернуто.",
       expired: "Рахунок застарів. Оформи замовлення знову.", cancelled: "Замовлення скасовано.", orders: "Мої замовлення", none: "Замовлень поки немає.", banned: "Ти в бані: у магазині доступний лише власний розбан.",
       safe: "🔒 Замовлення шифрується до відправлення й підписується ключем магазину. Ціну рахує сервер, оплату перевіряє бот. Дані картки RDX не бачить і не зберігає — платіж проводить Telegram.",
       st: { new: "створено", invoiced: "чекає оплати", paid: "оплачено", done: "видано", failed: "помилка видачі", refunded: "повернено", expired: "застаріло", cancelled: "скасовано" },
       e: { code_bad: "Такого промокоду немає або він не для тебе.", code_used: "Цей промокод уже використано.", code_login: "Увійди в акаунт, щоб застосувати промокод.", no_nick: "Такого ніка немає серед тих, хто запускав бот RDX. Нехай людина спершу натисне /start у боті RDX.", self_nick: "Це твій нік — обери «Собі».", higher: "У отримувача вже є вищий рівень.", not_banned: "Ця людина не в бані.",
-        rate: "Забагато замовлень. Зачекай трохи.", need_bot: "Спершу запусти бот RDX (/start) — рахунок приходить туди.", banned: "У бані можна купити лише власний розбан.", shop_off: "Магазин тимчасово недоступний.", session: "Увійди в акаунт знову.", def: "Не вдалося. Спробуй ще раз." } },
+        no_order: "Замовлення не знайдено. Перевір номер — 8 символів із чека в боті RDX.", no_refund: "Це замовлення повернути не можна.", refund_fail: "Telegram не прийняв повернення. Спробуй пізніше.", rate: "Забагато замовлень. Зачекай трохи.", need_bot: "Спершу запусти бот RDX (/start) — рахунок приходить туди.", banned: "У бані можна купити лише власний розбан.", shop_off: "Магазин тимчасово недоступний.", session: "Увійди в акаунт знову.", def: "Не вдалося. Спробуй ще раз." } },
   };
   const L = () => TX[typeof lang === "string" && TX[lang] ? lang : "ru"];
   const h = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -2083,7 +2095,7 @@ function shop(){
     unban: '<svg viewBox="0 0 120 120"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9ffd2"/><stop offset=".55" stop-color="#3ddc84"/><stop offset="1" stop-color="#127a43"/></linearGradient></defs><path class="a-k" d="M40 52V36a20 20 0 0 1 38-9" fill="none" stroke="#c8ffe0" stroke-width="9" stroke-linecap="round"/><rect class="a-b" x="24" y="52" width="72" height="56" rx="12" fill="url(#gB)" stroke="#d8ffe8" stroke-width="2"/><path d="M60 70v14" stroke="#0d4f2c" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="70" r="7" fill="#0d4f2c"/></svg>',
     donate: '<svg viewBox="0 0 120 120"><defs><linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd1dc"/><stop offset=".5" stop-color="#ff6f91"/><stop offset="1" stop-color="#b3204a"/></linearGradient></defs><path class="a-h" d="M60 104C30 84 12 66 12 44a22 22 0 0 1 48-12 22 22 0 0 1 48 12c0 22-18 40-48 60Z" fill="url(#gD)" stroke="#ffe1e8" stroke-width="2"/><path d="m60 40 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z" fill="#fff3c4"/><circle class="a-t" cx="34" cy="36" r="4" fill="#fff" opacity=".8"/></svg>',
   };
-  const st = { me: null, orders: [], sel: null, days: 30, mode: "self", amount: 100, order: null, poll: 0, banned: false, code: "", quote: null, codeErr: "" };
+  const st = { me: null, orders: [], sel: null, days: 30, mode: "self", amount: 100, look: null, order: null, poll: 0, banned: false, code: "", quote: null, codeErr: "" };
   const usdOf = (it, d) => it.prices.find((p) => p.days === d);
   const card = (it) => {
     const t = L(), min = it.prices[0];
@@ -2126,15 +2138,44 @@ function shop(){
       + (st.quote ? '<p class="shp-ok">✓ ' + h(t.codeOk(st.quote.discount)) + "</p>" : st.codeErr ? '<p class="shp-err">' + h(errMsg(st.codeErr)) + "</p>" : "")
       + '<button type="button" class="btn btn-or shp-buy" id="shpBuy">' + h(ACC.token && ACC.token() ? (st.quote && st.quote.stars === 0 ? t.getFree : t.buy) : t.login) + '</button><p class="shp-err" id="shpErr" role="alert"></p><p class="shp-safe">' + h(t.safe) + "</p></div>";
   };
+  const nameOf = (o) => { const t = L(); return o.item === "unban" ? t.unbanName : o.item === "donate" ? t.donName : "RDX_AI " + (NAMES[o.item] || o.item); };
+  const when = (x) => x ? new Date(x).toLocaleString(lang === "en" ? "en-GB" : lang === "uk" ? "uk-UA" : "ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
+  const lookHtml = () => {
+    const t = L(), lk = st.look; if (!lk) return "";
+    let res = "";
+    const o = lk.order;
+    if (o) {
+      const lvl = { new: 1, invoiced: 2, paid: 3, done: 4 }[o.status], bad = !lvl;
+      const reach = bad ? (o.paid_at ? 3 : 2) : lvl;
+      const row = (k, v) => v ? "<dt>" + h(k) + "</dt><dd>" + v + "</dd>" : "";
+      res = '<div class="shp-res"><h3>' + h(nameOf(o)) + (o.days ? " · " + h(t.d[DAYS.indexOf(o.days)] || o.days) : "") + '</h3><p class="mono">#' + h(o.code) + ' · <span class="s-' + h(o.status) + '">' + h(t.st[o.status] || o.status) + "</span></p>"
+        + '<div class="shp-steps" title="' + h(t.steps.join(" → ")) + '">' + [1, 2, 3, 4].map((i) => "<i class=\"" + (i <= reach ? "on" : "") + (bad && i === reach ? " bad" : "") + "\"></i>").join("") + "</div>"
+        + '<dl class="shp-kv">' + row(t.lk.sum, "⭐" + h(o.stars) + (o.discount ? ' <s class="shp-old">⭐' + h(o.full) + "</s> −" + h(o.discount) + "%" : ""))
+        + row(t.lk.to, o.mode === "nick" && o.target_name ? "@" + h(o.target_name) : o.mode === "promo" ? "🎟 " + h(t.promo) : h(t.self))
+        + row(t.lk.buyer, o.buyer_id ? (o.buyer ? "@" + h(o.buyer) : "id " + h(o.buyer_id)) : "")
+        + row(t.lk.made, h(when(o.created_at))) + (o.cancel ? row(t.lk.till, h(when(o.expires_at))) : "") + row(t.lk.paid, o.paid_at ? h(when(o.paid_at)) : "") + row(t.lk.done, o.done_at ? h(when(o.done_at)) : "") + "</dl>"
+        + '<div class="shp-act">' + (o.cancel ? '<a class="btn btn-or btn-sm" target="_blank" rel="noopener" href="https://t.me/' + encodeURIComponent(CAT.bot || CFG.bot) + '"><i class="tgi"></i>' + h(t.openBot) + '</a><button type="button" class="btn btn-ghost btn-sm" id="shpLookCancel">' + h(t.cancel) + "</button>" : "")
+        + (o.refund ? '<button type="button" class="btn btn-ghost btn-sm" id="shpLookRefund">' + h(t.refund) + "</button>" : "") + "</div></div>";
+    }
+    return '<div class="shp-look" id="shpLook"><div class="shp-code"><input class="shp-in" id="shpLookIn" maxlength="36" autocomplete="off" spellcheck="false" placeholder="' + h(t.findPh) + '" value="' + h(lk.code) + '"><button type="button" class="btn btn-ghost btn-sm" id="shpLookGo">' + h(t.findGo) + "</button></div>"
+      + '<p class="shp-err" role="alert">' + (lk.err ? h(errMsg(lk.err)) : "") + "</p>" + res + "</div>";
+  };
+  const lookUp = async (code) => {
+    st.look = { code, order: null, err: "" };
+    if (!(ACC.token && ACC.token())) { st.look.err = "session"; return draw(); }
+    const r = await ACC.call({ type: "acc_shop_find", token: ACC.token(), code });
+    if (r.ok) st.look.order = r.order; else st.look.err = r.error || "no_order";
+    draw(); $("#shpLook")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
   const ordersHtml = () => {
     const t = L(); if (!ACC.token || !ACC.token()) return "";
-    return '<section class="shp-orders"><h4 class="mono">' + h(t.orders) + "</h4>" + (st.orders.length ? st.orders.map((o) => '<div class="shp-o"><span>' + h(o.item === "unban" ? t.unbanName : o.item === "donate" ? t.donName : NAMES[o.item] || o.item) + (o.days ? " · " + h(o.days) + "d" : "")
+    return '<section class="shp-orders"><h4 class="mono">' + h(t.orders) + "</h4>" + (st.orders.length ? st.orders.map((o) => '<div class="shp-o" data-look="' + h(String(o.id).slice(0, 8)) + '"><span>' + h(o.item === "unban" ? t.unbanName : o.item === "donate" ? t.donName : NAMES[o.item] || o.item) + (o.days ? " · " + h(o.days) + "d" : "") + "<code>#" + h(String(o.id).slice(0, 8)) + "</code>"
       + (o.target_name && o.mode === "nick" ? " · @" + h(o.target_name) : o.mode === "promo" ? " · 🎟" : "") + "</span><span>⭐" + h(o.stars) + '</span><span class="s-' + h(o.status) + '">' + h(t.st[o.status] || o.status) + "</span></div>").join("") : '<p class="shp-none">' + h(t.none) + "</p>") + "</section>";
   };
   const draw = () => {
     const t = L();
-    B.innerHTML = '<header class="shp-head"><p class="mono">RDX · SHOP · ⭐ TELEGRAM STARS</p><h2>' + h(t.h) + "</h2><p>" + h(t.sub) + "</p>" + (st.banned ? '<p class="shp-ban">' + h(t.banned) + "</p>" : "") + "</header>"
-      + (st.order ? waitHtml() : "") + '<div class="shp-grid">' + CAT.items.map(card).join("") + unbanCard() + donCard() + "</div>" + panel() + ordersHtml();
+    B.innerHTML = '<header class="shp-head"><p class="mono">RDX · SHOP · ⭐ TELEGRAM STARS</p><h2>' + h(t.h) + "</h2><p>" + h(t.sub) + "</p>" + (st.banned ? '<p class="shp-ban">' + h(t.banned) + "</p>" : "") + (ACC.token && ACC.token() ? '<button type="button" class="btn btn-ghost btn-sm shp-find" id="shpFind">🔎 ' + h(t.find) + "</button>" : "") + "</header>"
+      + (st.order ? waitHtml() : "") + lookHtml() + '<div class="shp-grid">' + CAT.items.map(card).join("") + unbanCard() + donCard() + "</div>" + panel() + ordersHtml();
   };
   const waitHtml = () => {
     const t = L(), s = st.order.status, bot = CAT.bot || CFG.bot;
@@ -2187,6 +2228,17 @@ function shop(){
   };
   B.addEventListener("click", async (ev) => {
     const pk = ev.target.closest("[data-pick]"); if (pk && !pk.disabled) { st.sel = pk.dataset.pick; st.mode = "self"; await requote(); draw(); $("#shpPanel")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (ev.target.closest("#shpFind")) { st.look = st.look ? null : { code: "", order: null, err: "" }; draw(); $("#shpLookIn")?.focus(); return; }
+    if (ev.target.closest("#shpLookGo")) return lookUp(($("#shpLookIn")?.value || "").trim());
+    const lr = ev.target.closest("[data-look]"); if (lr) return lookUp(lr.dataset.look);
+    if (ev.target.closest("#shpLookCancel") && st.look?.order) { const r = await ACC.call({ type: "acc_shop_cancel", token: ACC.token(), id: st.look.order.id }); if (r.ok) { await load(); return lookUp(st.look.order.code); } return; }
+    if (ev.target.closest("#shpLookRefund") && st.look?.order) {
+      if (!confirm(L().refundQ)) return;
+      const b2 = ev.target.closest("#shpLookRefund"); b2.disabled = true;
+      const r = await ACC.call({ type: "acc_shop_refund", token: ACC.token(), id: st.look.order.id });
+      if (r.ok) { st.look.order = r.order; st.look.err = ""; await load(); } else st.look.err = r.error || "def";
+      return draw();
+    }
     const am = ev.target.closest("[data-amt]"); if (am) { st.amount = Number(am.dataset.amt); draw(); return; }
     const dd = ev.target.closest("[data-days]"); if (dd) { st.days = Number(dd.dataset.days); await requote(); draw(); return; }
     if (ev.target.closest("#shpCodeGo")) { st.code = st.draft = ($("#shpCode")?.value || "").trim().toUpperCase(); st.quote = null; st.codeErr = ""; if (st.code && !(ACC.token && ACC.token())) st.codeErr = "code_login"; else await requote(); draw(); return; }
@@ -2194,7 +2246,7 @@ function shop(){
     if (ev.target.closest("#shpBuy")) return buy(ev.target.closest("#shpBuy"));
     if (ev.target.closest("#shpCancel") && st.order) { const r = await ACC.call({ type: "acc_shop_cancel", token: ACC.token(), id: st.order.id }); if (r.ok) { st.order.status = r.status; await load(); draw(); } }
   });
-  B.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && ev.target.id === "shpNick") $("#shpBuy")?.click(); if (ev.key === "Enter" && ev.target.id === "shpCode") $("#shpCodeGo")?.click(); if (ev.key === "Enter" && ev.target.id === "shpDon") $("#shpBuy")?.click(); });
+  B.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && ev.target.id === "shpNick") $("#shpBuy")?.click(); if (ev.key === "Enter" && ev.target.id === "shpCode") $("#shpCodeGo")?.click(); if (ev.key === "Enter" && ev.target.id === "shpDon") $("#shpBuy")?.click(); if (ev.key === "Enter" && ev.target.id === "shpLookIn") $("#shpLookGo")?.click(); });
   B.addEventListener("input", (ev) => {
     if (ev.target.id === "shpCode") st.draft = ev.target.value;
     if (ev.target.id === "shpDon") {
