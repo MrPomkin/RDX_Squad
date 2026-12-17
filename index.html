@@ -648,12 +648,27 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shpShine{to{background-position:-220% 0}}
 .shp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .shp-card{--c:var(--or);position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 18px 20px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)),var(--panel);overflow:hidden;opacity:0;transform:translateY(18px);animation:shpIn .6s var(--ease) forwards;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
-.shp-card:nth-child(2){animation-delay:.06s}.shp-card:nth-child(3){animation-delay:.12s}.shp-card:nth-child(4){animation-delay:.18s}.shp-card:nth-child(5){animation-delay:.24s}.shp-card:nth-child(6){animation-delay:.3s}
+.shp-card:nth-child(2){animation-delay:.06s}.shp-card:nth-child(3){animation-delay:.12s}.shp-card:nth-child(4){animation-delay:.18s}.shp-card:nth-child(5){animation-delay:.24s}.shp-card:nth-child(6){animation-delay:.3s}.shp-card:nth-child(7){animation-delay:.36s}
 @keyframes shpIn{to{opacity:1;transform:none}}
 .shp-card::before{content:"";position:absolute;inset:-40% -40% auto;height:120%;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--c) 28%,transparent),transparent 60%);opacity:.55;pointer-events:none}
 .shp-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 60%,var(--line));box-shadow:0 18px 40px -18px color-mix(in srgb,var(--c) 70%,transparent)}
 .shp-card.off{filter:grayscale(.8);opacity:.5!important}
-.t-vip{--c:#8fb3e8}.t-premium{--c:#ffc83d}.t-plus{--c:#3fd6f0}.t-ultra{--c:#ff5a1a}.t-max{--c:#c77dff}.t-unban{--c:#3ddc84}
+.t-vip{--c:#8fb3e8}.t-premium{--c:#ffc83d}.t-plus{--c:#3fd6f0}.t-ultra{--c:#ff5a1a}.t-max{--c:#c77dff}.t-unban{--c:#3ddc84}.t-donate{--c:#ff6f91}
+.shp-card{background:radial-gradient(120% 70% at var(--gx,50%) var(--gy,0%),color-mix(in srgb,var(--c) 15%,transparent),transparent 62%),radial-gradient(80% 60% at var(--hx,100%) var(--hy,100%),color-mix(in srgb,var(--c2,var(--c)) 10%,transparent),transparent 70%),var(--panel)}
+.shp-card::before{inset:auto;left:var(--gx,50%);top:var(--gy,0%);width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;filter:blur(18px);background:radial-gradient(circle,color-mix(in srgb,var(--c) 34%,transparent),transparent 65%);animation:shpGlow 6s ease-in-out infinite alternate}
+@keyframes shpGlow{from{opacity:.35;transform:scale(.9)}to{opacity:.7;transform:scale(1.08)}}
+.shp-card.t-vip{--gx:18%;--gy:6%;--c2:#c9d8ff;--hx:90%;--hy:95%}
+.shp-card.t-premium{--gx:50%;--gy:0%;--c2:#ff9d3d;--hx:10%;--hy:100%}
+.shp-card.t-plus{--gx:100%;--gy:22%;--c2:#6be6c9;--hx:0%;--hy:80%}
+.shp-card.t-ultra{--gx:50%;--gy:100%;--c2:#ffb347;--hx:50%;--hy:0%}
+.shp-card.t-ultra::before{animation-duration:3.5s}
+.shp-card.t-max{--gx:0%;--gy:100%;--c2:#ff7ad9;--hx:100%;--hy:0%}
+.shp-card.t-unban{--gx:50%;--gy:8%;--c2:#b8f26b;--hx:100%;--hy:100%}
+.shp-card.t-donate{--gx:50%;--gy:30%;--c2:#ffb3c7;--hx:0%;--hy:100%}
+.shp-card.t-donate::before{animation-duration:2.6s}
+.shp-art .a-h{transform-origin:60px 64px;animation:shpBeat 1.6s ease-in-out infinite}
+@keyframes shpBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.08)}24%{transform:scale(.98)}36%{transform:scale(1.05)}}
+.shp-don{display:flex;gap:8px;margin-top:10px}.shp-don .shp-in{margin-top:0}
 .shp-tag{position:absolute;top:12px;right:12px;z-index:1;padding:4px 10px;border-radius:99px;font:700 11px/1.2 var(--body);background:linear-gradient(90deg,#f5b82e,#c77dff);color:#140b1f}
 .shp-art{position:relative;width:118px;height:118px;margin:4px auto 2px;display:grid;place-items:center}
 .shp-art::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,transparent,color-mix(in srgb,var(--c) 70%,transparent),transparent 40%);animation:shpSpin 5s linear infinite;-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%,#000 66%,transparent 68%);mask:radial-gradient(circle,transparent 58%,#000 60%,#000 66%,transparent 68%)}
@@ -704,8 +719,8 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
 .shp-o .s-done{color:#3ddc84}.shp-o .s-invoiced,.shp-o .s-paid{color:var(--or2)}.shp-o .s-failed,.shp-o .s-refunded,.shp-o .s-expired,.shp-o .s-cancelled{color:var(--dim)}
 .shp-none{color:var(--dim)}
 @media (max-width:520px){.shp-grid{grid-template-columns:1fr}.shp-chips button{min-width:calc(33% - 6px);flex:1}.shp-o{grid-template-columns:1fr auto;}.shp-o span:last-child{grid-column:1/-1}}
-html.lite .shp-art::before,html.lite .shp-art svg,html.lite .shp-art *,html.lite .shp-head h2{animation:none!important}
-@media (prefers-reduced-motion:reduce){.shp-card,.shp-panel,.shp-art::before,.shp-art svg,.shp-art *,.shp-head h2{animation:none!important;opacity:1!important;transform:none!important}}
+html.lite .shp-art::before,html.lite .shp-art svg,html.lite .shp-art *,html.lite .shp-head h2,html.lite .shp-card::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){.shp-card,.shp-panel,.shp-art::before,.shp-art svg,.shp-art *,.shp-head h2{animation:none!important;opacity:1!important;transform:none!important}.shp-card::before{animation:none!important}}
 /* ===== Новый год: с 1 декабря по 3 января (копия сайта без него — Seals_Manager/site_backups) ===== */
 #nySnow{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
 .ny-s3d{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
@@ -2019,13 +2034,13 @@ function shop(){
     { id: "vip", q5: 12, gift: false, usd: [0.38, 1.29, 2.19, 2.99, 4.99] }, { id: "premium", q5: 20, gift: true, usd: [0.59, 1.99, 3.29, 4.99, 8.49] },
     { id: "plus", q5: 30, gift: true, usd: [0.79, 2.79, 4.49, 6.99, 11.99] }, { id: "ultra", q5: 45, gift: true, usd: [0.99, 3.49, 5.69, 8.99, 15.49] },
     { id: "max", q5: 60, gift: true, usd: [1.29, 4.49, 7.49, 11.99, 19.99] },
-  ].map((x) => ({ ...x, qw: x.q5 * 3, prices: DAYS.map((d, i) => ({ days: d, usd: x.usd[i], stars: Math.round(Math.round(x.usd[i] * 100) / 2) })) })), unban: { stars: 1750, eur: 30 }, bot: "" };
+  ].map((x) => ({ ...x, qw: x.q5 * 3, prices: DAYS.map((d, i) => ({ days: d, usd: x.usd[i], stars: Math.round(Math.round(x.usd[i] * 100) / 2) })) })), unban: { stars: 1750, eur: 30 }, donate: { presets: [50, 100, 250, 500, 1000], min: 10, max: 10000 }, bot: "" };
   const NAMES = { vip: "VIP", premium: "Premium", plus: "Premium Plus", ultra: "Premium Ultra", max: "Premium Max", unban: "Разбан" };
   const TX = {
-    ru: { h: "Магазин RDX", sub: "Привилегии RDX_AI, промокоды и разбан. Оплата — звёздами Telegram ⭐, подтверждение — в боте RDX.", from: "от", pick: "Выбрать", term: "Срок", d: ["1 день", "7 дней", "14 дней", "30 дней", "60 дней"],
+    ru: { h: "Магазин RDX", sub: "Привилегии RDX_AI, промокоды, разбан и пожертвования скваду. Оплата — звёздами Telegram ⭐, подтверждение — в боте RDX.", from: "от", pick: "Выбрать", term: "Срок", d: ["1 день", "7 дней", "14 дней", "30 дней", "60 дней"],
       to: "Кому", self: "Себе", nick: "На ник", promo: "Промокодом", nickPh: "@ник в Telegram", code: "Промокод магазина", codePh: "Введи промокод", apply: "Применить", codeOk: (p) => p >= 100 ? "Промокод применён: бесплатно" : "Промокод применён: скидка " + p + "%", free: "бесплатно", getFree: "Получить бесплатно", waitFree: "Подтверди получение кнопкой в боте RDX — здесь всё обновится само.", buy: "Оформить и оплатить", login: "Войти и купить", total: "Итого",
       q: (a, b) => a + " вопросов RDX_AI за 5 часов · " + b + " в неделю", gift: "🎁 В подарок: промокод SealsAI Premium на 30 дней — 95 сообщений, 30 картинок и 5 Deep Search за 5 часов",
-      best: "Лучший выбор", top: "Максимум возможностей RDX_AI", unbanName: "Разбан RDX", unbanD: ["Снимает бан в RDX: снова отвечают боты RDX и RDX_AI, работает аккаунт на сайте", "Можно купить себе — вход в аккаунт в бане открывает только магазин — или другу по нику"],
+      donName: "Пожертвование в сквад", donD: ["Поддержи RDX звёздами Telegram — всё идёт на развитие сквада", "Сумму выбираешь сам, ничего не выдаётся — просто спасибо от нас ❤️"], donSum: "Сумма", donOwn: "Своя сумма", donBad: "Сумма — от 10 до 10000 звёзд.", donBtn: "Поддержать", best: "Лучший выбор", top: "Максимум возможностей RDX_AI", unbanName: "Разбан RDX", unbanD: ["Снимает бан в RDX: снова отвечают боты RDX и RDX_AI, работает аккаунт на сайте", "Можно купить себе — вход в аккаунт в бане открывает только магазин — или другу по нику"],
       ub: "Разовая покупка", wait: "Счёт отправлен в бот RDX. Открой бота и подтверди оплату — здесь всё обновится само.", openBot: "Открыть бота", cancel: "Отменить заказ",
       done: "Оплата прошла! Покупка выдана — подробности и коды в боте RDX.", paid: "Оплата получена, выдаём…", fail: "Не получилось выдать — звёзды возвращаются автоматически.", refunded: "Звёзды возвращены.",
       expired: "Счёт устарел. Оформи заказ заново.", cancelled: "Заказ отменён.", orders: "Мои заказы", none: "Заказов пока нет.", banned: "Ты в бане: в магазине доступен только свой разбан.",
@@ -2033,10 +2048,10 @@ function shop(){
       st: { new: "создан", invoiced: "ждёт оплаты", paid: "оплачен", done: "выдан", failed: "ошибка выдачи", refunded: "возврат", expired: "устарел", cancelled: "отменён" },
       e: { code_bad: "Такого промокода нет или он не для тебя.", code_used: "Этот промокод уже использован до конца.", code_login: "Войди в аккаунт, чтобы применить промокод.", no_nick: "Такого ника нет среди тех, кто запускал бот RDX. Пусть человек сначала нажмёт /start в боте RDX.", self_nick: "Это твой ник — выбери «Себе».", higher: "У получателя уже есть уровень выше.", not_banned: "Этот человек не в бане.",
         rate: "Слишком много заказов. Подожди немного.", need_bot: "Сначала запусти бот RDX (/start) — счёт приходит туда.", banned: "В бане можно купить только свой разбан.", shop_off: "Магазин временно недоступен.", session: "Войди в аккаунт заново.", def: "Не получилось. Попробуй ещё раз." } },
-    en: { h: "RDX Shop", sub: "RDX_AI perks, promo codes and unbans. Pay with Telegram Stars ⭐ and confirm in the RDX bot.", from: "from", pick: "Choose", term: "Duration", d: ["1 day", "7 days", "14 days", "30 days", "60 days"],
+    en: { h: "RDX Shop", sub: "RDX_AI perks, promo codes, unbans and donations to the squad. Pay with Telegram Stars ⭐ and confirm in the RDX bot.", from: "from", pick: "Choose", term: "Duration", d: ["1 day", "7 days", "14 days", "30 days", "60 days"],
       to: "For", self: "Me", nick: "A nick", promo: "Promo code", nickPh: "@Telegram nick", code: "Shop promo code", codePh: "Enter a promo code", apply: "Apply", codeOk: (p) => p >= 100 ? "Promo code applied: free" : "Promo code applied: " + p + "% off", free: "free", getFree: "Get it free", waitFree: "Confirm receipt with the button in the RDX bot — this page updates by itself.", buy: "Order and pay", login: "Log in to buy", total: "Total",
       q: (a, b) => a + " RDX_AI questions per 5 hours · " + b + " per week", gift: "🎁 Gift: SealsAI Premium promo code for 30 days — 95 messages, 30 images and 5 Deep Search per 5 hours",
-      best: "Best choice", top: "The most RDX_AI can do", unbanName: "RDX unban", unbanD: ["Lifts your RDX ban: the RDX and RDX_AI bots and your site account work again", "Buy it for yourself — while banned, logging in opens only the shop — or for a friend by nick"],
+      donName: "Donate to the squad", donD: ["Support RDX with Telegram Stars — it all goes into the squad", "You pick the amount, nothing is delivered — just a thank-you from us ❤️"], donSum: "Amount", donOwn: "Your amount", donBad: "Amount: 10 to 10000 Stars.", donBtn: "Support", best: "Best choice", top: "The most RDX_AI can do", unbanName: "RDX unban", unbanD: ["Lifts your RDX ban: the RDX and RDX_AI bots and your site account work again", "Buy it for yourself — while banned, logging in opens only the shop — or for a friend by nick"],
       ub: "One-time purchase", wait: "The invoice is in the RDX bot. Open it and confirm the payment — this page updates by itself.", openBot: "Open the bot", cancel: "Cancel order",
       done: "Paid! Your purchase is delivered — details and codes are in the RDX bot.", paid: "Payment received, delivering…", fail: "Delivery failed — the Stars are refunded automatically.", refunded: "Stars refunded.",
       expired: "The invoice expired. Place the order again.", cancelled: "Order cancelled.", orders: "My orders", none: "No orders yet.", banned: "You are banned: only your own unban is available.",
@@ -2044,10 +2059,10 @@ function shop(){
       st: { new: "created", invoiced: "awaiting payment", paid: "paid", done: "delivered", failed: "delivery error", refunded: "refunded", expired: "expired", cancelled: "cancelled" },
       e: { code_bad: "No such promo code, or it is not yours.", code_used: "This promo code has been used up.", code_login: "Log in to apply a promo code.", no_nick: "No such nick among RDX bot users. Ask them to press /start in the RDX bot first.", self_nick: "That is your nick — choose “Me”.", higher: "The recipient already has a higher tier.", not_banned: "This person is not banned.",
         rate: "Too many orders. Wait a little.", need_bot: "Start the RDX bot first (/start) — the invoice is sent there.", banned: "While banned you can only buy your own unban.", shop_off: "The shop is temporarily unavailable.", session: "Log in again.", def: "Something went wrong. Try again." } },
-    uk: { h: "Магазин RDX", sub: "Привілеї RDX_AI, промокоди й розбан. Оплата — зірками Telegram ⭐, підтвердження — у боті RDX.", from: "від", pick: "Обрати", term: "Термін", d: ["1 день", "7 днів", "14 днів", "30 днів", "60 днів"],
+    uk: { h: "Магазин RDX", sub: "Привілеї RDX_AI, промокоди, розбан і пожертви скваду. Оплата — зірками Telegram ⭐, підтвердження — у боті RDX.", from: "від", pick: "Обрати", term: "Термін", d: ["1 день", "7 днів", "14 днів", "30 днів", "60 днів"],
       to: "Кому", self: "Собі", nick: "На нік", promo: "Промокодом", nickPh: "@нік у Telegram", code: "Промокод магазину", codePh: "Введи промокод", apply: "Застосувати", codeOk: (p) => p >= 100 ? "Промокод застосовано: безкоштовно" : "Промокод застосовано: знижка " + p + "%", free: "безкоштовно", getFree: "Отримати безкоштовно", waitFree: "Підтверди отримання кнопкою в боті RDX — тут усе оновиться саме.", buy: "Оформити й оплатити", login: "Увійти й купити", total: "Разом",
       q: (a, b) => a + " питань RDX_AI за 5 годин · " + b + " на тиждень", gift: "🎁 У подарунок: промокод SealsAI Premium на 30 днів — 95 повідомлень, 30 картинок і 5 Deep Search за 5 годин",
-      best: "Найкращий вибір", top: "Максимум можливостей RDX_AI", unbanName: "Розбан RDX", unbanD: ["Знімає бан у RDX: знову відповідають боти RDX і RDX_AI, працює акаунт на сайті", "Можна купити собі — вхід в акаунт у бані відкриває лише магазин — або другові за ніком"],
+      donName: "Пожертва для скваду", donD: ["Підтримай RDX зірками Telegram — усе йде на розвиток скваду", "Суму обираєш сам, нічого не видається — просто дякуємо ❤️"], donSum: "Сума", donOwn: "Своя сума", donBad: "Сума — від 10 до 10000 зірок.", donBtn: "Підтримати", best: "Найкращий вибір", top: "Максимум можливостей RDX_AI", unbanName: "Розбан RDX", unbanD: ["Знімає бан у RDX: знову відповідають боти RDX і RDX_AI, працює акаунт на сайті", "Можна купити собі — вхід в акаунт у бані відкриває лише магазин — або другові за ніком"],
       ub: "Разова покупка", wait: "Рахунок надіслано в бот RDX. Відкрий бота й підтверди оплату — тут усе оновиться саме.", openBot: "Відкрити бота", cancel: "Скасувати замовлення",
       done: "Оплата пройшла! Покупку видано — подробиці й коди в боті RDX.", paid: "Оплату отримано, видаємо…", fail: "Не вдалося видати — зірки повертаються автоматично.", refunded: "Зірки повернуто.",
       expired: "Рахунок застарів. Оформи замовлення знову.", cancelled: "Замовлення скасовано.", orders: "Мої замовлення", none: "Замовлень поки немає.", banned: "Ти в бані: у магазині доступний лише власний розбан.",
@@ -2066,8 +2081,9 @@ function shop(){
     ultra: '<svg viewBox="0 0 120 120"><defs><linearGradient id="gU" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b31200"/><stop offset=".45" stop-color="#ff5a1a"/><stop offset="1" stop-color="#ffd25a"/></linearGradient></defs><path class="a-f" d="M60 6c6 22 30 32 30 62a30 30 0 0 1-60 0c0-16 8-24 14-32 2 12 8 16 12 16-4-18 0-32 4-46Z" fill="url(#gU)" stroke="#ffb36b" stroke-width="2"/><path class="a-f2" d="M60 58c4 10 14 14 14 28a14 14 0 0 1-28 0c0-8 6-12 8-18 2 4 4 6 6 6-2-6-2-10 0-16Z" fill="#fff2b8"/></svg>',
     max: '<svg viewBox="0 0 120 120"><defs><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#f5b82e"/><stop offset="1" stop-color="#a8620a"/></linearGradient><linearGradient id="gM2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5b3ff"/><stop offset="1" stop-color="#7b2cbf"/></linearGradient></defs><path class="a-b" d="M14 86 8 34l28 22 24-38 24 38 28-22-6 52Z" fill="url(#gM)" stroke="#fff3c4" stroke-width="2"/><rect x="14" y="88" width="92" height="14" rx="4" fill="url(#gM)" stroke="#fff3c4" stroke-width="2"/><circle class="a-t" cx="60" cy="62" r="8" fill="url(#gM2)" stroke="#fff" stroke-width="1.5"/><circle cx="34" cy="70" r="5" fill="#ff5a7a"/><circle cx="86" cy="70" r="5" fill="#3fd6f0"/><circle class="a-t2" cx="8" cy="34" r="4" fill="#fff"/><circle class="a-t" cx="60" cy="18" r="4" fill="#fff"/><circle class="a-t2" cx="112" cy="34" r="4" fill="#fff"/></svg>',
     unban: '<svg viewBox="0 0 120 120"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9ffd2"/><stop offset=".55" stop-color="#3ddc84"/><stop offset="1" stop-color="#127a43"/></linearGradient></defs><path class="a-k" d="M40 52V36a20 20 0 0 1 38-9" fill="none" stroke="#c8ffe0" stroke-width="9" stroke-linecap="round"/><rect class="a-b" x="24" y="52" width="72" height="56" rx="12" fill="url(#gB)" stroke="#d8ffe8" stroke-width="2"/><path d="M60 70v14" stroke="#0d4f2c" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="70" r="7" fill="#0d4f2c"/></svg>',
+    donate: '<svg viewBox="0 0 120 120"><defs><linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd1dc"/><stop offset=".5" stop-color="#ff6f91"/><stop offset="1" stop-color="#b3204a"/></linearGradient></defs><path class="a-h" d="M60 104C30 84 12 66 12 44a22 22 0 0 1 48-12 22 22 0 0 1 48 12c0 22-18 40-48 60Z" fill="url(#gD)" stroke="#ffe1e8" stroke-width="2"/><path d="m60 40 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z" fill="#fff3c4"/><circle class="a-t" cx="34" cy="36" r="4" fill="#fff" opacity=".8"/></svg>',
   };
-  const st = { me: null, orders: [], sel: null, days: 30, mode: "self", order: null, poll: 0, banned: false, code: "", quote: null, codeErr: "" };
+  const st = { me: null, orders: [], sel: null, days: 30, mode: "self", amount: 100, order: null, poll: 0, banned: false, code: "", quote: null, codeErr: "" };
   const usdOf = (it, d) => it.prices.find((p) => p.days === d);
   const card = (it) => {
     const t = L(), min = it.prices[0];
@@ -2081,8 +2097,22 @@ function shop(){
     return '<article class="shp-card t-unban" data-item="unban"><div class="shp-art">' + ART.unban + "</div><h3>" + h(t.unbanName) + '</h3><p class="shp-from"><b>⭐' + CAT.unban.stars + "</b> <span>≈ €" + CAT.unban.eur + " · " + h(t.ub) + "</span></p>"
       + "<ul>" + t.unbanD.map((x) => "<li>" + h(x) + "</li>").join("") + '</ul><button type="button" class="btn btn-or btn-sm" data-pick="unban">' + h(t.pick) + "</button></article>";
   };
+  const donCard = () => {
+    const t = L(), d = CAT.donate;
+    return '<article class="shp-card t-donate' + (st.banned ? " off" : "") + '" data-item="donate"><div class="shp-art">' + ART.donate + "</div><h3>" + h(t.donName) + '</h3><p class="shp-from">' + h(t.from) + " <b>⭐" + d.min + "</b></p>"
+      + "<ul>" + t.donD.map((x) => "<li>" + h(x) + "</li>").join("") + '</ul><button type="button" class="btn btn-or btn-sm" data-pick="donate"' + (st.banned ? " disabled" : "") + ">" + h(t.donBtn) + "</button></article>";
+  };
+  const donPanel = () => {
+    const t = L(), d = CAT.donate;
+    return '<div class="shp-panel" id="shpPanel"><div class="shp-pl"><div class="shp-art sm t-donate">' + ART.donate + "</div><div><h3>" + h(t.donName) + "</h3>"
+      + '<p class="mono">' + h(t.total) + ': <b class="shp-sum" id="shpSum">⭐' + st.amount + "</b></p></div></div>"
+      + '<p class="shp-lb">' + h(t.donSum) + '</p><div class="shp-chips">' + d.presets.map((n) => '<button type="button" data-amt="' + n + '" class="' + (n === st.amount ? "on" : "") + '">⭐' + n + "</button>").join("") + "</div>"
+      + '<div class="shp-don"><input class="shp-in" id="shpDon" type="number" inputmode="numeric" min="' + d.min + '" max="' + d.max + '" placeholder="' + h(t.donOwn) + " · ⭐" + d.min + "–" + d.max + '"' + (d.presets.includes(st.amount) ? "" : ' value="' + st.amount + '"') + "></div>"
+      + '<button type="button" class="btn btn-or shp-buy" id="shpBuy">' + h(ACC.token && ACC.token() ? t.donBtn : t.login) + '</button><p class="shp-err" id="shpErr" role="alert"></p><p class="shp-safe">' + h(t.safe) + "</p></div>";
+  };
   const panel = () => {
     const t = L(), id = st.sel; if (!id) return "";
+    if (id === "donate") return donPanel();
     const it = CAT.items.find((x) => x.id === id), unban = id === "unban";
     const price = unban ? { stars: CAT.unban.stars, usd: null } : usdOf(it, st.days);
     const modes = unban ? ["self", "nick"] : ["self", "nick", "promo"];
@@ -2098,13 +2128,13 @@ function shop(){
   };
   const ordersHtml = () => {
     const t = L(); if (!ACC.token || !ACC.token()) return "";
-    return '<section class="shp-orders"><h4 class="mono">' + h(t.orders) + "</h4>" + (st.orders.length ? st.orders.map((o) => '<div class="shp-o"><span>' + h(o.item === "unban" ? t.unbanName : NAMES[o.item] || o.item) + (o.days ? " · " + h(o.days) + "d" : "")
+    return '<section class="shp-orders"><h4 class="mono">' + h(t.orders) + "</h4>" + (st.orders.length ? st.orders.map((o) => '<div class="shp-o"><span>' + h(o.item === "unban" ? t.unbanName : o.item === "donate" ? t.donName : NAMES[o.item] || o.item) + (o.days ? " · " + h(o.days) + "d" : "")
       + (o.target_name && o.mode === "nick" ? " · @" + h(o.target_name) : o.mode === "promo" ? " · 🎟" : "") + "</span><span>⭐" + h(o.stars) + '</span><span class="s-' + h(o.status) + '">' + h(t.st[o.status] || o.status) + "</span></div>").join("") : '<p class="shp-none">' + h(t.none) + "</p>") + "</section>";
   };
   const draw = () => {
     const t = L();
     B.innerHTML = '<header class="shp-head"><p class="mono">RDX · SHOP · ⭐ TELEGRAM STARS</p><h2>' + h(t.h) + "</h2><p>" + h(t.sub) + "</p>" + (st.banned ? '<p class="shp-ban">' + h(t.banned) + "</p>" : "") + "</header>"
-      + (st.order ? waitHtml() : "") + '<div class="shp-grid">' + CAT.items.map(card).join("") + unbanCard() + "</div>" + panel() + ordersHtml();
+      + (st.order ? waitHtml() : "") + '<div class="shp-grid">' + CAT.items.map(card).join("") + unbanCard() + donCard() + "</div>" + panel() + ordersHtml();
   };
   const waitHtml = () => {
     const t = L(), s = st.order.status, bot = CAT.bot || CFG.bot;
@@ -2114,7 +2144,7 @@ function shop(){
   // промокод магазина: цену со скидкой считает сервер
   const requote = async () => {
     st.quote = null; st.codeErr = "";
-    if (!st.code || !st.sel || !(ACC.token && ACC.token())) return;
+    if (!st.code || !st.sel || st.sel === "donate" || !(ACC.token && ACC.token())) return;
     const r = await ACC.call({ type: "acc_shop_quote", token: ACC.token(), item: st.sel, days: st.sel === "unban" ? 0 : st.days, code: st.code });
     if (r.ok) st.quote = { full: r.full, stars: r.stars, discount: r.discount }; else st.codeErr = r.error || "code_bad";
   };
@@ -2123,7 +2153,7 @@ function shop(){
     if (!(ACC.token && ACC.token())) { st.banned = false; return; }
     const r = await ACC.call({ type: "acc_shop_list", token: ACC.token() });
     if (!r.ok) { if (r.error === "session") st.me = null; return; }
-    CAT = { items: r.items, unban: r.unban, bot: r.bot }; st.me = r.me; st.banned = !!r.me?.banned; st.orders = Array.isArray(r.orders) ? r.orders : [];
+    CAT = { items: r.items, unban: r.unban, donate: r.donate || CAT.donate, bot: r.bot }; st.me = r.me; st.banned = !!r.me?.banned; st.orders = Array.isArray(r.orders) ? r.orders : [];
     if (st.banned) st.sel = "unban";
   };
   const pollTick = async () => {
@@ -2137,8 +2167,14 @@ function shop(){
     const e = $("#shpErr"); e.textContent = "";
     if (!(ACC.token && ACC.token())) { ACC.afterLogin = () => open(); ACC.page.close(P); setTimeout(() => ACC.login(true), 1500); return; }
     const body = { type: "acc_shop_order", token: ACC.token(), item: st.sel, mode: st.mode };
-    if (st.sel !== "unban") body.days = st.days;
-    if (st.quote && st.code) body.code = st.code;
+    if (st.sel === "donate") {
+      const n = st.amount, d = CAT.donate;
+      if (!Number.isInteger(n) || n < d.min || n > d.max) { e.textContent = L().donBad; return; }
+      body.amount = n;
+    } else {
+      if (st.sel !== "unban") body.days = st.days;
+      if (st.quote && st.code) body.code = st.code;
+    }
     if (st.mode === "nick") { const n = ($("#shpNick")?.value || "").trim().replace(/^@/, "").replace(/^https?:\/\/t\.me\//, ""); if (!/^[A-Za-z0-9_]{4,32}$/.test(n)) { e.textContent = errMsg("no_nick"); return; } body.nick = n; }
     btn.disabled = true; btn.classList.add("loading");
     try {
@@ -2151,14 +2187,22 @@ function shop(){
   };
   B.addEventListener("click", async (ev) => {
     const pk = ev.target.closest("[data-pick]"); if (pk && !pk.disabled) { st.sel = pk.dataset.pick; st.mode = "self"; await requote(); draw(); $("#shpPanel")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    const am = ev.target.closest("[data-amt]"); if (am) { st.amount = Number(am.dataset.amt); draw(); return; }
     const dd = ev.target.closest("[data-days]"); if (dd) { st.days = Number(dd.dataset.days); await requote(); draw(); return; }
     if (ev.target.closest("#shpCodeGo")) { st.code = st.draft = ($("#shpCode")?.value || "").trim().toUpperCase(); st.quote = null; st.codeErr = ""; if (st.code && !(ACC.token && ACC.token())) st.codeErr = "code_login"; else await requote(); draw(); return; }
     const md = ev.target.closest("[data-mode]"); if (md && !md.disabled) { st.mode = md.dataset.mode; draw(); if (st.mode === "nick") $("#shpNick")?.focus(); return; }
     if (ev.target.closest("#shpBuy")) return buy(ev.target.closest("#shpBuy"));
     if (ev.target.closest("#shpCancel") && st.order) { const r = await ACC.call({ type: "acc_shop_cancel", token: ACC.token(), id: st.order.id }); if (r.ok) { st.order.status = r.status; await load(); draw(); } }
   });
-  B.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && ev.target.id === "shpNick") $("#shpBuy")?.click(); if (ev.key === "Enter" && ev.target.id === "shpCode") $("#shpCodeGo")?.click(); });
-  B.addEventListener("input", (ev) => { if (ev.target.id === "shpCode") st.draft = ev.target.value; });
+  B.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && ev.target.id === "shpNick") $("#shpBuy")?.click(); if (ev.key === "Enter" && ev.target.id === "shpCode") $("#shpCodeGo")?.click(); if (ev.key === "Enter" && ev.target.id === "shpDon") $("#shpBuy")?.click(); });
+  B.addEventListener("input", (ev) => {
+    if (ev.target.id === "shpCode") st.draft = ev.target.value;
+    if (ev.target.id === "shpDon") {
+      st.amount = Math.floor(Number(ev.target.value) || 0);
+      const s = $("#shpSum"); if (s) s.textContent = "⭐" + (st.amount || 0);
+      B.querySelectorAll("[data-amt]").forEach((b) => b.classList.toggle("on", Number(b.dataset.amt) === st.amount));
+    }
+  });
   async function open(){
     if (!P.hidden) return;
     await load(); draw();
