@@ -725,6 +725,43 @@ header.nav .ny-lights{top:auto;bottom:-38px}
 .ny-eave{position:absolute;left:0;right:0;bottom:-32px;height:34px;pointer-events:none;background:var(--ny-eave) 0 0 no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 .ny-drift{position:absolute;left:0;right:0;bottom:-2px;height:clamp(34px,6vw,70px);pointer-events:none;background:var(--ny-drift) 0 0/100% 100% no-repeat;z-index:2;filter:drop-shadow(0 -4px 10px rgba(0,0,0,.35))}
 
+.card,.pcard,.hcard{--tc:255,122,26}
+.card{background:linear-gradient(160deg,rgba(var(--tc),.08),transparent 55%),linear-gradient(180deg,var(--panel),var(--bg2))}
+.card::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(var(--tc),.16),transparent 45%)}
+.card:hover,.pcard:hover,.hcard:hover{border-color:rgba(var(--tc),.6)}
+.card .ico{background:rgba(var(--tc),.12);border-color:rgba(var(--tc),.35)}
+.card .ico svg{stroke:rgb(var(--tc))}
+.card .art{position:absolute;pointer-events:none;transform:none}
+.card .art svg{width:100%;height:auto;display:block;fill:none;stroke:rgb(var(--tc));stroke-width:1.2}
+.c-code{--tc:196,212,232}
+.c-code .art{right:-30px;bottom:-34px;width:210px;opacity:.08}
+.c-code .stamp{display:inline-block;margin-top:24px;padding:8px 12px;border:2px solid rgba(var(--tc),.5);border-radius:6px;font:700 12px/1 var(--mono);letter-spacing:.22em;color:rgba(var(--tc),.85);transform:translateZ(30px) rotate(-5deg)}
+.c-ops{--tc:95,207,154;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;align-content:start;background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.6px) 0 0/18px 18px,linear-gradient(160deg,rgba(var(--tc),.08),transparent 55%),linear-gradient(180deg,var(--panel),var(--bg2))}
+.c-ops h3{margin:0;padding-right:70px}
+.c-ops p{grid-column:1/-1;margin-top:16px;max-width:85%}
+.c-ops .art{right:14px;bottom:12px;width:120px;opacity:.4}
+.c-grow{--tc:169,139,255;border-top:2px solid rgba(var(--tc),.55)}
+.c-grow .ranks{display:flex;align-items:flex-end;gap:6px;height:44px}
+.c-grow .ranks i{width:12px;border-radius:3px;background:var(--line2)}
+.c-grow .ranks i:nth-child(1){height:12px}.c-grow .ranks i:nth-child(2){height:21px}.c-grow .ranks i:nth-child(3){height:31px}
+.c-grow .ranks i:nth-child(4){height:44px;background:rgb(var(--tc))}
+.card.in>.ranks{animation:pop .9s var(--ease) both}
+.pcard .n{color:rgb(var(--tc))}
+.pcard .bar i{background:rgb(var(--tc))}
+.pcard .bigN{-webkit-text-stroke-color:rgba(var(--tc),.25)}
+.pcard.d-eco{--tc:227,191,85;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='130' fill='none' stroke='%23e3bf55' stroke-opacity='.3' stroke-width='1.5'%3E%3Cellipse cx='60' cy='96' rx='42' ry='12'/%3E%3Cpath d='M18 96v-12M102 96v-12'/%3E%3Cellipse cx='60' cy='84' rx='42' ry='12'/%3E%3Cpath d='M18 84v-12M102 84v-12'/%3E%3Cellipse cx='60' cy='72' rx='42' ry='12'/%3E%3Cellipse cx='104' cy='40' rx='30' ry='9'/%3E%3Cpath d='M74 40v-10M134 40v-10'/%3E%3Cellipse cx='104' cy='30' rx='30' ry='9'/%3E%3C/svg%3E") right 22px top 18px no-repeat,linear-gradient(160deg,#252214,var(--bg2))}
+.pcard.d-war{--tc:255,107,90;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23ff6b5a' stroke-opacity='.3' stroke-width='1.5'%3E%3Ccircle cx='60' cy='60' r='44'/%3E%3Ccircle cx='60' cy='60' r='22'/%3E%3Cpath d='M60 4v30M60 86v30M4 60h30M86 60h30'/%3E%3Ccircle cx='60' cy='60' r='2' fill='%23ff6b5a'/%3E%3C/svg%3E") right 26px top 22px no-repeat,repeating-linear-gradient(-45deg,rgba(255,107,90,.16) 0 9px,transparent 9px 18px) left bottom/100% 9px no-repeat,linear-gradient(160deg,#2a1a19,var(--bg2))}
+.pcard.d-sci{--tc:143,180,255;background:linear-gradient(rgba(130,175,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(130,175,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(160deg,#182030,var(--bg2))}
+.hcard{background:linear-gradient(170deg,rgba(var(--tc),.08),transparent 60%),var(--panel)}
+.hcard:hover .big,.hcard .go{color:rgb(var(--tc))}
+.hcard .hi{position:absolute;top:24px;right:24px;width:34px;height:34px;fill:none;stroke:var(--line2);stroke-width:1.6;transition:stroke .3s,transform .5s var(--spring)}
+.hcard:hover .hi{stroke:rgb(var(--tc));transform:rotate(-8deg)}
+.hcard.h-ban{--tc:226,116,210;border-style:dashed}
+.hcard.h-ai{--tc:182,224,92}
+.hcard.h-msg{--tc:80,208,218}
+.tgi{display:inline-block;flex:none;width:18px;height:18px;vertical-align:-4px;filter:drop-shadow(0 0 2px rgba(80,200,255,.9)) drop-shadow(0 0 8px rgba(60,160,255,.5))}
+.tgi::before{content:"";display:block;width:100%;height:100%;background:linear-gradient(135deg,#a8f2ff,#2aabee 50%,#7d6bff);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10.9' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3Cpath transform='translate(5.2 5.6) scale(.56)' d='M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.2-7.4c.9-.3 1.7.2 1.4 1.3z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10.9' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3Cpath transform='translate(5.2 5.6) scale(.56)' d='M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.2-7.4c.9-.3 1.7.2 1.4 1.3z'/%3E%3C/svg%3E") center/contain no-repeat}
+.hcard .go .tgi{width:16px;height:16px;vertical-align:-3px}
 html.ny .card,html.ny .acc-card,html.ny .shp-card{border-color:rgba(170,215,255,.24)}
 html.ny .card::after,html.ny .acc-card::before,html.ny .shp-card::after,html.ny .shp-panel::before{content:"";position:absolute;top:-1px;left:0;right:0;height:30px;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));background:var(--ny-cap1) var(--cx,0) 0 no-repeat;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
 html.ny .acc-card,html.ny .shp-panel{position:relative}
@@ -829,7 +866,7 @@ html.lite .ny-s3d{display:none}
     </nav>
     <div class="lang" id="lang" role="group" aria-label="Language"></div>
     <span class="acc-slot"><button type="button" class="btn btn-ghost btn-sm acc-open" data-mode="login" data-cursor="IN"><span class="lbl">Log_In</span></button><button type="button" class="btn btn-ghost btn-sm acc-open" data-mode="signup" data-cursor="UP"><span class="lbl">Sign_In</span></button></span>
-    <a class="btn btn-or btn-sm magnet tg-link" href="#" target="_blank" rel="noopener" data-cursor="TG"><span class="lbl" data-i18n="nav.bot">Открыть бота</span></a>
+    <a class="btn btn-or btn-sm magnet tg-link" href="#" target="_blank" rel="noopener" data-cursor="TG"><span class="lbl"><i class="tgi"></i><span data-i18n="nav.bot">Открыть бота</span></span></a>
     <button class="burger" id="burger" aria-label="Меню"><i></i><i></i><i></i></button>
   </div>
 </header>
@@ -839,7 +876,7 @@ html.lite .ny-s3d{display:none}
   <a href="#apply" data-i18n="nav.apply">Заявка</a>
   <a href="#help" data-i18n="nav.help">Нужна помощь</a>
   <a href="#shop" data-i18n="nav.shop">Магазин</a>
-  <a href="#" class="tg-link or" target="_blank" rel="noopener" data-i18n="nav.bot">Открыть бота</a>
+  <a href="#" class="tg-link or" target="_blank" rel="noopener"><i class="tgi"></i> <span data-i18n="nav.bot">Открыть бота</span></a>
   <span class="acc-slot m"><a href="#" class="acc-open" data-mode="login">Log_In</a><a href="#" class="acc-open" data-mode="signup">Sign_In</a></span>
   <label class="mlite"><span><b data-i18n="lite.t">Оптимизированный режим</b><small data-i18n="lite.d">Меньше эффектов — плавнее на слабых телефонах</small></span><input type="checkbox" id="liteSw" role="switch"><i class="sw"></i></label>
 </div>
@@ -896,7 +933,7 @@ html.lite .ny-s3d{display:none}
         <div class="cta rv">
           <a class="btn btn-or magnet" href="#apply" data-cursor="GO"><span class="lbl" data-i18n="hero.apply">Подать заявку</span><span class="spin"></span></a>
           <span class="acc-slot inline"><button type="button" class="btn btn-ghost acc-open" data-mode="login" data-cursor="IN"><span class="lbl">Log_In</span></button><button type="button" class="btn btn-ghost acc-open" data-mode="signup" data-cursor="UP"><span class="lbl">Sign_In</span></button></span>
-          <a class="btn btn-ghost magnet tg-link" href="#" target="_blank" rel="noopener" data-cursor="TG"><span class="lbl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.2-7.4c.9-.3 1.7.2 1.4 1.3z"/></svg><span data-i18n="hero.bot">Открыть бота</span></span></a>
+          <a class="btn btn-ghost magnet tg-link" href="#" target="_blank" rel="noopener" data-cursor="TG"><span class="lbl"><i class="tgi"></i><span data-i18n="hero.bot">Открыть бота</span></span></a>
         </div>
       </div>
     </div>
@@ -921,21 +958,24 @@ html.lite .ny-s3d{display:none}
             <div class="stat"><b data-count="100" data-suffix="%">0</b><span data-i18n="about.s2">эффективность</span></div>
           </div>
         </article>
-        <article class="card tall tilt rv">
+        <article class="card tall tilt rv c-code">
           <span class="tag">FILE · 02</span>
           <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
           <h3 data-i18n="about.c2h">Кодекс</h3>
           <p data-i18n="about.c2p">Каждый боец RDX соблюдает четыре правила: без предательства, без деанона, без коррупции и без обмана.</p>
+          <span class="stamp">RDX · CODE</span>
+          <span class="art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/></svg></span>
         </article>
-        <article class="card tilt rv">
+        <article class="card tilt rv c-ops">
           <span class="tag">FILE · 03</span>
           <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="2"/></svg></div>
           <h3 data-i18n="about.c3h">Операции</h3>
           <p data-i18n="about.c3p">Совместные заходы, тренировки и ивенты внутри сквада. Расписание и сборы — в Telegram.</p>
+          <span class="art" aria-hidden="true"><svg viewBox="0 0 120 60"><path d="M4 52c18-4 22-24 40-22s20 18 38 12 16-22 24-30" stroke-dasharray="4 5"/><path d="m100 4 10 10M110 4 100 14"/></svg></span>
         </article>
-        <article class="card tilt rv">
+        <article class="card tilt rv c-grow">
           <span class="tag">FILE · 04</span>
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 18 10 8l4 6 2-3 4 7z"/><circle cx="17" cy="6" r="2"/></svg></div>
+          <div class="ranks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <h3 data-i18n="about.c4h">Рост</h3>
           <p data-i18n="about.c4p">Новичков учим. Звания внутри сквада получают за вклад и активность, а не за то, кто громче.</p>
         </article>
@@ -951,10 +991,10 @@ html.lite .ny-s3d{display:none}
         <p class="rv" style="max-width:380px;color:var(--muted);margin:0" data-i18n="dir.p">Каждый в скваде знает свою роль. Листай — отделы проедут мимо.</p>
       </div>
       <div class="pin-track" id="pinTrack">
-        <article class="pcard tilt"><span class="bigN">01</span><span class="n">R-01 · ECONOMY</span><h3 data-i18n="dir.1h">Экономика</h3><p data-i18n="dir.1p">Фармеры и дюперы. Добывают ресурсы и игровую валюту и официально обеспечивают ими сквад.</p><div class="bar"><i style="--w:86%"></i></div></article>
-        <article class="pcard tilt"><span class="bigN">02</span><span class="n">R-02 · ASSAULT</span><h3 data-i18n="dir.2h">Штурм</h3><p data-i18n="dir.2p">Боевое ядро сквада. Ведут рейды, грифят и захватывают позиции, защищают своих в бою.</p><div class="bar"><i style="--w:92%"></i></div></article>
-        <article class="pcard tilt"><span class="bigN">03</span><span class="n">R-03 · SCIENCE</span><h3 data-i18n="dir.3h">Наука</h3><p data-i18n="dir.3p">Инженеры сквада. Возводят постройки, объекты и укрепления базы RDX, а также ищут баги, секреты и новые механики игры.</p><div class="bar"><i style="--w:74%"></i></div></article>
-        <article class="pcard tilt" style="background:var(--or);border-color:var(--or)"><span class="bigN" style="-webkit-text-stroke-color:rgba(0,0,0,.25)">04</span><span class="n" style="color:#141414">R-04 · YOU</span><h3 style="color:#141414" data-i18n="dir.5h">Ты?</h3><p style="color:#2a1a0e" data-i18n="dir.5p">Подай заявку — и выбери свой отдел.</p><a class="btn btn-ghost magnet" href="#apply" style="margin-top:22px;align-self:flex-start;color:#141414;border-color:#141414" data-cursor="GO"><span class="lbl" data-i18n="hero.apply">Подать заявку</span></a></article>
+        <article class="pcard tilt d-eco"><span class="bigN">01</span><span class="n">R-01 · ECONOMY</span><h3 data-i18n="dir.1h">Экономика</h3><p data-i18n="dir.1p">Фармеры и дюперы. Добывают ресурсы и игровую валюту и официально обеспечивают ими сквад.</p><div class="bar"><i style="--w:86%"></i></div></article>
+        <article class="pcard tilt d-war"><span class="bigN">02</span><span class="n">R-02 · ASSAULT</span><h3 data-i18n="dir.2h">Штурм</h3><p data-i18n="dir.2p">Боевое ядро сквада. Ведут рейды, грифят и захватывают позиции, защищают своих в бою.</p><div class="bar"><i style="--w:92%"></i></div></article>
+        <article class="pcard tilt d-sci"><span class="bigN">03</span><span class="n">R-03 · SCIENCE</span><h3 data-i18n="dir.3h">Наука</h3><p data-i18n="dir.3p">Инженеры сквада. Возводят постройки, объекты и укрепления базы RDX, а также ищут баги, секреты и новые механики игры.</p><div class="bar"><i style="--w:74%"></i></div></article>
+        <article class="pcard tilt" style="background:linear-gradient(160deg,#d0620f,#a9480a);border-color:#c0570d"><span class="bigN" style="-webkit-text-stroke-color:rgba(0,0,0,.25)">04</span><span class="n" style="color:#141414">R-04 · YOU</span><h3 style="color:#141414" data-i18n="dir.5h">Ты?</h3><p style="color:#2a1a0e" data-i18n="dir.5p">Подай заявку — и выбери свой отдел.</p><a class="btn btn-ghost magnet" href="#apply" style="margin-top:22px;align-self:flex-start;color:#141414;border-color:#141414" data-cursor="GO"><span class="lbl" data-i18n="hero.apply">Подать заявку</span></a></article>
         <div style="flex:none;width:8vw"></div>
       </div>
       <div class="pin-prog mono"><span id="pinN">01/04</span><i id="pinBar"></i></div>
@@ -1054,7 +1094,7 @@ html.lite .ny-s3d{display:none}
             <p data-i18n="f.code">Секретный код — сохрани его.</p>
             <button type="button" class="btn btn-ghost btn-sm" id="tCopy"><span class="lbl" data-i18n="f.copy">Скопировать код</span></button>
           </div>
-          <a class="btn btn-ghost tg-link" href="#" target="_blank" rel="noopener"><span class="lbl" data-i18n="nav.bot">Открыть бота</span></a>
+          <a class="btn btn-ghost tg-link" href="#" target="_blank" rel="noopener"><span class="lbl"><i class="tgi"></i><span data-i18n="nav.bot">Открыть бота</span></span></a>
         </div></div>
       </form>
       <div class="editbox rv" id="editBox">
@@ -1075,15 +1115,18 @@ html.lite .ny-s3d{display:none}
         <p class="rv" data-i18n="help.p">Всё решается через бота RDX в Telegram: заявки, обжалование бана и вопросы к RDX_AI.</p>
       </div>
       <div class="help-grid">
-        <a class="hcard rv tg-link" data-start="appeal" href="#" target="_blank" rel="noopener" data-cursor="OPEN">
+        <a class="hcard rv tg-link h-ban" data-start="appeal" href="#" target="_blank" rel="noopener" data-cursor="OPEN">
+          <svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 12.5-8 8a2.1 2.1 0 1 1-3-3l8-8"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></svg>
           <span class="big">01</span><h3 data-i18n="help.c1h">Обжаловать бан</h3><p data-i18n="help.c1p">Считаешь, что тебя забанили зря? Опиши ситуацию — командиры пересмотрят.</p>
-          <span class="go"><span data-i18n="help.go">Открыть в Telegram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="hcard rv tg-link" data-start="ai" href="#" target="_blank" rel="noopener" data-cursor="OPEN">
+          <span class="go"><i class="tgi"></i><span data-i18n="help.go">Открыть в Telegram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="hcard rv tg-link h-ai" data-start="ai" href="#" target="_blank" rel="noopener" data-cursor="OPEN">
+          <svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6" stroke-linecap="round"/></svg>
           <span class="big">02</span><h3 data-i18n="help.c2h">Спросить RDX_AI</h3><p data-i18n="help.c2p">ИИ-помощник сквада: подскажет по игре, правилам и заявке. На обычном тарифе — 5 вопросов.</p>
-          <span class="go"><span data-i18n="help.go">Открыть в Telegram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="hcard rv tg-link" data-start="help" href="#" target="_blank" rel="noopener" data-cursor="OPEN">
+          <span class="go"><i class="tgi"></i><span data-i18n="help.go">Открыть в Telegram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="hcard rv tg-link h-msg" data-start="help" href="#" target="_blank" rel="noopener" data-cursor="OPEN">
+          <svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l7 3 3 7z"/><path d="m10 13 4-4"/></svg>
           <span class="big">03</span><h3 data-i18n="help.c3h">Написать командирам</h3><p data-i18n="help.c3p">Проблема с заявкой, жалоба или предложение — бот передаст сообщение командирам.</p>
-          <span class="go"><span data-i18n="help.go">Открыть в Telegram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <span class="go"><i class="tgi"></i><span data-i18n="help.go">Открыть в Telegram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
       <div class="faq" id="faq"></div>
     </div>
@@ -1096,7 +1139,7 @@ html.lite .ny-s3d{display:none}
     <p class="sub mono" data-i18n="fin.sub">RDX Squad · Animal Company</p>
     <div class="cta">
       <a class="btn btn-or magnet" href="#apply" data-cursor="GO"><span class="lbl" data-i18n="hero.apply">Подать заявку</span><span class="spin"></span></a>
-      <a class="btn btn-ghost magnet tg-link" href="#" target="_blank" rel="noopener" data-cursor="TG"><span class="lbl" data-i18n="hero.bot">Открыть бота</span></a>
+      <a class="btn btn-ghost magnet tg-link" href="#" target="_blank" rel="noopener" data-cursor="TG"><span class="lbl"><i class="tgi"></i><span data-i18n="hero.bot">Открыть бота</span></span></a>
       <span class="acc-slot inline"><button type="button" class="btn btn-ghost acc-open" data-mode="login" data-cursor="IN"><span class="lbl">Log_In</span></button><button type="button" class="btn btn-ghost acc-open" data-mode="signup" data-cursor="UP"><span class="lbl">Sign_In</span></button></span>
     </div>
   </section>
@@ -1786,7 +1829,7 @@ function account(){
     const r = await api({ type: "acc_docs", token: st.token });
     if (!r.ok) { box.textContent = "Не удалось загрузить документы."; return; }
     const bot = String(me.security?.bot || CFG.bot).replace(/[^A-Za-z0-9_]/g, "");
-    const toBot = `<a class="acc-btn or" style="display:inline-block;margin-top:12px" href="https://t.me/${H(bot)}" target="_blank" rel="noopener">Открыть бота RDX</a>`;
+    const toBot = `<a class="acc-btn or" style="display:inline-block;margin-top:12px" href="https://t.me/${H(bot)}" target="_blank" rel="noopener"><i class="tgi"></i> Открыть бота RDX</a>`;
     const d = r.docs;
     if (!d) { box.innerHTML = `<p style="margin:0;color:var(--muted)">Документов ещё нет. Оформи их в боте RDX: кнопка «🪪 Получить документы» — там придумаешь имя для документов.</p>${toBot}`; return; }
     if (d.revoked) { box.innerHTML = `<p style="margin:0;color:#ff8a7a">⛔ Документы аннулированы создателем. Напиши командирам в боте RDX: «🆘 Написать командирам».</p>${toBot}`; return; }
@@ -2066,7 +2109,7 @@ function shop(){
   const waitHtml = () => {
     const t = L(), s = st.order.status, bot = CAT.bot || CFG.bot;
     const msg = s === "done" ? t.done : s === "paid" ? t.paid : s === "failed" ? t.fail : s === "refunded" ? t.refunded : s === "expired" ? t.expired : s === "cancelled" ? t.cancelled : st.order.free ? t.waitFree : t.wait;
-    return '<div class="shp-wait s-' + h(s) + '"><div class="shp-ring"></div><p>' + h(msg) + "</p>" + (["new", "invoiced"].includes(s) ? '<a class="btn btn-or btn-sm" target="_blank" rel="noopener" href="https://t.me/' + encodeURIComponent(bot) + '">' + h(t.openBot) + '</a><button type="button" class="btn btn-ghost btn-sm" id="shpCancel">' + h(t.cancel) + "</button>" : "") + "</div>";
+    return '<div class="shp-wait s-' + h(s) + '"><div class="shp-ring"></div><p>' + h(msg) + "</p>" + (["new", "invoiced"].includes(s) ? '<a class="btn btn-or btn-sm" target="_blank" rel="noopener" href="https://t.me/' + encodeURIComponent(bot) + '"><i class="tgi"></i>' + h(t.openBot) + '</a><button type="button" class="btn btn-ghost btn-sm" id="shpCancel">' + h(t.cancel) + "</button>" : "") + "</div>";
   };
   // промокод магазина: цену со скидкой считает сервер
   const requote = async () => {
