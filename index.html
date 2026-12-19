@@ -101,7 +101,7 @@ header.nav.hide{transform:translateY(-100%)}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .lang button{background:none;border:0;border-radius:999px;padding:5px 9px;font:600 11px/1 var(--mono);color:var(--muted);letter-spacing:.08em;cursor:pointer;transition:background .25s,color .25s}
 .lang button.on{background:var(--or);color:#111}
-.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;cursor:pointer;position:relative}
+.burger{display:block;flex:none;margin-left:6px;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;cursor:pointer;position:relative}
 .burger i{position:absolute;left:11px;right:11px;height:2px;background:var(--ink);transition:transform .35s var(--ease),opacity .2s}
 .burger i:nth-child(1){top:14px}.burger i:nth-child(2){top:20px}.burger i:nth-child(3){top:26px}
 body.menu .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
@@ -2978,6 +2978,7 @@ function burstAt(x, y, count = 46){
 /* ===== шапка: прячется при прокрутке вниз ===== */
 function navFx(){
   const nav = $("#nav"); let ly = scrollY;
+  addEventListener("mousemove", (e) => { if (e.clientY < 70) nav.classList.remove("hide"); }, { passive: true });   // курсор у верха — шапка снова видна
   (function nl(){ const y = scrollY; if (y !== ly) { nav.classList.toggle("scrolled", y > 30); nav.classList.toggle("hide", y > 300 && y > ly && !document.body.classList.contains("menu")); ly = y; } requestAnimationFrame(nl); })();
   $("#burger").addEventListener("click", () => document.body.classList.toggle("menu"));
   $$("#mmenu a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("menu")));
