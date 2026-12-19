@@ -2579,13 +2579,14 @@ function boot(done){
 /* ===== курсор, след и магнит ===== */
 function cursor(){
   if (!fine || still) return;
-  document.body.classList.add("mouse");
   const dot = $("#cur"), ring = $("#ring"), txt = $("#ringTxt"), cv = $("#trail"), ctx = cv.getContext("2d");
   let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, last = 0;
   const size = () => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * d; cv.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
   size(); addEventListener("resize", size);
+  // свой курсор — только пока двигают настоящей мышью; касание и VR-указатель его прячут
   addEventListener("pointermove", e => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType !== "mouse") { document.body.classList.remove("mouse"); return; }
+    if (!document.body.classList.contains("mouse")) { document.body.classList.add("mouse"); mx = rx = e.clientX; my = ry = e.clientY; }
     const dx = e.clientX - mx, dy = e.clientY - my; mx = e.clientX; my = e.clientY;
     const sp = Math.hypot(dx, dy);
     for (let i = 0; i < Math.min(4, sp / 6); i++) TRAIL.pts.push({ x: mx - dx * Math.random(), y: my - dy * Math.random(), vx: (Math.random() - .5) * 1.4 - dx * .03, vy: (Math.random() - .5) * 1.4 - dy * .03 - .3, life: 1, s: 1.2 + Math.random() * 2.4, h: Math.random() < .25 });
