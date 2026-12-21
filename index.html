@@ -1948,7 +1948,7 @@ function account(){
       <datalist id="accW">${r.weapons.map((w) => `<option value="${H(w)}">`).join("")}</datalist></div>
       <p id="accAdmMsg" style="color:var(--or);min-height:1.4em"></p>
       <h3 style="margin-top:18px">Последние входы</h3>${r.logins.map((x) => `<div class="acc-sess"><div>@${H(x.who)} · ${H(x.country || "—")} · <code>${H(x.ip)}</code><small>${H(x.dev || "")} · ${tm(x.created_at)}</small></div></div>`).join("") || '<p style="color:var(--dim)">Пока нет</p>'}`;
-    const doAct = async (id, act, value) => { const m2 = $("#accAdmMsg"); m2.textContent = "…"; const q = await api({ type: "acc_admin_do", token: st.token, member: id, act, value }); m2.textContent = q.text || (q.ok ? "Готово" : "Ошибка"); if (act === "warn" || act === "rank" || act === "dept" || (act === "unit" && !q.ok) || (act === "pole" && !q.ok)) setTimeout(admin, 900); };
+    const doAct = async (id, act, value) => { const m2 = $("#accAdmMsg"); m2.textContent = "…"; const q = await api({ type: "acc_admin_do", token: st.token, member: id, act, value }); m2.textContent = q.text || (q.ok ? "Готово" : "Ошибка"); if (act === "warn" || act === "rank" || act === "dept" || (act === "unit" && !q.ok) || ((act === "pole" || act === "grank") && !q.ok)) setTimeout(admin, 900); };
     box.querySelectorAll("select[data-act]").forEach((sel) => sel.onchange = () => sel.value !== "" && doAct(Number(sel.closest("tr").dataset.id), sel.dataset.act, sel.value));
     box.querySelectorAll("select[data-unit]").forEach((sel) => sel.onchange = () => doAct(Number(sel.closest("tr").dataset.id), "unit", sel.value));
     box.querySelectorAll("select[data-gr]").forEach((sel) => sel.onchange = () => doAct(Number(sel.closest("tr").dataset.id), "grank", sel.dataset.gr + "|" + sel.value));
