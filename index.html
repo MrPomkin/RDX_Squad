@@ -640,6 +640,67 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
 .w>i.scr{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top}
 @media (prefers-reduced-motion:reduce){#scr-label{display:none}.wd,.steps-side li{opacity:1!important;transform:none!important;filter:none!important}.rv{-webkit-mask-image:none!important;mask-image:none!important}
 *,*::before,*::after{animation:none!important;transition:none!important}.rv,.split .w>i,.fullname .w i{opacity:1!important;transform:none!important}.finale .sub,.finale .cta{opacity:1;transform:none}}
+/* ===== страница Штурма: подразделения ===== */
+.asl{--hit:#ff6b5a;--def:#8fb4ff;--el:#ffa04d}
+.asl-box{max-width:1060px!important}
+.asl-head{display:grid;grid-template-columns:1fr minmax(0,360px);gap:14px 40px;align-items:end;margin-bottom:26px}
+.asl-head h2{font:900 clamp(46px,10vw,112px)/.88 var(--display);letter-spacing:-.04em;text-transform:uppercase;margin:12px 0 0;color:var(--ink)}
+.asl-head p{margin:0;color:var(--muted)}
+.asl-map{border:1px solid var(--line);border-radius:22px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 32px),#17181b;padding:14px 14px 10px}
+.asl-map svg{display:block;width:100%;height:auto}
+.asl-map .v{display:none}
+.asl-map text{font-family:var(--mono);font-weight:600}
+.asl-map .zn{fill:rgba(255,255,255,.03);stroke:var(--line2);stroke-width:1.5}
+.asl-map .zn.en{stroke:rgba(255,107,90,.55);fill:rgba(255,107,90,.05)}
+.asl-map .zt{fill:var(--dim);font-size:12px;letter-spacing:.1em}
+.asl-map .rt{fill:none;stroke:var(--k);stroke-width:2;stroke-dasharray:7 7;opacity:.5;transition:opacity .25s,stroke-width .25s;animation:aslGo 1.6s linear infinite}
+.asl-map .pin{cursor:pointer;outline:none}
+.asl-map .pin rect{fill:#1d1f23;stroke:var(--k);stroke-width:1.6;transition:fill .2s}
+.asl-map .pin text{fill:var(--ink);font-size:14px;transition:fill .2s}
+.asl-map .pin:hover rect,.asl-map .pin:focus-visible rect,.asl-map .pin.on rect{fill:var(--k)}
+.asl-map .pin:hover text,.asl-map .pin:focus-visible text,.asl-map .pin.on text{fill:#141414}
+.asl-map .on.rt{opacity:1;stroke-width:3}
+@keyframes aslGo{to{stroke-dashoffset:-14}}
+.asl-leg{display:flex;flex-wrap:wrap;gap:6px 20px;padding:10px 4px 2px;font-size:13px;color:var(--muted)}
+.asl-leg i{display:inline-block;width:16px;height:3px;border-radius:2px;background:var(--k);margin-right:8px;vertical-align:middle}
+.k-hit{--k:var(--hit)}.k-def{--k:var(--def)}.k-el{--k:var(--el)}.k-top{--k:#ecebe7}
+.asl-plan{list-style:none;margin:18px 0 46px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--line2)}
+.asl-plan li{padding:14px 16px 0 0;position:relative;font-size:14px;line-height:1.5;color:var(--muted)}
+.asl-plan li::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--hit)}
+.asl-plan li:last-child::before{background:var(--def)}
+.asl-plan b{display:block;color:var(--ink);font:700 14px/1.3 var(--display);margin-bottom:6px}
+.asl-h3{font:900 clamp(22px,3vw,32px)/1.05 var(--display);text-transform:uppercase;letter-spacing:-.02em;margin:0 0 16px}
+.asl-list{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:46px}
+.asl-u{position:relative;display:grid;grid-template-columns:84px 1fr;gap:4px 18px;grid-template-rows:auto auto 1fr;padding:22px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--k) 9%,transparent),transparent 50%),var(--panel);transition:border-color .3s;scroll-margin:90px}
+.asl-u:hover,.asl-u.on{border-color:color-mix(in srgb,var(--k) 65%,var(--line))}
+.asl-u.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 22%,transparent)}
+.asl-u>svg{width:84px;height:96px;grid-row:1/3;color:var(--k)}
+.asl-u h4{font:900 28px/1 var(--display);margin:10px 0 0;text-transform:uppercase;letter-spacing:-.02em}
+.asl-u .full{margin:0;color:var(--k);font-size:14px;line-height:1.35}
+.asl-u .rest{grid-column:1/-1;margin-top:12px;display:flex;flex-direction:column}
+.asl-u p{margin:0 0 12px}
+.asl-u ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px;color:var(--muted);font-size:14.5px;line-height:1.45}
+.asl-u li{padding-left:18px;position:relative}
+.asl-u li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:2px;background:var(--k)}
+.asl-u .who{font-size:14px;color:var(--dim);line-height:1.45;margin:0 0 14px}
+.asl-u .who b{color:var(--muted);font-weight:600}
+.asl-go{align-self:flex-start;margin-top:auto;padding:10px 16px;border-radius:12px;border:1px solid var(--line2);background:none;color:var(--ink);font:600 14px/1.2 var(--body);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.asl-go:hover,.asl-go:focus-visible{border-color:var(--k);background:var(--k);color:#141414;outline:none}
+.asl-top{grid-template-columns:minmax(0,250px) 1fr;gap:4px 40px;padding:36px;align-items:center;border-color:#5a5c62;background:repeating-linear-gradient(-45deg,rgba(236,235,231,.07) 0 9px,transparent 9px 18px) left bottom/100% 9px no-repeat,linear-gradient(150deg,#2c2e33,#17181b 60%)}
+.asl-top>svg{width:100%;height:auto;grid-row:1/4}
+.asl-top h4{font-size:clamp(36px,6vw,64px);align-self:end}
+.asl-top .full{font-size:17px;color:var(--or2)}
+.asl-top .rest{grid-column:2}
+.asl-top .rest>p:first-child{font-size:18px}
+.asl-top .cyl{transform-origin:120px 120px;transition:transform 1.1s var(--ease)}
+.asl-top:hover .cyl{transform:rotate(60deg)}
+.asl-foot{color:var(--dim);font-size:14px;margin:-26px 0 0}
+.pcard .more{display:inline-block;align-self:flex-start;margin-top:16px;font:600 13px/1 var(--mono);color:rgb(var(--tc));text-decoration:none;letter-spacing:.04em}
+.pcard .more::after{content:"";position:absolute;inset:0;border-radius:26px}
+.pcard .more:focus-visible::after{outline:2px solid rgb(var(--tc));outline-offset:-4px}
+.unit-inv{margin:10px 0 0!important;max-width:none!important}
+.lite .asl-map .rt{animation:none}
+@media (max-width:760px){.asl-head{grid-template-columns:1fr}.asl-map .h{display:none}.asl-map .v{display:block}.asl-plan{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--line2);gap:18px}.asl-plan li{padding:0 0 0 18px}.asl-plan li::before{top:4px;left:-6px}.asl-list{grid-template-columns:1fr}.asl-top{grid-template-columns:1fr;padding:26px 22px}.asl-top>svg{grid-row:auto;max-width:190px}.asl-top .rest{grid-column:1}}
 /* ===== магазин ===== */
 .shp-head{text-align:center;margin:0 auto 26px;max-width:640px}
 .shp-head h2{font:800 clamp(30px,7vw,52px)/1.05 var(--display);margin:8px 0 10px;background:linear-gradient(100deg,#fff 10%,var(--or2) 45%,var(--or) 60%,#fff 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shpShine 6s linear infinite}
@@ -903,6 +964,10 @@ html.lite .ny-s3d{display:none}
   <button type="button" class="ax-close" data-close aria-label="Закрыть">✕</button>
   <div class="ax-box wide shp-box" id="shopBody"></div>
 </div>
+<div class="axp asl" id="asltx" role="dialog" aria-modal="true" aria-label="Штурм" hidden>
+  <button type="button" class="ax-close" data-close aria-label="Закрыть">✕</button>
+  <div class="ax-box wide asl-box" id="asltBody"></div>
+</div>
 <div class="cur" id="cur"></div>
 <div class="cur-ring" id="ring"><span id="ringTxt"></span></div>
 <canvas id="trail"></canvas>
@@ -1051,7 +1116,7 @@ html.lite .ny-s3d{display:none}
       </div>
       <div class="pin-track" id="pinTrack">
         <article class="pcard tilt d-eco"><span class="bigN">01</span><span class="n">R-01 · ECONOMY</span><h3 data-i18n="dir.1h">Экономика</h3><p data-i18n="dir.1p">Фармеры и дюперы. Добывают ресурсы и игровую валюту и официально обеспечивают ими сквад.</p><div class="bar"><i style="--w:86%"></i></div></article>
-        <article class="pcard tilt d-war"><span class="bigN">02</span><span class="n">R-02 · ASSAULT</span><h3 data-i18n="dir.2h">Штурм</h3><p data-i18n="dir.2p">Боевое ядро сквада. Ведут рейды, грифят и захватывают позиции, защищают своих в бою.</p><div class="bar"><i style="--w:92%"></i></div></article>
+        <article class="pcard tilt d-war"><span class="bigN">02</span><span class="n">R-02 · ASSAULT</span><h3 data-i18n="dir.2h">Штурм</h3><p data-i18n="dir.2p">Боевое ядро сквада. Ведут рейды, грифят и захватывают позиции, защищают своих в бою.</p><a class="more" href="#assault" data-i18n="dir.2m">9 подразделений →</a><div class="bar"><i style="--w:92%"></i></div></article>
         <article class="pcard tilt d-sci"><span class="bigN">03</span><span class="n">R-03 · SCIENCE</span><h3 data-i18n="dir.3h">Наука</h3><p data-i18n="dir.3p">Инженеры сквада. Возводят постройки, объекты и укрепления базы RDX, а также ищут баги, секреты и новые механики игры.</p><div class="bar"><i style="--w:74%"></i></div></article>
         <article class="pcard tilt" style="background:linear-gradient(160deg,#d0620f,#a9480a);border-color:#c0570d"><span class="bigN" style="-webkit-text-stroke-color:rgba(0,0,0,.25)">04</span><span class="n" style="color:#141414">R-04 · YOU</span><h3 style="color:#141414" data-i18n="dir.5h">Ты?</h3><p style="color:#2a1a0e" data-i18n="dir.5p">Подай заявку — и выбери свой отдел.</p><a class="btn btn-ghost magnet" href="#apply" style="margin-top:22px;align-self:flex-start;color:#141414;border-color:#141414" data-cursor="GO"><span class="lbl" data-i18n="hero.apply">Подать заявку</span></a></article>
         <div style="flex:none;width:8vw"></div>
@@ -1140,6 +1205,12 @@ html.lite .ny-s3d{display:none}
               <label class="chip"><input type="checkbox" name="games" value="GillaVR"><span>GillaVR</span></label>
               <label class="chip"><input type="checkbox" name="games" value="J.O.B VR"><span>J.O.B VR</span></label>
             </div></div>
+          <div class="fld full" id="unitFld" hidden><div class="f-legend" data-i18n="f.unit">Подразделение Штурма</div>
+            <p class="f-note" style="margin:4px 0 0"><span data-i18n="f.unithint">Куда хочешь попасть. Назначение подтверждает создатель.</span> <a href="#assault" class="or" data-i18n="f.unitmore">Кто чем занимается</a></p>
+            <div class="chips" id="unitChips">
+              <label class="chip"><input type="radio" name="unit" value="" checked><span data-i18n="f.unitany">Пусть решит командование</span></label>
+            </div>
+            <p class="f-note unit-inv" data-i18n="f.unittop">Омега-0 в списке нет: туда приглашает создатель.</p></div>
           <div class="fld full"><textarea id="a_why" name="why" placeholder=" " required maxlength="1200"></textarea><label for="a_why" data-i18n="f.why">О себе: почему RDX</label><i class="bar"></i></div>
         </div>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1319,7 +1390,7 @@ const I18N = {
     "apply.idx":"Набор","apply.h":"Заявка в сквад","apply.s1b":"Заполни анкету","apply.s1":"Войди в аккаунт RDX и заполни: ник, игры, о себе.",
     "apply.s2b":"Мы смотрим","apply.s2":"Командиры читают каждую заявку.","apply.s3b":"Ответ в Telegram","apply.s3":"Бот RDX напишет решение. Открой его заранее.",
     "f.nick":"Ник в Animal Company","f.tg":"Telegram (@ник)","f.age":"Возраст","f.tz":"Часовой пояс","f.tz0":"—","f.platform":"Где играешь",
-    "f.weapon":"Любимое оружие","f.w0":"РПГ","f.w5":"Гранатомёт","f.wother":"Нет в списке? Укажите своё оружие","f.w1":"Медик","f.w2":"Ближний бой","f.w3":"Револьверы","f.w4":"Гранаты","f.wreq":"Выбери любимое оружие","f.dept":"Отдел (обязательно)","f.d0":"💰 Экономика","f.d1":"⚔️ Штурм","f.d2":"🔬 Наука","f.dreq":"Выбери отдел, в который хочешь вступить","f.pole":"Полюс RDX (обязательно)","f.pn":"🧭 Северный","f.ps":"🧭 Южный","f.preq":"Выбери полюс — Северный или Южный","f.phint":"Северный — документы может проверить боец твоего звания и выше. Южный — только тот, кто выше тебя на 2 звания.","f.num":"Номер заявки","f.code":"Секретный код — сохрани его. По нему можно изменить заявку, пока её не рассмотрели. Никому не показывай.","f.copy":"Скопировать код","f.editlink":"Ошибся в заявке? Изменить по коду","f.editcode":"Код заявки (RDX-XXXXX-…)","f.load":"Открыть заявку","f.editing":"Изменение заявки №","f.save":"Сохранить изменения","f.saved":"Изменения сохранены — командиры уже видят обновлённую анкету.","f.badcode":"Код не подошёл. Проверь его и попробуй ещё раз.","f.locked":"Эту заявку уже рассмотрели — изменить её нельзя. Напиши командирам в боте.","f.cancel":"Отмена","f.new":"Новая заявка","f.exp":"Сколько играешь","f.e1":"меньше месяца","f.e2":"1–6 месяцев","f.e3":"полгода+","f.e4":"больше года",
+    "dir.2m":"9 подразделений →","f.unit":"Подразделение Штурма","f.unithint":"Куда хочешь попасть. Назначение подтверждает создатель.","f.unitmore":"Кто чем занимается","f.unitany":"Пусть решит командование","f.unittop":"Омега-0 в списке нет: туда приглашает создатель.","f.weapon":"Любимое оружие","f.w0":"РПГ","f.w5":"Гранатомёт","f.wother":"Нет в списке? Укажите своё оружие","f.w1":"Медик","f.w2":"Ближний бой","f.w3":"Револьверы","f.w4":"Гранаты","f.wreq":"Выбери любимое оружие","f.dept":"Отдел (обязательно)","f.d0":"💰 Экономика","f.d1":"⚔️ Штурм","f.d2":"🔬 Наука","f.dreq":"Выбери отдел, в который хочешь вступить","f.pole":"Полюс RDX (обязательно)","f.pn":"🧭 Северный","f.ps":"🧭 Южный","f.preq":"Выбери полюс — Северный или Южный","f.phint":"Северный — документы может проверить боец твоего звания и выше. Южный — только тот, кто выше тебя на 2 звания.","f.num":"Номер заявки","f.code":"Секретный код — сохрани его. По нему можно изменить заявку, пока её не рассмотрели. Никому не показывай.","f.copy":"Скопировать код","f.editlink":"Ошибся в заявке? Изменить по коду","f.editcode":"Код заявки (RDX-XXXXX-…)","f.load":"Открыть заявку","f.editing":"Изменение заявки №","f.save":"Сохранить изменения","f.saved":"Изменения сохранены — командиры уже видят обновлённую анкету.","f.badcode":"Код не подошёл. Проверь его и попробуй ещё раз.","f.locked":"Эту заявку уже рассмотрели — изменить её нельзя. Напиши командирам в боте.","f.cancel":"Отмена","f.new":"Новая заявка","f.exp":"Сколько играешь","f.e1":"меньше месяца","f.e2":"1–6 месяцев","f.e3":"полгода+","f.e4":"больше года",
     "f.why":"О себе: почему RDX","f.note":"Ответ придёт от бота RDX в Telegram — открой его и нажми «Старт», иначе бот не сможет тебе написать.",
     "f.send":"Отправить заявку","f.doneh":"Заявка у нас","f.donep":"Ответ придёт от бота RDX. Если ещё не открыл его — сделай это сейчас.",
     "f.req":"Заполни ник и пару слов о себе","f.games":"Игры (обязательно, можно несколько)","f.gameshint":"Игры, в которые играешь от 3 дней в неделю и в которых хочешь участвовать вместе с RDX.","f.greq":"Отметь игры, в которых хочешь участвовать с RDX","f.gate":"Подать заявку можно только из аккаунта RDX с подтверждённой почтой: войди (Log_In) или зарегистрируйся (Sign_In).","f.login":"Сначала войди в аккаунт RDX — без него заявку не отправить.","f.email":"Подтверди почту в аккаунте (раздел «Безопасность»), потом отправь заявку.","f.member":"Ты уже в составе RDX.","f.open":"У тебя уже есть заявка на рассмотрении — дождись решения.","f.owner":"Создателю заявка не нужна.","f.tgbad":"Telegram-ник: латиница, цифры и _, от 5 символов","f.fail":"Не получилось отправить. Попробуй ещё раз или подай заявку через бота.","f.rate":"Слишком много заявок. Попробуй позже.",
@@ -1352,7 +1423,7 @@ const I18N = {
     "apply.idx":"Recruiting","apply.h":"Join the squad","apply.s1b":"Fill the form","apply.s1":"Log in to your RDX account and fill in: nick, games, about you.",
     "apply.s2b":"We review","apply.s2":"Commanders read every application.","apply.s3b":"Reply in Telegram","apply.s3":"The RDX bot will send the decision. Open it first.",
     "f.nick":"Animal Company nickname","f.tg":"Telegram (@username)","f.age":"Age","f.tz":"Time zone","f.tz0":"—","f.platform":"Platform",
-    "f.weapon":"Favourite weapon","f.w0":"RPG","f.w5":"Grenade launcher","f.wother":"Not listed? Enter your weapon","f.w1":"Medic","f.w2":"Melee","f.w3":"Revolvers","f.w4":"Grenades","f.wreq":"Pick your favourite weapon","f.dept":"Department (required)","f.d0":"💰 Economy","f.d1":"⚔️ Assault","f.d2":"🔬 Science","f.dreq":"Pick the department you want to join","f.pole":"RDX pole (required)","f.pn":"🧭 Northern","f.ps":"🧭 Southern","f.preq":"Pick a pole — Northern or Southern","f.phint":"Northern — your documents can be checked by anyone of your rank or higher. Southern — only by someone 2 ranks above you.","f.num":"Application number","f.code":"Secret code — save it. You can edit the application with it until it is reviewed. Never share it.","f.copy":"Copy code","f.editlink":"Made a mistake? Edit with your code","f.editcode":"Application code (RDX-XXXXX-…)","f.load":"Open application","f.editing":"Editing application #","f.save":"Save changes","f.saved":"Saved — the commanders already see the updated form.","f.badcode":"That code didn't work. Check it and try again.","f.locked":"This application has already been reviewed and can no longer be edited. Message the commanders in the bot.","f.cancel":"Cancel","f.new":"New application","f.exp":"Playing for","f.e1":"under a month","f.e2":"1–6 months","f.e3":"6 months+","f.e4":"over a year",
+    "dir.2m":"9 units →","f.unit":"Assault unit","f.unithint":"Where you want to serve. The creator confirms the assignment.","f.unitmore":"What each unit does","f.unitany":"Let command decide","f.unittop":"Omega-0 is not on the list: the creator invites people there.","f.weapon":"Favourite weapon","f.w0":"RPG","f.w5":"Grenade launcher","f.wother":"Not listed? Enter your weapon","f.w1":"Medic","f.w2":"Melee","f.w3":"Revolvers","f.w4":"Grenades","f.wreq":"Pick your favourite weapon","f.dept":"Department (required)","f.d0":"💰 Economy","f.d1":"⚔️ Assault","f.d2":"🔬 Science","f.dreq":"Pick the department you want to join","f.pole":"RDX pole (required)","f.pn":"🧭 Northern","f.ps":"🧭 Southern","f.preq":"Pick a pole — Northern or Southern","f.phint":"Northern — your documents can be checked by anyone of your rank or higher. Southern — only by someone 2 ranks above you.","f.num":"Application number","f.code":"Secret code — save it. You can edit the application with it until it is reviewed. Never share it.","f.copy":"Copy code","f.editlink":"Made a mistake? Edit with your code","f.editcode":"Application code (RDX-XXXXX-…)","f.load":"Open application","f.editing":"Editing application #","f.save":"Save changes","f.saved":"Saved — the commanders already see the updated form.","f.badcode":"That code didn't work. Check it and try again.","f.locked":"This application has already been reviewed and can no longer be edited. Message the commanders in the bot.","f.cancel":"Cancel","f.new":"New application","f.exp":"Playing for","f.e1":"under a month","f.e2":"1–6 months","f.e3":"6 months+","f.e4":"over a year",
     "f.why":"About you: why RDX","f.note":"The reply comes from the RDX bot in Telegram — open it and press Start, otherwise it can't message you.",
     "f.send":"Send application","f.doneh":"Got it","f.donep":"The RDX bot will reply. If you haven't opened it yet, do it now.",
     "f.req":"Fill in nickname and a few words about you","f.games":"Games (required, several allowed)","f.gameshint":"Games you play 3+ days a week and want to take part in with RDX.","f.greq":"Tick the games you want to play with RDX","f.gate":"You can apply only from an RDX account with a confirmed email: Log_In or Sign_In.","f.login":"Log in to your RDX account first — you can't apply without it.","f.email":"Confirm your email in the account (Security section), then send the application.","f.member":"You're already in RDX.","f.open":"You already have an application under review — wait for the decision.","f.owner":"The founder doesn't need to apply.","f.tgbad":"Telegram username: latin letters, digits and _, 5+ characters","f.fail":"Couldn't send. Try again or apply through the bot.","f.rate":"Too many applications. Try later.",
@@ -1385,7 +1456,7 @@ const I18N = {
     "apply.idx":"Набір","apply.h":"Заявка у сквад","apply.s1b":"Заповни анкету","apply.s1":"Увійди в акаунт RDX і заповни: нік, ігри, про себе.",
     "apply.s2b":"Ми переглядаємо","apply.s2":"Командири читають кожну заявку.","apply.s3b":"Відповідь у Telegram","apply.s3":"Бот RDX напише рішення. Відкрий його заздалегідь.",
     "f.nick":"Нік в Animal Company","f.tg":"Telegram (@нік)","f.age":"Вік","f.tz":"Часовий пояс","f.tz0":"—","f.platform":"Де граєш",
-    "f.weapon":"Улюблена зброя","f.w0":"РПГ","f.w5":"Гранатомет","f.wother":"Немає в списку? Вкажіть свою зброю","f.w1":"Медик","f.w2":"Ближній бій","f.w3":"Револьвери","f.w4":"Гранати","f.wreq":"Обери улюблену зброю","f.dept":"Відділ (обов'язково)","f.d0":"💰 Економіка","f.d1":"⚔️ Штурм","f.d2":"🔬 Наука","f.dreq":"Обери відділ, до якого хочеш вступити","f.pole":"Полюс RDX (обов'язково)","f.pn":"🧭 Північний","f.ps":"🧭 Південний","f.preq":"Обери полюс — Північний або Південний","f.phint":"Північний — документи може перевірити боєць твого звання і вище. Південний — лише той, хто вище за тебе на 2 звання.","f.num":"Номер заявки","f.code":"Секретний код — збережи його. За ним можна змінити заявку, поки її не розглянули. Нікому не показуй.","f.copy":"Скопіювати код","f.editlink":"Помилився в заявці? Змінити за кодом","f.editcode":"Код заявки (RDX-XXXXX-…)","f.load":"Відкрити заявку","f.editing":"Зміна заявки №","f.save":"Зберегти зміни","f.saved":"Зміни збережено — командири вже бачать оновлену анкету.","f.badcode":"Код не підійшов. Перевір і спробуй ще раз.","f.locked":"Цю заявку вже розглянули — змінити її не можна. Напиши командирам у боті.","f.cancel":"Скасувати","f.new":"Нова заявка","f.exp":"Скільки граєш","f.e1":"менше місяця","f.e2":"1–6 місяців","f.e3":"пів року+","f.e4":"понад рік",
+    "dir.2m":"9 підрозділів →","f.unit":"Підрозділ Штурму","f.unithint":"Куди хочеш потрапити. Призначення підтверджує творець.","f.unitmore":"Хто чим займається","f.unitany":"Хай вирішить командування","f.unittop":"Омеги-0 у списку немає: туди запрошує творець.","f.weapon":"Улюблена зброя","f.w0":"РПГ","f.w5":"Гранатомет","f.wother":"Немає в списку? Вкажіть свою зброю","f.w1":"Медик","f.w2":"Ближній бій","f.w3":"Револьвери","f.w4":"Гранати","f.wreq":"Обери улюблену зброю","f.dept":"Відділ (обов'язково)","f.d0":"💰 Економіка","f.d1":"⚔️ Штурм","f.d2":"🔬 Наука","f.dreq":"Обери відділ, до якого хочеш вступити","f.pole":"Полюс RDX (обов'язково)","f.pn":"🧭 Північний","f.ps":"🧭 Південний","f.preq":"Обери полюс — Північний або Південний","f.phint":"Північний — документи може перевірити боєць твого звання і вище. Південний — лише той, хто вище за тебе на 2 звання.","f.num":"Номер заявки","f.code":"Секретний код — збережи його. За ним можна змінити заявку, поки її не розглянули. Нікому не показуй.","f.copy":"Скопіювати код","f.editlink":"Помилився в заявці? Змінити за кодом","f.editcode":"Код заявки (RDX-XXXXX-…)","f.load":"Відкрити заявку","f.editing":"Зміна заявки №","f.save":"Зберегти зміни","f.saved":"Зміни збережено — командири вже бачать оновлену анкету.","f.badcode":"Код не підійшов. Перевір і спробуй ще раз.","f.locked":"Цю заявку вже розглянули — змінити її не можна. Напиши командирам у боті.","f.cancel":"Скасувати","f.new":"Нова заявка","f.exp":"Скільки граєш","f.e1":"менше місяця","f.e2":"1–6 місяців","f.e3":"пів року+","f.e4":"понад рік",
     "f.why":"Про себе: чому RDX","f.note":"Відповідь прийде від бота RDX у Telegram — відкрий його й натисни «Старт».",
     "f.send":"Надіслати заявку","f.doneh":"Заявка в нас","f.donep":"Відповідь прийде від бота RDX.",
     "f.req":"Заповни нік і пару слів про себе","f.games":"Ігри (обов'язково, можна кілька)","f.gameshint":"Ігри, в які граєш від 3 днів на тиждень і в яких хочеш брати участь разом з RDX.","f.greq":"Познач ігри, в яких хочеш брати участь з RDX","f.gate":"Подати заявку можна лише з акаунта RDX з підтвердженою поштою: увійди (Log_In) або зареєструйся (Sign_In).","f.login":"Спершу увійди в акаунт RDX — без нього заявку не надіслати.","f.email":"Підтверди пошту в акаунті (розділ «Безпека»), потім надішли заявку.","f.member":"Ти вже у складі RDX.","f.open":"У тебе вже є заявка на розгляді — дочекайся рішення.","f.owner":"Засновнику заявка не потрібна.","f.tgbad":"Telegram-нік: латиниця, цифри та _, від 5 символів","f.fail":"Не вдалося надіслати. Спробуй ще раз або через бота.","f.rate":"Забагато заявок. Спробуй пізніше.",
@@ -1433,7 +1504,7 @@ const TR = {
   "👤 Аккаунт": ["👤 Account", "👤 Акаунт"], "🛡 Панель модератора": ["🛡 Moderator panel", "🛡 Панель модератора"], "👑 Панель админа": ["👑 Admin panel", "👑 Панель адміна"],
   "🪪 Документы": ["🪪 Documents", "🪪 Документи"], "🔐 Безопасность": ["🔐 Security", "🔐 Безпека"], "Разделы аккаунта": ["Account sections", "Розділи акаунта"],
   "Выйти": ["Log out", "Вийти"], "Звание": ["Rank", "Звання"], "выше всех званий": ["above all ranks", "вище за всі звання"], "Служба": ["Service", "Служба"],
-  "Раздел": ["Section", "Розділ"], "Класс": ["Class", "Клас"], "Тип класса": ["Class type", "Тип класу"], "Класс орудия": ["Weapon class", "Клас зброї"], "Варны": ["Warns", "Варни"],
+  "Подразделение": ["Unit", "Підрозділ"], "ПОДРАЗДЕЛЕНИЕ": ["UNIT", "ПІДРОЗДІЛ"], "Только Штурм и Animal Company": ["Assault and Animal Company only", "Лише Штурм і Animal Company"], "Раздел": ["Section", "Розділ"], "Класс": ["Class", "Клас"], "Тип класса": ["Class type", "Тип класу"], "Класс орудия": ["Weapon class", "Клас зброї"], "Варны": ["Warns", "Варни"],
   "В составе с": ["Member since", "У складі з"], "Статус": ["Status", "Статус"],
   "Ты пока не в составе RDX. Подай заявку на сайте или в боте — после принятия здесь появятся звание, раздел и класс.": ["You're not in RDX yet. Apply on the site or in the bot — once accepted, your rank, section and class will appear here.", "Ти поки не в складі RDX. Подай заявку на сайті або в боті — після прийняття тут з'являться звання, розділ і клас."],
   "История": ["History", "Історія"], "Пока пусто": ["Nothing yet", "Поки порожньо"], "Пусто": ["Empty", "Порожньо"], "Безопасность": ["Security", "Безпека"], "Почта": ["Email", "Пошта"],
@@ -1505,6 +1576,7 @@ const VOC = {
   "Рядовой": ["Private", "Рядовий"], "Ефрейтор": ["Lance Corporal", "Єфрейтор"], "Младший сержант": ["Junior Sergeant", "Молодший сержант"], "Сержант": ["Sergeant", "Сержант"], "Старшина": ["Sergeant Major", "Старшина"],
   "Прапорщик": ["Warrant Officer", "Прапорщик"], "Лейтенант": ["Lieutenant", "Лейтенант"], "Старший лейтенант": ["Senior Lieutenant", "Старший лейтенант"], "Капитан": ["Captain", "Капітан"], "Майор": ["Major", "Майор"],
   "Полковник": ["Colonel", "Полковник"], "Генерал": ["General", "Генерал"], "Маршал": ["Marshal", "Маршал"], "Модератор": ["Moderator", "Модератор"], "Админ": ["Admin", "Адмін"], "Создатель": ["Creator", "Творець"],
+  "АВИА": ["AVIA", "АВІА"], "ВБ": ["IS", "ВБ"], "МОГ-1": ["MTF-1", "МОГ-1"], "МОГ-2": ["MTF-2", "МОГ-2"], "ГБР-1": ["QRF-1", "ГШР-1"], "ГБР-2": ["QRF-2", "ГШР-2"], "Альфа-1": ["Alpha-1", "Альфа-1"], "Альфа-7": ["Alpha-7", "Альфа-7"], "Омега-0": ["Omega-0", "Омега-0"],
   "Экономика": ["Economy", "Економіка"], "Штурм": ["Assault", "Штурм"], "Наука": ["Science", "Наука"],
   "Россия": ["Russia", "Росія"], "Украина": ["Ukraine", "Україна"], "Беларусь": ["Belarus", "Білорусь"], "Казахстан": ["Kazakhstan", "Казахстан"], "Германия": ["Germany", "Німеччина"], "Польша": ["Poland", "Польща"],
   "РПГ": ["RPG", "РПГ"], "Гранатомёт": ["Grenade launcher", "Гранатомет"], "Медик": ["Medic", "Медик"], "Ближний бой": ["Melee", "Ближній бій"], "Револьверы": ["Revolvers", "Револьвери"], "Гранаты": ["Grenades", "Гранати"],
@@ -1798,7 +1870,7 @@ function account(){
     const r = await api({ type: "acc_me", token: st.token });
     if (!r.ok) { try { localStorage.removeItem("rdx_tok"); sessionStorage.removeItem("rdx_tok"); } catch {} st.token = ""; slots(false); return openAuth("login"); }
     const me = r.me, m = me.member;
-    const ICON = { rank_up: "⬆️", rank_down: "⬇️", warn: "⚠️", login: "🔐", security: "🛡", dept: "🗂", weapon: "🔫", chance: "🎯", kick: "👢", fire: "📄", docs: "🪪", games: "🎮", apply: "📝", unban: "✅", full: "🏅" };
+    const ICON = { rank_up: "⬆️", rank_down: "⬇️", warn: "⚠️", login: "🔐", security: "🛡", dept: "🗂", unit: "🎯", weapon: "🔫", chance: "🎯", kick: "👢", fire: "📄", docs: "🪪", games: "🎮", apply: "📝", unban: "✅", full: "🏅" };
     const TABS = [["home", "👤 Аккаунт"], ...(me.staff ? [["mod", "🛡 Панель модератора"]] : []), ...(me.owner ? [["adm", "👑 Панель админа"]] : []), ...(m || me.check ? [["docs", "🪪 Документы"]] : []), ["sec", "🔐 Безопасность"]];
     if (!TABS.some(([k]) => k === accTab)) accTab = "home";
     $("#accBody").innerHTML = `
@@ -1809,7 +1881,7 @@ function account(){
         ${m ? `<div class="acc-card"><h3>Звание</h3><div class="acc-rank">${H(m.rankName)}</div><div style="color:var(--dim);font:600 12px var(--mono);margin-top:6px">${me.owner ? "выше всех званий" : m.rank + " / " + m.top}</div>
           ${m.next ? `<div class="acc-bar"><i style="--w:${m.chance}%"></i></div><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>Шанс на повышение до «${H(m.next)}»</span><b style="color:var(--ink)">${m.chance}%</b></div>` : ""}</div>
         <div class="acc-card"><h3>Служба</h3>
-          <div class="acc-row"><span>Раздел</span><b>${H(m.dept)}</b></div><div class="acc-row"><span>Класс</span><b>${H(m.cls)}</b></div>
+          <div class="acc-row"><span>Раздел</span><b>${H(m.dept)}</b></div>${m.unit ? `<div class="acc-row"><span>Подразделение</span><b>${H(m.unit)}</b></div>` : ""}<div class="acc-row"><span>Класс</span><b>${H(m.cls)}</b></div>
           ${m.type ? `<div class="acc-row"><span>Тип класса</span><b>${H(m.type)}</b></div>` : ""}${m.weapon ? `<div class="acc-row"><span>Класс орудия</span><b>${H(m.weapon)}</b></div>` : ""}
           ${m.pole ? `<div class="acc-row"><span>Полюс</span><b>${H(m.pole)}</b></div>` : ""}
           <div class="acc-row"><span>Варны</span><b>${me.warns} / 5</b></div><div class="acc-row"><span>В составе с</span><b>${H(new Date(m.joined).toLocaleDateString(LOC()))}</b></div></div>
@@ -1862,21 +1934,23 @@ function account(){
   async function admin(){
     const box = $("#accAdm"); const r = await api({ type: "acc_admin", token: st.token });
     if (!r.ok) { box.textContent = "Нет доступа"; return; }
-    box.innerHTML = `<div class="acc-scroll"><table class="acc-adm"><tr><th>БОЕЦ</th><th>ЗВАНИЕ</th><th>ПОЛЮС</th><th>ИГРЫ</th><th>ШАНС</th><th>РАЗДЕЛ</th><th>ОРУДИЕ</th><th>ОСОБОЕ</th><th>ВАРНЫ</th><th></th></tr>
+    box.innerHTML = `<div class="acc-scroll"><table class="acc-adm"><tr><th>БОЕЦ</th><th>ЗВАНИЕ</th><th>ПОЛЮС</th><th>ИГРЫ</th><th>ШАНС</th><th>РАЗДЕЛ</th><th>ПОДРАЗДЕЛЕНИЕ</th><th>ОРУДИЕ</th><th>ОСОБОЕ</th><th>ВАРНЫ</th><th></th></tr>
       ${r.members.map((x) => `<tr data-id="${x.id}"><td>${H(x.nick || "")}${x.username ? "<br><small style='color:var(--dim)'>@" + H(x.username) + "</small>" : ""}</td>
         <td>${x.owner ? "👑" : `<select data-act="rank">${r.ranks.map((n, i) => `<option value="${i}"${i === x.rank ? " selected" : ""}>${i} · ${H(n)}</option>`).join("")}</select>`}</td>
         <td>${x.owner ? "—" : `<select data-act="pole">${(r.poles || []).map(([v, n]) => `<option value="${H(v)}"${v === x.pole ? " selected" : ""}>${H(n)}</option>`).join("")}</select>`}</td>
         <td>${x.owner ? "—" : (r.games || []).map((g) => `<label style="display:block;white-space:nowrap;font-size:.85em">${H(g)} <select data-gr="${H(g)}"><option value="">—</option>${r.ranks.map((n, i) => `<option value="${i}"${x.gr?.[g] === i ? " selected" : ""}>${i} · ${H(n)}</option>`).join("")}</select></label>`).join("")}</td>
         <td>${x.owner ? "—" : `<select data-act="chance">${Array.from({ length: 11 }, (_, i) => i * 10).map((v) => `<option value="${v}"${v === x.chance ? " selected" : ""}>${v}%</option>`).join("")}</select>`}</td>
         <td><select data-act="dept"><option value="">—</option>${r.depts.map((d) => `<option${d === x.dept ? " selected" : ""}>${H(d)}</option>`).join("")}</select></td>
+        <td>${x.ua ? `<select data-unit><option value="">—</option>${(r.units || []).map(([v, n]) => `<option value="${H(v)}"${v === x.unit ? " selected" : ""}>${H(n)}</option>`).join("")}</select>` : `<span style="color:var(--dim)" title="Только Штурм и Animal Company">—</span>`}</td>
         <td><input data-act="weapon" value="${H(x.weapon || "")}" placeholder="оружие" list="accW"></td>
         <td>${x.owner ? "👑 всё" : [["all_depts", "d", "Все разделы"], ["all_weapons", "w", "Все классы орудия"], ["full_class", "c", "Полный класс"], ["full_type", "t", "Полный тип класса"]].map(([col, k, nm]) => `<label style="display:block;white-space:nowrap;font-size:.85em"><input type="checkbox" data-fx="${col}"${x[k] ? " checked" : ""}> ${nm}</label>`).join("")}</td>
         <td>${x.warns}/5</td><td>${x.owner ? "" : '<button type="button" class="acc-btn" data-do="warn">Варн</button>'}</td></tr>`).join("")}</table>
       <datalist id="accW">${r.weapons.map((w) => `<option value="${H(w)}">`).join("")}</datalist></div>
       <p id="accAdmMsg" style="color:var(--or);min-height:1.4em"></p>
       <h3 style="margin-top:18px">Последние входы</h3>${r.logins.map((x) => `<div class="acc-sess"><div>@${H(x.who)} · ${H(x.country || "—")} · <code>${H(x.ip)}</code><small>${H(x.dev || "")} · ${tm(x.created_at)}</small></div></div>`).join("") || '<p style="color:var(--dim)">Пока нет</p>'}`;
-    const doAct = async (id, act, value) => { const m2 = $("#accAdmMsg"); m2.textContent = "…"; const q = await api({ type: "acc_admin_do", token: st.token, member: id, act, value }); m2.textContent = q.text || (q.ok ? "Готово" : "Ошибка"); if (act === "warn" || act === "rank" || (act === "pole" && !q.ok)) setTimeout(admin, 900); };
+    const doAct = async (id, act, value) => { const m2 = $("#accAdmMsg"); m2.textContent = "…"; const q = await api({ type: "acc_admin_do", token: st.token, member: id, act, value }); m2.textContent = q.text || (q.ok ? "Готово" : "Ошибка"); if (act === "warn" || act === "rank" || act === "dept" || (act === "unit" && !q.ok) || (act === "pole" && !q.ok)) setTimeout(admin, 900); };
     box.querySelectorAll("select[data-act]").forEach((sel) => sel.onchange = () => sel.value !== "" && doAct(Number(sel.closest("tr").dataset.id), sel.dataset.act, sel.value));
+    box.querySelectorAll("select[data-unit]").forEach((sel) => sel.onchange = () => doAct(Number(sel.closest("tr").dataset.id), "unit", sel.value));
     box.querySelectorAll("select[data-gr]").forEach((sel) => sel.onchange = () => doAct(Number(sel.closest("tr").dataset.id), "grank", sel.dataset.gr + "|" + sel.value));
     box.querySelectorAll("input[data-act]").forEach((inp) => inp.onchange = () => inp.value.trim() && doAct(Number(inp.closest("tr").dataset.id), "weapon", inp.value.trim()));
     box.querySelectorAll("input[data-fx]").forEach((cb) => cb.onchange = () => { const nm = cb.parentElement.textContent.trim(); if (!confirm((cb.checked ? "Назначить «" : "Снять «") + nm + "»?")) { cb.checked = !cb.checked; return; } doAct(Number(cb.closest("tr").dataset.id), cb.dataset.fx, cb.checked ? "1" : "0"); });
@@ -1888,7 +1962,7 @@ function account(){
   const KIND_N = { apply: "Заявка в сквад", appeal: "Обжалование бана", help: "Сообщение командирам", leave: "Выход из сквада" };
   const ST_N = { new: "новая", reply: "есть ответ", ok: "одобрена", no: "отклонена", closed: "в составе", left: "отпущен", stay: "оставлен" };
   const DEC_N = { apply: { ok: "✅ Принять", no: "❌ Отклонить", close: "🔒 Закрыть заявку — в состав" }, appeal: { ok: "✅ Снять бан", no: "❌ Оставить бан" }, help: { ok: "✅ Прочитано", no: "❌ Отклонить" }, leave: { left: "✅ Отпустить", stay: "❌ Оставить" } };
-  const F_N = { nick: "Ник", tg: "Telegram", age: "Возраст", tz: "Пояс", platform: "Платформа", exp: "Опыт", weapon: "Любимое оружие", dept: "Отдел", games: "Игры", reason: "За что бан", text: "Сообщение", from: "От" };
+  const F_N = { nick: "Ник", tg: "Telegram", age: "Возраст", tz: "Пояс", platform: "Платформа", exp: "Опыт", weapon: "Любимое оружие", dept: "Отдел", unit: "Подразделение", games: "Игры", reason: "За что бан", text: "Сообщение", from: "От" };
   const fLabel = (a, k) => k === "why" ? (a.kind === "appeal" ? "Почему снять" : "Почему RDX") : F_N[k];
   const OPEN = (a) => a.can.length > 0 || a.talk;
   const MA = [["warn", "Варн", ""], ["kick", "Кик", "red"], ["ban", "Бан", "red"], ["fire", "Уволить", "red"]];
@@ -1962,10 +2036,10 @@ function account(){
       if (!q.ok || !q.res) { msg.textContent = (q.error === "rank" && q.why ? String(q.why) : CHK_ERR[q.error] || "Не получилось проверить.") + expT + (q.error === "nf" && Number.isFinite(q.left) ? " Осталось попыток в этот час: " + q.left + "." : ""); return; }
       msg.textContent = "";
       const x = q.res, row = (k, v) => `<div class="acc-row"><span>${H(k)}</span><b>${H(v)}</b></div>`;
-      const HI = { rank_up: "⬆️", rank_down: "⬇️", chance: "🎯", full: "🏅", unban: "✅", docs: "🪪", apply: "📝", games: "🎮", pole: "🧭", rank_game: "🎮" };
+      const HI = { rank_up: "⬆️", rank_down: "⬇️", chance: "🎯", full: "🏅", unit: "🎯", unban: "✅", docs: "🪪", apply: "📝", games: "🎮", pole: "🧭", rank_game: "🎮" };
       if (x.passOnly) { res.innerHTML = `<div class="mod-talk"><b>✅ Паспорт действителен</b>${row("Имя на документах", x.name)}${row("Ник в клане", x.nick || "—")}${row("Полюс", x.pole)}${row("Звание", x.rank)}<p style="margin:10px 0 0;color:var(--dim);font-size:13px">Боец другого полюса — остальное по паспорту не показывается.</p></div>`; return; }
       res.innerHTML = `<div class="mod-talk"><b>✅ Документы действительны</b>
-        ${row("Имя на документах", x.name)}${row("Ник в клане", x.nick || "—")}${row("Полюс", x.pole || "—")}${row("Звание", x.rank)}${row("Раздел", x.dept)}${row("Класс", x.cls)}
+        ${row("Имя на документах", x.name)}${row("Ник в клане", x.nick || "—")}${row("Полюс", x.pole || "—")}${row("Звание", x.rank)}${row("Раздел", x.dept)}${x.unit ? row("Подразделение", x.unit) : ""}${row("Класс", x.cls)}
         ${x.type ? row("Тип класса", x.type) : ""}${x.weapon ? row("Класс орудия", x.weapon) : ""}${row("Игры", (x.games || []).join(" · ") || "—")}${(x.granks || []).length > 1 ? row("Звания в играх", x.granks.join(" · ")) : ""}${row("Активные варны", x.warnsActive + " / 5")}
         ${x.full ? row("Telegram", x.username ? "@" + x.username : "—") + row("Telegram ID", x.uid) + row("В составе с", dday(x.joined)) + row("Шанс на повышение", x.chance + "%")
           + row("Документы", "версия " + x.docs.ver + " · выданы " + dday(x.docs.issued)) + row("Срок", "удостоверение и паспорт до " + dday(x.docs.exp) + " · лицензия до " + dday(x.docs.licExp)) : ""}
@@ -2327,6 +2401,138 @@ function shop(){
   document.addEventListener("click", (e) => { const a = e.target.closest('a[href="#shop"]'); if (!a) return; e.preventDefault(); document.body.classList.remove("menu"); open(); });
   ACC.shopRelang = () => { if (!P.hidden) draw(); };
   setTimeout(fromHash, 300);
+}
+
+/* ===== Штурм: подразделения Animal Company ===== */
+const UNIT_K = { avia: "hit", mog1: "hit", mog2: "hit", vb: "def", gbr1: "def", gbr2: "def", alfa1: "el", alfa7: "el", omega: "top" };
+const UNIT_T = {
+  ru: {
+    h: "Штурм", lead: "Боевое ядро RDX в Animal Company. На войне с другим кланом у каждого подразделения своё место и своя работа. Нажми на метку, чтобы узнать, какая.",
+    zone: ["НАША БАЗА", "БАЗА ВРАГА"], leg: ["Удар", "Защита", "Элита"],
+    plan: [["До войны", "АВИА находит базу врага, ВБ закрывает утечки, Альфа-7 уходит в тыл."], ["Начало", "МОГ-1 бьёт в лоб, АВИА давит сверху. Враг стягивается ко входу."], ["Клещи", "МОГ-2 заходит с фланга, Альфа-7 взрывает склады за спиной."], ["Развязка", "Альфа-1 убирает командира врага. Если всё решается сейчас, выходит Омега-0."], ["Всё это время", "ГБР-1 держит нашу базу, ГБР-2 вытаскивает своих."]],
+    g: ["Линейные подразделения", "Элита"], who: "Кого берём:", go: "Хочу сюда", map: "Схема боя: где работает каждое подразделение",
+    foot: "Выбор в заявке — это просьба. В подразделение назначает создатель RDX, он же может перевести в другое.",
+    u: {
+      avia: ["АВИА", "Авиационная группа", "Глаза и молот сверху. До боя находит базу врага и считает его людей, в бою бьёт с воздуха.", ["Разведка: где база, сколько бойцов, откуда заходить", "Удары сверху по укреплениям и скоплениям врага", "Переброска штурмовых групп и груза"], "кто уверенно держится в воздухе."],
+      vb: ["ВБ", "Внутренняя безопасность", "Воюет с тем, чего не видно. Пока остальные в рейде, следит, чтобы врага не было среди своих.", ["Ищет шпионов и предателей", "Проверяет документы на базе и перед рейдом", "Следит, чтобы план атаки не утёк"], "внимательных и честных."],
+      mog1: ["МОГ-1", "Мобильная оперативная группа № 1", "Таран. Первой входит на базу врага и ломает оборону в лоб, чтобы за ней прошли остальные.", ["Прорыв входа: РПГ, гранаты, давление", "Держит врага на себе, пока МОГ-2 обходит", "Зачищает комнаты и коридоры"], "смелых и быстрых."],
+      mog2: ["МОГ-2", "Мобильная оперативная группа № 2", "Клещи. Пока враг смотрит на МОГ-1, заходит сбоку или сзади и забирает точки.", ["Обход с фланга и удар в спину", "Захват и удержание точек до конца боя", "Перекрывает врагу отход и подмогу"], "терпеливых, кто хорошо знает карту."],
+      gbr1: ["ГБР-1", "Группа быстрого реагирования № 1", "Щит базы. Дежурит дома и первой встаёт, когда на нас напали.", ["Первой выходит на тревогу", "Держит входы и склады, пока рейд не вернётся", "Отбивает то, что враг успел занять"], "кто приходит сразу, как позвали."],
+      gbr2: ["ГБР-2", "Группа быстрого реагирования № 2", "Никого не бросает. Идёт туда, где своим стало плохо.", ["Вытаскивает окружённых бойцов", "Лечит и делится патронами прямо в бою", "Уходит последней и прикрывает отход"], "медиков и тех, кто не уходит без своих."],
+      alfa1: ["Альфа-1", "Элитное подразделение «Альфа-1»", "Охраняет командование RDX и ведёт охоту на командование врага: без командира чужой клан рассыпается.", ["Личная охрана командиров в рейде", "Находит и выводит из боя командира врага", "Берёт задания, где второй попытки не будет"], "опытных бойцов, проверенных в рейдах."],
+      alfa7: ["Альфа-7", "Элитное подразделение «Альфа-7»", "Работает в тылу, пока на фронте шумно. Заходит тихо, выходит громко.", ["Проникает на базу врага до начала штурма", "Взрывает склады и укрепления", "Уходит раньше, чем её заметят"], "подрывников с холодной головой."],
+      omega: ["Омега-0", "Особый отряд «Последний патрон»", "Выходит один раз за войну: когда решается, чей это бой. Её задача — закончить войну.", ["Последний удар в сердце вражеской базы", "Спасает бой, который уже считают проигранным", "Может заменить любое подразделение"], "лучших бойцов RDX. Сюда не записываются, сюда зовёт создатель."],
+    },
+  },
+  en: {
+    h: "Assault", lead: "The fighting core of RDX in Animal Company. In a war with another clan every unit has its own place and its own job. Tap a marker to see which.",
+    zone: ["OUR BASE", "ENEMY BASE"], leg: ["Strike", "Defence", "Elite"],
+    plan: [["Before the war", "AVIA finds the enemy base, IS stops the leaks, Alpha-7 slips behind the lines."], ["Opening", "MTF-1 hits head-on, AVIA presses from above. The enemy rushes to the entrance."], ["Pincer", "MTF-2 comes in from the flank, Alpha-7 blows up the stores behind them."], ["Final blow", "Alpha-1 takes out the enemy commander. If it all comes down to this moment, Omega-0 goes in."], ["The whole time", "QRF-1 holds our base, QRF-2 pulls our people out."]],
+    g: ["Line units", "Elite"], who: "Who we take:", go: "I want in", map: "Battle map: where each unit works",
+    foot: "Your choice in the application is a request. The RDX creator assigns units and can move you to another one.",
+    u: {
+      avia: ["AVIA", "Aviation group", "Eyes and hammer from above. Finds the enemy base and counts their people before the fight, strikes from the air during it.", ["Recon: where the base is, how many fighters, which way in", "Strikes from above on fortifications and groups", "Moves assault teams and cargo"], "people who feel at home in the air."],
+      vb: ["IS", "Internal Security", "Fights what nobody sees. While others are raiding, makes sure there is no enemy among us.", ["Finds spies and traitors", "Checks documents at the base and before a raid", "Keeps the attack plan from leaking"], "attentive and honest people."],
+      mog1: ["MTF-1", "Mobile Task Force No. 1", "The battering ram. First into the enemy base, breaks the defence head-on so everyone else can follow.", ["Breaks the entrance: RPGs, grenades, pressure", "Keeps the enemy busy while MTF-2 goes around", "Clears rooms and corridors"], "the brave and the fast."],
+      mog2: ["MTF-2", "Mobile Task Force No. 2", "The pincer. While the enemy watches MTF-1, comes in from the side or the back and takes the points.", ["Flanks and hits from behind", "Captures points and holds them to the end", "Cuts off retreat and reinforcements"], "patient people who know the map."],
+      gbr1: ["QRF-1", "Quick Reaction Force No. 1", "The shield of the base. On duty at home and first to stand up when we are attacked.", ["First to answer the alarm", "Holds entrances and stores until the raid returns", "Takes back what the enemy grabbed"], "those who come the moment they are called."],
+      gbr2: ["QRF-2", "Quick Reaction Force No. 2", "Leaves nobody behind. Goes where our people are in trouble.", ["Pulls out surrounded fighters", "Heals and shares ammo in the middle of a fight", "Leaves last and covers the retreat"], "medics and those who never leave without their own."],
+      alfa1: ["Alpha-1", "Elite unit “Alpha-1”", "Guards the RDX command and hunts the enemy command: without a commander the other clan falls apart.", ["Personal guard for commanders in a raid", "Finds the enemy commander and takes them out of the fight", "Takes jobs with no second try"], "experienced fighters proven in raids."],
+      alfa7: ["Alpha-7", "Elite unit “Alpha-7”", "Works behind the lines while the front is loud. Goes in quietly, comes out loudly.", ["Gets into the enemy base before the assault", "Blows up stores and fortifications", "Leaves before anyone notices"], "demolition people with a cool head."],
+      omega: ["Omega-0", "Special squad “Last Round”", "Goes out once per war: when it is being decided whose fight this is. Its job is to end the war.", ["The last strike at the heart of the enemy base", "Saves a fight everyone thinks is lost", "Can stand in for any unit"], "the best fighters of RDX. Nobody signs up here, the creator calls you."],
+    },
+  },
+  uk: {
+    h: "Штурм", lead: "Бойове ядро RDX в Animal Company. У війні з іншим кланом кожен підрозділ має своє місце й свою роботу. Натисни на позначку, щоб дізнатися, яку.",
+    zone: ["НАША БАЗА", "БАЗА ВОРОГА"], leg: ["Удар", "Захист", "Еліта"],
+    plan: [["До війни", "АВІА знаходить базу ворога, ВБ закриває витоки, Альфа-7 йде в тил."], ["Початок", "МОГ-1 б'є в лоб, АВІА тисне зверху. Ворог стягується до входу."], ["Кліщі", "МОГ-2 заходить з флангу, Альфа-7 підриває склади за спиною."], ["Розв'язка", "Альфа-1 прибирає командира ворога. Якщо все вирішується зараз, виходить Омега-0."], ["Увесь цей час", "ГШР-1 тримає нашу базу, ГШР-2 витягує своїх."]],
+    g: ["Лінійні підрозділи", "Еліта"], who: "Кого беремо:", go: "Хочу сюди", map: "Схема бою: де працює кожен підрозділ",
+    foot: "Вибір у заявці — це прохання. До підрозділу призначає творець RDX, він же може перевести в інший.",
+    u: {
+      avia: ["АВІА", "Авіаційна група", "Очі й молот зверху. До бою знаходить базу ворога й рахує його людей, у бою б'є з повітря.", ["Розвідка: де база, скільки бійців, звідки заходити", "Удари зверху по укріпленнях і скупченнях ворога", "Перекидання штурмових груп і вантажу"], "хто впевнено тримається в повітрі."],
+      vb: ["ВБ", "Внутрішня безпека", "Воює з тим, чого не видно. Поки інші в рейді, стежить, щоб ворога не було серед своїх.", ["Шукає шпигунів і зрадників", "Перевіряє документи на базі та перед рейдом", "Стежить, щоб план атаки не витік"], "уважних і чесних."],
+      mog1: ["МОГ-1", "Мобільна оперативна група № 1", "Таран. Першою заходить на базу ворога й ламає оборону в лоб, щоб за нею пройшли інші.", ["Прорив входу: РПГ, гранати, тиск", "Тримає ворога на собі, поки МОГ-2 обходить", "Зачищає кімнати й коридори"], "сміливих і швидких."],
+      mog2: ["МОГ-2", "Мобільна оперативна група № 2", "Кліщі. Поки ворог дивиться на МОГ-1, заходить збоку або ззаду й забирає точки.", ["Обхід з флангу й удар у спину", "Захоплення й утримання точок до кінця бою", "Перекриває ворогу відхід і підмогу"], "терплячих, хто добре знає карту."],
+      gbr1: ["ГШР-1", "Група швидкого реагування № 1", "Щит бази. Чергує вдома й першою встає, коли на нас напали.", ["Першою виходить на тривогу", "Тримає входи й склади, поки рейд не повернеться", "Відбиває те, що ворог устиг зайняти"], "хто приходить одразу, як покликали."],
+      gbr2: ["ГШР-2", "Група швидкого реагування № 2", "Нікого не кидає. Йде туди, де своїм стало зле.", ["Витягує оточених бійців", "Лікує й ділиться патронами просто в бою", "Іде останньою й прикриває відхід"], "медиків і тих, хто не йде без своїх."],
+      alfa1: ["Альфа-1", "Елітний підрозділ «Альфа-1»", "Охороняє командування RDX і полює на командування ворога: без командира чужий клан розсипається.", ["Особиста охорона командирів у рейді", "Знаходить і виводить з бою командира ворога", "Бере завдання, де другої спроби не буде"], "досвідчених бійців, перевірених у рейдах."],
+      alfa7: ["Альфа-7", "Елітний підрозділ «Альфа-7»", "Працює в тилу, поки на фронті гучно. Заходить тихо, виходить гучно.", ["Проникає на базу ворога до початку штурму", "Підриває склади й укріплення", "Іде раніше, ніж її помітять"], "підривників із холодною головою."],
+      omega: ["Омега-0", "Особливий загін «Останній патрон»", "Виходить один раз за війну: коли вирішується, чий це бій. Її завдання — закінчити війну.", ["Останній удар у серце ворожої бази", "Рятує бій, який уже вважають програним", "Може замінити будь-який підрозділ"], "найкращих бійців RDX. Сюди не записуються, сюди кличе творець."],
+    },
+  },
+};
+// нашивки: форма — по роли, внутри — знак подразделения, пунктир — строчка нитки
+const UNIT_ART = (() => {
+  const sh = { hit: ["M8 10h68v44c0 18-16 30-34 38C24 84 8 72 8 54z", "M14 16h56v38c0 14-13 24-28 31-15-7-28-17-28-31z"], def: ["M42 5 77 25v46L42 91 7 71V25z", "M42 12 71 28.500v39L42 84 13 67.500v-39z"], el: ["M42 3 78 32 42 93 6 32z", "M42 11 70 33.500 42 81.500 14 33.500z"] };
+  const ic = {
+    avia: '<path d="M42 28v34M42 40 22 50v5l20-5 20 5v-5zM42 58l-8 6v3l8-2 8 2v-3z"/><path d="M34 28h16"/>',
+    mog1: '<path d="m30 42 12-12 12 12M30 54l12-12 12 12M30 66l12-12 12 12"/>',
+    mog2: '<path d="M30 68V48c0-10 6-14 14-14h10"/><path d="m46 26 9 8-9 8"/><path d="M42 68V54h10" opacity=".55"/>',
+    vb: '<path d="M20 48c6-9 13-13 22-13s16 4 22 13c-6 9-13 13-22 13s-16-4-22-13z"/><circle cx="42" cy="48" r="6"/>',
+    gbr1: '<path d="M46 26 30 52h11l-3 19 16-27H43z"/>',
+    gbr2: '<path d="M36 30h12v12h12v12H48v12H36V54H24V42h12z"/>',
+    alfa1: '<circle cx="42" cy="38" r="12"/><path d="M42 20v10M42 46v10M24 38h10M50 38h10"/>',
+    alfa7: '<path d="M33 34h6v22h-6zM39 34h6v22h-6zM45 34h6v22h-6zM33 41h18M42 34c0-8 4-9 9-10"/>',
+  };
+  const p = (k) => { const s = sh[UNIT_K[k]]; return `<svg viewBox="0 0 84 96" aria-hidden="true"><path d="${s[0]}" fill="#1a1c20" stroke="currentColor" stroke-width="2"/><path d="${s[1]}" fill="none" stroke="currentColor" stroke-width="1.200" stroke-dasharray="4 3" opacity=".55"/><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</g></svg>`; };
+  // барабан револьвера, один патрон на месте
+  const hole = Array.from({ length: 6 }, (_, i) => { const a = (i * 60 - 90) * Math.PI / 180, x = (120 + Math.cos(a) * 58).toFixed(1), y = (120 + Math.sin(a) * 58).toFixed(1);
+    return i ? `<circle cx="${x}" cy="${y}" r="21" fill="#111215" stroke="#5a5c62" stroke-width="2"/>` : `<circle cx="${x}" cy="${y}" r="21" fill="#ff7a1a"/><circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#7a3205" stroke-width="2"/><circle cx="${x}" cy="${y}" r="6" fill="#7a3205"/>`; }).join("");
+  const notch = Array.from({ length: 6 }, (_, i) => { const a = (i * 60 - 60) * Math.PI / 180; return `<circle cx="${(120 + Math.cos(a) * 112).toFixed(1)}" cy="${(120 + Math.sin(a) * 112).toFixed(1)}" r="17"/>`; }).join("");
+  const om = `<svg viewBox="0 0 240 240" aria-hidden="true"><mask id="aslCyl"><path fill="#fff" d="M0 0h240v240H0z"/>${notch}</mask><g class="cyl"><circle cx="120" cy="120" r="106" fill="#3a3d45" stroke="#8b8d94" stroke-width="2" mask="url(#aslCyl)"/>${hole}<circle cx="120" cy="120" r="15" fill="#1d1f23" stroke="#8b8d94" stroke-width="2"/></g></svg>`;
+  return Object.fromEntries(Object.keys(UNIT_K).map((k) => [k, k === "omega" ? om : p(k)]));
+})();
+// схема боя: x — от нашей базы к вражеской, y — поперёк; на телефоне та же схема повёрнута, враг сверху
+function unitMap(t, up){
+  const P = (x, y) => up ? [y, (1000 - x) * .8 + 6] : [x, y], s = (a) => a.map(([c, ...n]) => c + Array.from({ length: n.length / 2 }, (_, i) => P(n[i * 2], n[i * 2 + 1]).map((v) => v.toFixed(0)).join(" ")).join(" ")).join("");
+  const zone = (x, y, w, h, c) => { const [a, b] = P(x, y), [d, e] = P(x + w, y + h); return `<rect class="zn ${c}" x="${Math.min(a, d)}" y="${Math.min(b, e)}" width="${Math.abs(a - d)}" height="${Math.abs(b - e)}" rx="14"/>`; };
+  const cap = (x, y, s0, an) => { const [a, b] = P(x, y); return `<text class="zt" x="${a}" y="${b}" text-anchor="${an || "middle"}">${s0}</text>`; };
+  const way = { avia: [["M", 230, 130], ["C", 380, 60, 600, 60, 790, 140]], mog1: [["M", 290, 220], ["L", 745, 220]], mog2: [["M", 260, 300], ["C", 420, 420, 700, 420, 830, 312]], gbr2: [["M", 480, 262], ["C", 440, 310, 350, 330, 262, 270]], alfa7: [["M", 200, 100], ["C", 360, 10, 860, -10, 925, 122]], alfa1: [["M", 190, 168], ["C", 380, 140, 620, 140, 775, 176]], gbr1: [["M", 262, 130], ["C", 300, 180, 300, 260, 262, 310]] };
+  const pos = { avia: [520, 82], mog1: [540, 220], mog2: [560, 388], vb: [130, 262], gbr1: [285, 220], gbr2: [390, 310], alfa1: [134, 168], alfa7: [900, 60], omega: [862, 220] };
+  const pin = (k) => { const [x, y] = P(...pos[k]), n = t.u[k][0], w = n.length * 9 + 22; return `<g class="pin k-${UNIT_K[k]}" data-u="${k}" role="button" tabindex="0" aria-label="${n}"><rect x="${x - w / 2}" y="${y - 16}" width="${w}" height="32" rx="9"/><text x="${x}" y="${y + 5}" text-anchor="middle">${n}</text></g>`; };
+  return `<svg class="${up ? "v" : "h"}" viewBox="${up ? "0 0 440 812" : "0 0 1000 440"}" role="group" aria-label="${t.map}">${zone(24, 120, 220, 200, "")}${zone(752, 120, 220, 200, "en")}
+    ${up ? cap(40, 220, t.zone[0]) + cap(945, 220, t.zone[1]) : cap(134, 306, t.zone[0]) + cap(862, 306, t.zone[1])}
+    ${Object.keys(way).map((k) => `<path class="rt k-${UNIT_K[k]}" data-u="${k}" d="${s(way[k])}"/>`).join("")}${Object.keys(pos).map(pin).join("")}</svg>`;
+}
+function assault(){
+  const P = $("#asltx"), B = $("#asltBody"), F = $("#applyForm");
+  const card = (t, k) => { const u = t.u[k], top = k === "omega";
+    return `<article class="asl-u k-${UNIT_K[k]}${top ? " asl-top" : ""}" id="u-${k}" data-u="${k}">${UNIT_ART[k]}<h4>${u[0]}</h4><p class="full">${u[1]}</p><div class="rest"><p>${u[2]}</p><ul>${u[3].map((x) => `<li>${x}</li>`).join("")}</ul><p class="who"><b>${t.who}</b> ${u[4]}</p>${top ? "" : `<button type="button" class="asl-go" data-want="${k}">${t.go}</button>`}</div></article>`; };
+  const draw = () => { const t = UNIT_T[lang] || UNIT_T.ru, K = Object.keys(UNIT_K);
+    B.innerHTML = `<div class="asl-head"><div><span class="mono">R-02 · ASSAULT · ANIMAL COMPANY</span><h2>${t.h}</h2></div><p>${t.lead}</p></div>
+      <div class="asl-map">${unitMap(t, false)}${unitMap(t, true)}<div class="asl-leg">${["hit", "def", "el"].map((k, i) => `<span class="k-${k}"><i></i>${t.leg[i]}</span>`).join("")}<span class="k-top"><i></i>${t.u.omega[0]}</span></div></div>
+      <ol class="asl-plan">${t.plan.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ol>
+      <h3 class="asl-h3">${t.g[0]}</h3><div class="asl-list">${["mog1", "mog2", "gbr1", "gbr2", "avia", "vb"].map((k) => card(t, k)).join("")}</div>
+      <h3 class="asl-h3">${t.g[1]}</h3><div class="asl-list">${["alfa1", "alfa7"].map((k) => card(t, k)).join("")}</div>
+      <div class="asl-list" style="grid-template-columns:1fr">${card(t, "omega")}</div><p class="asl-foot">${t.foot}</p>`; };
+  const mark = (k) => B.querySelectorAll("[data-u]").forEach((e) => e.classList.toggle("on", !!k && e.dataset.u === k));
+  let hold = 0;   // после нажатия метки мышь не перебивает подсветку, пока страница едет
+  const toCard = (k) => { hold = Date.now() + 1500; mark(k); $("#u-" + k)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center" }); };
+  const open = async () => { if (!P.hidden) return; draw(); P.scrollTop = 0; await ACC.page.open(P); };
+  const close = () => { if (location.hash === "#assault") history.replaceState(null, "", location.pathname + location.search); ACC.page.close(P); };
+  B.addEventListener("click", (e) => {
+    const pin = e.target.closest(".pin"); if (pin) return toCard(pin.dataset.u);
+    const w = e.target.closest("[data-want]"); if (!w) return;
+    const set = (n, v) => { const el = F.querySelector(`input[name="${n}"][value="${v}"]`); if (el) { el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); } };
+    set("dept", "Штурм"); set("games", "Animal Company"); set("unit", w.dataset.want);
+    close();
+    setTimeout(() => window.RDX_TELEPORT?.(Math.max(0, $("#unitFld").getBoundingClientRect().top + scrollY - innerHeight * .4)), 460);   // пока экран закрыт клиньями
+  });
+  B.addEventListener("keydown", (e) => { const pin = e.target.closest(".pin"); if (pin && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toCard(pin.dataset.u); } });
+  B.addEventListener("mouseover", (e) => { if (Date.now() < hold) return; const u = e.target.closest(".pin, .asl-u"); if (u) mark(u.dataset.u); });
+  P.querySelector("[data-close]").addEventListener("click", close);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !P.hidden) close(); });
+  const fromHash = () => { if (location.hash === "#assault") open(); };
+  addEventListener("hashchange", fromHash); setTimeout(fromHash, 300);
+  document.addEventListener("click", (e) => { const a = e.target.closest('a[href="#assault"]'); if (!a) return; e.preventDefault(); open(); });
+  // подразделение в анкете: видно, только когда выбраны Штурм и Animal Company
+  const fld = $("#unitFld"), chips = $("#unitChips");
+  const names = () => { const t = UNIT_T[lang] || UNIT_T.ru; chips.querySelectorAll("[data-un]").forEach((s) => { s.textContent = t.u[s.dataset.un][0]; s.title = t.u[s.dataset.un][1]; }); };
+  chips.insertAdjacentHTML("afterbegin", ["mog1", "mog2", "gbr1", "gbr2", "avia", "vb", "alfa1", "alfa7"].map((k) => `<label class="chip"><input type="radio" name="unit" value="${k}"><span data-un="${k}"></span></label>`).join(""));
+  const sync = () => { const on = F.querySelector('input[name="dept"]:checked')?.value === "Штурм" && F.querySelector('input[name="games"][value="Animal Company"]').checked; fld.hidden = !on; if (!on) F.querySelector('input[name="unit"][value=""]').checked = true; };
+  F.addEventListener("change", sync); F.addEventListener("reset", () => setTimeout(sync)); ACC.unitSync = sync;
+  names(); sync();
+  const prev = ACC.relang; ACC.relang = () => { prev?.(); names(); if (!P.hidden) draw(); };
 }
 
 /* ===== Новый год (1 декабря – 3 января) ===== */
@@ -3024,6 +3230,7 @@ function form(){
     delete d.weapon_custom;
     if (!d.weapon) { err.textContent = t["f.wreq"]; shake(); return; }
     if (!["Экономика", "Штурм", "Наука"].includes(d.dept)) { err.textContent = t["f.dreq"]; shake(); return; }
+    if ($("#unitFld").hidden) d.unit = "";
     if (!d.games) { err.textContent = t["f.greq"]; shake(); return; }
     if (!editCode && !["north", "south"].includes(d.pole)) { err.textContent = t["f.preq"]; shake(); return; }
     if (!editCode && !ACC.token()) { err.textContent = t["f.login"]; shake(); ACC.login?.(); return; }
@@ -3069,6 +3276,7 @@ function form(){
       }
       const wv = String(j.data?.weapon || "");
       if (wv && !wRadios().some(r => r.value === wv)) wCustom.value = wv;
+      ACC.unitSync?.();
       setMode(code, j.id);
       (lenis ? lenis.scrollTo(f, { offset: -90 }) : f.scrollIntoView({ behavior: "smooth", block: "start" }));
     } catch (x) { ee.textContent = x.message === "locked" ? t["f.locked"] : x.message === "rate" ? t["f.rate"] : t["f.badcode"]; }
@@ -3320,7 +3528,7 @@ function clickBoom(){
 $("#year").textContent = new Date().getFullYear();
 splitTitle(); applyLang(); tgLinks();
 boot(() => { reveals(); titleFx(); scrambleWatch(); });
-smooth(); bg3d(); account(); shop(); newYear(); cursor(); bands(); navFx(); form(); faller(); scrollFx(); clickBoom(); liveStats();
+smooth(); bg3d(); account(); shop(); assault(); newYear(); cursor(); bands(); navFx(); form(); faller(); scrollFx(); clickBoom(); liveStats();
 (function flushLoop(){ wflush(); requestAnimationFrame(flushLoop); })();
 (function liteMode(){
   const sw = $("#liteSw"), root = document.documentElement;
