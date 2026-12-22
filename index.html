@@ -891,6 +891,7 @@ html.ny .u-vb::after{background-image:var(--ny-cap3)}
 html.ny .u-alfa7::after{background-image:var(--ny-cap4)}
 html.ny .u-omega7::after{background:var(--ny-cap2) 0 0/1100px 30px no-repeat}
 #asltx .ny-s3d{z-index:0}
+#asltx:not([hidden])~.cur-ring.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:none}
 .lite .asl *,.lite .asl *::before,.lite .asl *::after{animation:none!important}
 .lite .asl-u.pre{opacity:1;transform:none}
 .pcard .more{display:inline-block;align-self:flex-start;margin-top:16px;font:600 13px/1 var(--mono);color:rgb(var(--tc));text-decoration:none;letter-spacing:.04em}
@@ -2635,10 +2636,10 @@ function shop(){
 const UNIT_K = { avia: "hit", mog1: "hit", mog2: "hit", vb: "def", gbr1: "def", gbr2: "def", alfa1: "el", alfa7: "el", omega7: "top", omega: "top" };
 const UNIT_T = {
   ru: {
-    h: "Штурм", lead: "Кто и что делает, когда мы воюем с другим кланом в Animal Company. Нажми на человечков или на шаг плана.",
+    h: "Штурм", lead: "Кто и что делает, когда мы идём на захват чужой базы в Animal Company. Нажми на человечков или на шаг плана.",
     notes: ["ёлку не взрывать!", "склад", "главный", "тихо…", "напролом", "молчат?"], radio: ["Командование, приём…", "Нет ответа.", "Говорит Омега-7."],
     snow: "Снеговик: кинуть снежок", say: ["Попал!", "Ещё?", "Это за МОГ-1!", "С Новым годом!"],
-    plan: [["До войны", "АВИА находит базу врага, ВБ закрывает утечки, Альфа-7 уходит в тыл."], ["Начало", "МОГ-1 бьёт в лоб, АВИА давит сверху. Враг стягивается ко входу."], ["Клещи", "МОГ-2 заходит с фланга, Альфа-7 взрывает склады за спиной."], ["Развязка", "Альфа-1 убирает командира врага. Если всё решается сейчас, выходит Омега-0."], ["Всё это время", "ГБР-1 держит нашу базу, ГБР-2 вытаскивает своих. Командование молчит — командует Омега-7."]],
+    plan: [["До захвата", "АВИА находит базу врага, ВБ закрывает утечки, Альфа-7 уходит в тыл."], ["Начало", "МОГ-1 бьёт в лоб, АВИА давит сверху. Враг стягивается ко входу."], ["Клещи", "МОГ-2 заходит с фланга, Альфа-7 взрывает склады за спиной."], ["Развязка", "Альфа-1 убирает командира врага. Если всё решается сейчас, выходит Омега-0."], ["Всё это время", "ГБР-1 держит нашу базу, ГБР-2 вытаскивает своих. Командование молчит — командует Омега-7."]],
     g: ["Линейные подразделения", "Элита", "Омега"], who: "Кого берём:", go: "Хочу сюда", map: "Схема боя: где работает каждое подразделение",
     foot: "Выбор в заявке — это просьба. В подразделение назначает создатель RDX, он же может перевести в другое.",
     u: {
@@ -2650,15 +2651,15 @@ const UNIT_T = {
       gbr2: ["ГБР-2", "Группа быстрого реагирования № 2", "Бегут туда, где нашим стало плохо, и вытаскивают.", ["Вытаскивает окружённых бойцов", "Лечит и делится патронами прямо в бою", "Уходит последней и прикрывает отход"], "медиков и тех, кто не уходит без своих."],
       alfa1: ["Альфа-1", "Элитное подразделение «Альфа-1»", "Охраняет командиров RDX и охотится на чужого: без командира клан рассыпается.", ["Личная охрана командиров в рейде", "Находит и выводит из боя командира врага", "Берёт задания, где второй попытки не будет"], "опытных бойцов, проверенных в рейдах."],
       alfa7: ["Альфа-7", "Элитное подразделение «Альфа-7»", "Сидит у врага в тылу ещё до штурма. О ней узнают, когда взлетает склад.", ["Проникает на базу врага до начала штурма", "Взрывает склады и укрепления", "Уходит раньше, чем её заметят"], "подрывников с холодной головой."],
-      omega7: ["Омега-7", "Резервное командование «Последний приказ»", "Вторые по значимости после Омеги-0. Всю войну ждут у рации и вступают, только если основное командование не отвечает.", ["Берёт управление сквадом на себя, пока командование молчит", "Доводит до бойцов приказы и держит план боя", "Возвращает управление, как только командование на связи"], "тех, кому можно доверить весь сквад. Сюда не записываются, сюда зовёт создатель."],
-      omega: ["Омега-0", "Особый отряд «Последний патрон»", "Выходит один раз за войну, когда решается, чей это бой. Её задача — закончить войну.", ["Последний удар в сердце вражеской базы", "Спасает бой, который уже считают проигранным", "Может заменить любое подразделение"], "лучших бойцов RDX. Сюда не записываются, сюда зовёт создатель."],
+      omega7: ["Омега-7", "Резервное командование «Последний приказ»", "Вторые по значимости после Омеги-0. Весь захват ждут у рации и вступают, только если основное командование не отвечает.", ["Берёт управление сквадом на себя, пока командование молчит", "Доводит до бойцов приказы и держит план боя", "Возвращает управление, как только командование на связи"], "тех, кому можно доверить весь сквад. Сюда не записываются, сюда зовёт создатель."],
+      omega: ["Омега-0", "Особый отряд «Последний патрон»", "Выходит один раз за захват, когда решается, чей это бой. Её задача — закончить захват.", ["Последний удар в сердце вражеской базы", "Спасает бой, который уже считают проигранным", "Может заменить любое подразделение"], "лучших бойцов RDX. Сюда не записываются, сюда зовёт создатель."],
     },
   },
   en: {
-    h: "Assault", lead: "Who does what when we fight another clan in Animal Company. Tap the little people or a step of the plan.",
+    h: "Assault", lead: "Who does what when we go to capture an enemy base in Animal Company. Tap the little people or a step of the plan.",
     notes: ["don't blow up the tree!", "stores", "their boss", "quiet…", "head-on", "no answer?"], radio: ["Command, come in…", "No answer.", "This is Omega-7."],
     snow: "Snowman: throw a snowball", say: ["Got it!", "Again?", "That's for MTF-1!", "Happy New Year!"],
-    plan: [["Before the war", "AVIA finds the enemy base, IS stops the leaks, Alpha-7 slips behind the lines."], ["Opening", "MTF-1 hits head-on, AVIA presses from above. The enemy rushes to the entrance."], ["Pincer", "MTF-2 comes in from the flank, Alpha-7 blows up the stores behind them."], ["Final blow", "Alpha-1 takes out the enemy commander. If it all comes down to this moment, Omega-0 goes in."], ["The whole time", "QRF-1 holds our base, QRF-2 pulls our people out. If command goes silent, Omega-7 takes over."]],
+    plan: [["Before the capture", "AVIA finds the enemy base, IS stops the leaks, Alpha-7 slips behind the lines."], ["Opening", "MTF-1 hits head-on, AVIA presses from above. The enemy rushes to the entrance."], ["Pincer", "MTF-2 comes in from the flank, Alpha-7 blows up the stores behind them."], ["Final blow", "Alpha-1 takes out the enemy commander. If it all comes down to this moment, Omega-0 goes in."], ["The whole time", "QRF-1 holds our base, QRF-2 pulls our people out. If command goes silent, Omega-7 takes over."]],
     g: ["Line units", "Elite", "Omega"], who: "Who we take:", go: "I want in", map: "Battle map: where each unit works",
     foot: "Your choice in the application is a request. The RDX creator assigns units and can move you to another one.",
     u: {
@@ -2670,15 +2671,15 @@ const UNIT_T = {
       gbr2: ["QRF-2", "Quick Reaction Force No. 2", "They run to wherever our people are in trouble and pull them out.", ["Pulls out surrounded fighters", "Heals and shares ammo in the middle of a fight", "Leaves last and covers the retreat"], "medics and those who never leave without their own."],
       alfa1: ["Alpha-1", "Elite unit “Alpha-1”", "Guards the RDX commanders and hunts the other one: without a commander a clan falls apart.", ["Personal guard for commanders in a raid", "Finds the enemy commander and takes them out of the fight", "Takes jobs with no second try"], "experienced fighters proven in raids."],
       alfa7: ["Alpha-7", "Elite unit “Alpha-7”", "Already behind enemy lines before the assault. You hear about them when the stores blow up.", ["Gets into the enemy base before the assault", "Blows up stores and fortifications", "Leaves before anyone notices"], "demolition people with a cool head."],
-      omega7: ["Omega-7", "Reserve command “Last Order”", "Second only to Omega-0. They wait by the radio for the whole war and step in only if the main command does not answer.", ["Takes control of the squad while command is silent", "Passes orders to fighters and keeps the battle plan", "Hands control back as soon as command is online"], "people who can be trusted with the whole squad. Nobody signs up here, the creator calls you."],
-      omega: ["Omega-0", "Special squad “Last Round”", "Goes out once per war, when it is being decided whose fight this is. Its job is to end the war.", ["The last strike at the heart of the enemy base", "Saves a fight everyone thinks is lost", "Can stand in for any unit"], "the best fighters of RDX. Nobody signs up here, the creator calls you."],
+      omega7: ["Omega-7", "Reserve command “Last Order”", "Second only to Omega-0. They wait by the radio for the whole capture and step in only if the main command does not answer.", ["Takes control of the squad while command is silent", "Passes orders to fighters and keeps the battle plan", "Hands control back as soon as command is online"], "people who can be trusted with the whole squad. Nobody signs up here, the creator calls you."],
+      omega: ["Omega-0", "Special squad “Last Round”", "Goes out once per capture, when it is being decided whose fight this is. Its job is to finish the capture.", ["The last strike at the heart of the enemy base", "Saves a fight everyone thinks is lost", "Can stand in for any unit"], "the best fighters of RDX. Nobody signs up here, the creator calls you."],
     },
   },
   uk: {
-    h: "Штурм", lead: "Хто й що робить, коли ми воюємо з іншим кланом в Animal Company. Натисни на чоловічків або на крок плану.",
+    h: "Штурм", lead: "Хто й що робить, коли ми йдемо на захоплення чужої бази в Animal Company. Натисни на чоловічків або на крок плану.",
     notes: ["ялинку не підривати!", "склад", "головний", "тихо…", "напролом", "мовчать?"], radio: ["Командування, прийом…", "Немає відповіді.", "Говорить Омега-7."],
     snow: "Сніговик: кинути сніжку", say: ["Влучив!", "Ще?", "Це за МОГ-1!", "З Новим роком!"],
-    plan: [["До війни", "АВІА знаходить базу ворога, ВБ закриває витоки, Альфа-7 йде в тил."], ["Початок", "МОГ-1 б'є в лоб, АВІА тисне зверху. Ворог стягується до входу."], ["Кліщі", "МОГ-2 заходить з флангу, Альфа-7 підриває склади за спиною."], ["Розв'язка", "Альфа-1 прибирає командира ворога. Якщо все вирішується зараз, виходить Омега-0."], ["Увесь цей час", "ГШР-1 тримає нашу базу, ГШР-2 витягує своїх. Командування мовчить — командує Омега-7."]],
+    plan: [["До захоплення", "АВІА знаходить базу ворога, ВБ закриває витоки, Альфа-7 йде в тил."], ["Початок", "МОГ-1 б'є в лоб, АВІА тисне зверху. Ворог стягується до входу."], ["Кліщі", "МОГ-2 заходить з флангу, Альфа-7 підриває склади за спиною."], ["Розв'язка", "Альфа-1 прибирає командира ворога. Якщо все вирішується зараз, виходить Омега-0."], ["Увесь цей час", "ГШР-1 тримає нашу базу, ГШР-2 витягує своїх. Командування мовчить — командує Омега-7."]],
     g: ["Лінійні підрозділи", "Еліта", "Омега"], who: "Кого беремо:", go: "Хочу сюди", map: "Схема бою: де працює кожен підрозділ",
     foot: "Вибір у заявці — це прохання. До підрозділу призначає творець RDX, він же може перевести в інший.",
     u: {
@@ -2690,8 +2691,8 @@ const UNIT_T = {
       gbr2: ["ГШР-2", "Група швидкого реагування № 2", "Біжать туди, де нашим стало зле, і витягують.", ["Витягує оточених бійців", "Лікує й ділиться патронами просто в бою", "Іде останньою й прикриває відхід"], "медиків і тих, хто не йде без своїх."],
       alfa1: ["Альфа-1", "Елітний підрозділ «Альфа-1»", "Охороняє командирів RDX і полює на чужого: без командира клан розсипається.", ["Особиста охорона командирів у рейді", "Знаходить і виводить з бою командира ворога", "Бере завдання, де другої спроби не буде"], "досвідчених бійців, перевірених у рейдах."],
       alfa7: ["Альфа-7", "Елітний підрозділ «Альфа-7»", "Сидить у ворога в тилу ще до штурму. Про неї дізнаються, коли злітає склад.", ["Проникає на базу ворога до початку штурму", "Підриває склади й укріплення", "Іде раніше, ніж її помітять"], "підривників із холодною головою."],
-      omega7: ["Омега-7", "Резервне командування «Останній наказ»", "Другі за значенням після Омеги-0. Усю війну чекають біля рації й вступають, лише якщо основне командування не відповідає.", ["Бере керування сквадом на себе, поки командування мовчить", "Доводить до бійців накази й тримає план бою", "Повертає керування, щойно командування на зв'язку"], "тих, кому можна довірити весь сквад. Сюди не записуються, сюди кличе творець."],
-      omega: ["Омега-0", "Особливий загін «Останній патрон»", "Виходить один раз за війну, коли вирішується, чий це бій. Її завдання — закінчити війну.", ["Останній удар у серце ворожої бази", "Рятує бій, який уже вважають програним", "Може замінити будь-який підрозділ"], "найкращих бійців RDX. Сюди не записуються, сюди кличе творець."],
+      omega7: ["Омега-7", "Резервне командування «Останній наказ»", "Другі за значенням після Омеги-0. Усе захоплення чекають біля рації й вступають, лише якщо основне командування не відповідає.", ["Бере керування сквадом на себе, поки командування мовчить", "Доводить до бійців накази й тримає план бою", "Повертає керування, щойно командування на зв'язку"], "тих, кому можна довірити весь сквад. Сюди не записуються, сюди кличе творець."],
+      omega: ["Омега-0", "Особливий загін «Останній патрон»", "Виходить один раз за захоплення, коли вирішується, чий це бій. Її завдання — закінчити захоплення.", ["Останній удар у серце ворожої бази", "Рятує бій, який уже вважають програним", "Може замінити будь-який підрозділ"], "найкращих бійців RDX. Сюди не записуються, сюди кличе творець."],
     },
   },
 };
