@@ -391,6 +391,7 @@ html.lenis{scroll-behavior:auto}
 /* анимации того, что сейчас за пределами экрана, стоят на паузе — их всё равно не видно */
 .zz,.zz *{animation-play-state:paused!important}
 .zz .drop-lines{display:none}
+html.over body>:not(.axp):not(#axw):not(.cur):not(.cur-ring):not(#trail):not(.toast):not(.boom):not(#boot):not(svg){visibility:hidden}
 /* ===== оптимизированный режим: меньше объектов и тяжёлых эффектов ===== */
 .lite #bg3d,.lite .grain{display:none}
 .lite header.nav.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(22,23,26,.96)}
@@ -450,6 +451,10 @@ footer{position:relative}
 @property --trx{syntax:"*";inherits:false}
 @property --try{syntax:"*";inherits:false}
 @property --ox{syntax:"*";inherits:false}
+@property --hr{syntax:"*";inherits:false}
+@property --spy{syntax:"*";inherits:false}
+@property --spx{syntax:"*";inherits:false}
+@property --fall{syntax:"*";inherits:false}
 /* ===== аккаунт: переход клиньями, страницы входа и аккаунта ===== */
 #axw{position:fixed;inset:0;z-index:84;pointer-events:none}
 #axw i{position:absolute;left:-12%;right:-12%;height:52vh;background:linear-gradient(180deg,#26292e,#15171a 70%);clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%);border-bottom:2px solid var(--or);transform-origin:50% 0;transform:perspective(900px) translateY(-140vh) rotateX(70deg);will-change:transform;box-shadow:0 30px 60px rgba(0,0,0,.6)}
@@ -576,6 +581,7 @@ footer{position:relative}
 .pin-prog{display:flex;align-items:center;gap:12px;margin-top:30px;padding-left:max(18px,calc((100vw/var(--fit) - 1180px)/2 + 18px))}
 .pin-prog i{width:200px;height:2px;background:var(--line2);position:relative}
 .pin-prog i::after{content:"";position:absolute;inset:0;background:var(--or);transform:scaleX(var(--pp,0));transform-origin:left}
+.pin-track.mv .pcard,.pin-track.mv .bigN{will-change:transform}
 @media (max-width:900px){.pin{height:auto}.pin-in{position:static;height:auto;padding:80px 0}.pin-track{flex-direction:column;padding:0 18px;transform:none!important}.pcard{width:100%;height:auto;min-height:250px;transform:none!important}.pin-prog{display:none}}
 /* буквы ссылок перекатываются */
 .roll{display:inline-flex;overflow:hidden;vertical-align:top}
@@ -1075,7 +1081,7 @@ html.ny{--ny-eave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 .ny-lights .tw{animation:nyTw var(--t) ease-in-out infinite;animation-delay:var(--d)}
 @keyframes nyTw{50%{opacity:.4}}
 .ny-lights.fix{position:fixed;z-index:1}
-.ny-lights.off .tw{animation-play-state:paused}
+.ny-lights.off{visibility:hidden}
 header.nav .ny-lights{top:auto;bottom:-38px}
 
 .ny-eave{position:absolute;left:0;right:0;bottom:-32px;height:34px;pointer-events:none;background:var(--ny-eave) 0 0 no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
@@ -1947,7 +1953,7 @@ function buildClone(){
   dst.querySelectorAll("[id]").forEach(e => { e.dataset.cid = e.id; e.removeAttribute("id"); });
   dst.querySelectorAll("canvas").forEach(c => c.remove());
   dst.querySelectorAll(".rv,.split").forEach(e => e.classList.add("in", "done"));
-  dst.querySelectorAll(".row,.ch,.hero-sub,.lead,.wd").forEach(e => { e.removeAttribute("style"); });
+  dst.querySelectorAll(".row,.ch,.hero-sub,.lead,.wd,.hero-emb svg").forEach(e => { e.removeAttribute("style"); });
   dst.querySelectorAll(".wd").forEach(e => e.classList.add("in"));
   dst.querySelectorAll("a").forEach(e => e.setAttribute("tabindex", "-1"));
 }
@@ -2990,8 +2996,8 @@ function newYear(){
   const shopx = $("#shopx"), accx = $("#accx"), authx = $("#authx");
   const asltx = $("#asltx");
   hang(shopx, 11, true); hang(accx, 12, true); hang(authx, 13, true); hang(asltx, 14, true);
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting)));
-  $$(".ny-lights").forEach((g) => io.observe(g));
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting)), { rootMargin: "100% 0px" });
+  $$(".ny-lights").forEach((g) => { g.classList.add("off"); io.observe(g); });
 
   const bs = $(".brand svg");
   if (bs && !bs.querySelector(".ny-hat")) {
@@ -3015,7 +3021,7 @@ function newYear(){
   let last = 0;
   (function tick(t){
     requestAnimationFrame(tick);
-    if (document.hidden || window.RDX_LITE) { if (window.RDX_LITE && cv.isConnected) x.clearRect(0, 0, W, H); return; }
+    if (document.hidden || window.RDX_LITE || window.RDX_OVER) { if (window.RDX_LITE && cv.isConnected) x.clearRect(0, 0, W, H); return; }
     const dt = Math.min(48, t - (last || t)) / 16.7; last = t;
     x.clearRect(0, 0, W, H);
     for (const f of flakes) {
@@ -3212,12 +3218,23 @@ function bands(){
   const io = new IntersectionObserver(es => es.forEach(e => { const o = tracks.find(o => o.t === e.target); if (o) o.vis = e.isIntersecting; }), { rootMargin: "900px 0px" });
   tracks.forEach(o => { ro.observe(o.t); io.observe(o.t); });
   let vel = 0, lastY = scrollY, last = 0;
+  // страница стоит — строку везёт сам браузер с той же скоростью, скрипт отдыхает
+  const V = 1.1 / 16.667, tx = v => ({ transform: `translateX(${v.toFixed(2)}px)` });
+  const coast = o => {
+    const { x, w, dir } = o, p = clamp((dir > 0 ? w + x : -x) / w, 0, 1), [a, b] = dir > 0 ? [-w, 0] : [0, -w];
+    o.rw = w; o.run = o.t.animate([{ ...tx(x), offset: 0 }, { ...tx(a), offset: p }, { ...tx(b), offset: p }, { ...tx(x), offset: 1 }], { duration: w / V / Math.abs(dir), iterations: Infinity });
+  };
+  const wake = o => { const w = o.rw; o.x -= (o.run.currentTime || 0) * V * o.dir; o.x = ((o.x % w) - w) % w; o.run.cancel(); o.run = null; };
   (function loop(now){
+    if (window.RDX_OVER) return requestAnimationFrame(loop);
     const k = last ? Math.min(3, (now - last) / 16.667) : 1; last = now;
     const sy = scrollY; if (sy !== lastY) { vel = clamp(vel + (sy - lastY) * .08, -30, 30); lastY = sy; }   // прокрутку читаем в кадре, а не в событии — без лишнего пересчёта стилей
     vel *= Math.pow(.92, k);
+    const calm = Math.abs(vel) < .012 && !still;
     for (const o of tracks){
+      if (o.run) { if (calm && o.vis && o.w) continue; wake(o); }
       const w = o.w || (o.w = o.t.scrollWidth / 6);
+      if (calm && o.vis) { coast(o); continue; }
       o.x -= (1.1 + Math.abs(vel)) * o.dir * k;
       if (o.x <= -w) o.x += w; if (o.x > 0) o.x -= w;
       if (o.vis) ws(o.t, "transform", `translateX(${o.x.toFixed(1)}px) skewX(${clamp(-vel * .4, -10, 10).toFixed(2)}deg)`);
@@ -3244,7 +3261,7 @@ function count(el){
 
 /* ===== эмблемы падают, отскакивают от кнопок и заголовков, в конце сливаются в одну и запрыгивают на место ===== */
 function faller(){
-  const main = $("#faller"), pad = $("#pad"), fin = $("#finale"), flame = main.querySelector(".flame");
+  const main = $("#faller"), spin = main.querySelector(".spinbox"), pad = $("#pad"), fin = $("#finale"), flame = main.querySelector(".flame");
   if (flame) flame.remove();
   const phone = innerWidth < 700;
   const els = $$(".shard");
@@ -3254,13 +3271,14 @@ function faller(){
     return { el, r: d / 2, x: 0, y: 0, vx: 0, vy: 0, a: Math.random() * 360, va: 0, alive: false, t: i * 900 };
   });
   const G = .11, REST = .22, FRIC = .99;   // медленно и мягко
-  let drive = 0;   // насколько активно листают вниз (0…1)
+  let drive = 0, solid = [], solidT = -1e4;   // насколько активно листают вниз (0…1)
   let state = "fall", last = 0, prevY = scrollY, t0 = performance.now(), mergedAt = 0, colliders = [], collT = 0;
   const spawn = (b, now) => { b.x = innerWidth * (.15 + Math.random() * .7); b.y = -b.r * 2 - Math.random() * 120; b.vx = (Math.random() - .5) * 1; b.vy = .5 + Math.random() * .8; b.va = (Math.random() - .5) * 2.5; b.alive = true; b.el.classList.add("on"); };
-  function collect(){
+  function collect(now){
     // препятствия: кнопки и надписи, которые сейчас на экране
     colliders = [];
-    for (const el of $$(".btn, .sec-head h2, .pin-head h2, .title .row, .fullname, .lead, .dossier, .stat b, .hcard h3, .card h3, .pcard h3, .q button span")) {
+    if (now - solidT > 1000) { solidT = now; solid = $$(".btn, .sec-head h2, .pin-head h2, .title .row, .fullname, .lead, .dossier, .stat b, .hcard h3, .card h3, .pcard h3, .q button span"); }
+    for (const el of solid) {
       const r = el.getBoundingClientRect();
       if (r.bottom < -50 || r.top > innerHeight + 50 || r.width < 8 || getComputedStyle(el).opacity < .2) continue;
       colliders.push(r);
@@ -3286,7 +3304,7 @@ function faller(){
   const mw = () => main._mw || (main._mw = main.offsetWidth);   // ширина эмблемы меняется только при смене размера окна
   addEventListener("resize", () => { main._mw = 0; });
   function placeMain(x, y, sc, rot = 0){ ws(main, "transform", `translate(${(x - mw() / 2).toFixed(1)}px,${(y - mw() / 2).toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${sc})`); }
-  const drop = $("#drop"), band = $("#impactBand"), dropIn = drop, alt = $("#dropAlt"), flash = $("#flash");
+  const drop = $("#drop"), band = $("#impactBand"), dropIn = $("#drop .drop-lines"), alt = $("#dropAlt"), flash = $("#flash");
   let midDone = false, fallX = 0, fallY = 0, fallR = 0, fallStart = 0;
   const outro = $("#outro"), orows = $$("#outro .orow"), veil = $("#veil"), mini = $("#mini"), title = $("#title"), loopN = $("#loopN");
   const clone = $("#heroClone");
@@ -3298,13 +3316,14 @@ function faller(){
     B.forEach((b, i) => { b.x = x + (i - 1.5) * 14; b.y = y; b.vx = (i - 1.5) * 2.2 + (Math.random() - .5) * 1.5; b.vy = -(up ? 4.5 : 1) - Math.random() * 2.5; b.va = (Math.random() - .5) * 6; b.alive = true; b.el.classList.add("on"); });
   }
   function loop(now){
+    if (window.RDX_OVER) return requestAnimationFrame(loop);
     const k = last ? Math.min(2.5, (now - last) / 16.667) : 1; last = now;
     const dScroll = scrollY - prevY; prevY = scrollY;
     const vw = innerWidth, vh = innerHeight;
     const pr = pad.getBoundingClientRect(), px = pr.left + pr.width / 2, py = pr.top + pr.height / 2;
     const near = pr.top < vh * .8 && pr.bottom > 0;
     const M = { x: px, y: Math.max(70, py - pr.height * 1.05) };   // точка слияния над площадкой
-    if (now - collT > (window.RDX_LITE ? 300 : 120)) { collect(); collT = now; }
+    if (now - collT > (window.RDX_LITE ? 300 : 120)) { collect(now); collT = now; }
 
     // падают, только когда листают вниз; в самом начале страницы и при прокрутке вверх — не падают
     drive = lerp(drive, dScroll > .5 ? 1 : 0, dScroll > .5 ? .25 : .03);
@@ -3371,12 +3390,12 @@ function faller(){
       fallX = lerp(fallX, tx, 1 - Math.pow(.88, k)); fallY = lerp(fallY, ty, 1 - Math.pow(dive > .1 ? .7 : .86, k));
       fallR += (1.4 + Math.abs(dScroll) * .25 + dive * 8) * k;
       placeMain(fallX, fallY, 1.3 + dive * .2, fallR * .3);
-      ws(main, "--spy", (fallR * 2.2).toFixed(1) + "deg");
+      ws(spin, "--spy", (fallR * 2.2).toFixed(1) + "deg");
       ws(dropIn, "--fall", clamp(Math.abs(dScroll) / 14 + .4, 0, 1).toFixed(2));
       ws(alt, "text", String(Math.max(0, Math.round((1 - Math.max(p, dive)) * 999))).padStart(4, "0"));
       // удар — раньше: как только лента поднялась к середине экрана
       if (!early && (br.top < vh * .72 || (dive > .6 && Math.abs(fallY - hitY) < 10))) {
-        state = "fall"; midDone = true; ws(alt, "text", "0000"); ws(main, "--spy", "0deg");
+        state = "fall"; midDone = true; ws(alt, "text", "0000"); ws(spin, "--spy", "0deg");
         const ix = vw / 2, iy = Math.min(Math.max(hitY + size * .45, vh * .2), vh * .8);
         band.classList.remove("hit"); void band.offsetWidth; band.classList.add("hit");
         flash.style.setProperty("--fx", ix + "px"); flash.style.setProperty("--fy", iy + "px");
@@ -3420,7 +3439,7 @@ function faller(){
           { transform: `translate(${px - w}px,${py - w}px) scale(1.45)` },
         ], { duration: 1150, easing: "cubic-bezier(.3,.7,.3,1)" }).onfinish = () => {
           if (state !== "merged") return;
-          state = "landed"; placeMain(px, py, 1.45); ws(main, "--spy", "0deg"); ws(main, "--spx", "0deg");
+          state = "landed"; placeMain(px, py, 1.45); ws(spin, "--spy", "0deg"); ws(spin, "--spx", "0deg");
           main.classList.add("landed"); fin.classList.add("hit"); burstAt(px, py + mw() * .5, 46);
           setTimeout(() => fin.classList.add("named"), 450);
         };
@@ -3438,13 +3457,13 @@ function faller(){
     if (state === "landed" && orc.top < vh * .75) { state = "outro"; outroX = px; outroY = py; outroS = 1.45; main.classList.remove("landed"); }
     if (state === "outro" || state === "loopfall") {
       spinY += (2.2 + Math.abs(dScroll) * 1.1) * k;   // монета переворачивается: орёл — решка
-      ws(main, "--spy", spinY.toFixed(1) + "deg"); ws(main, "--spx", (Math.sin(now / 900) * 16).toFixed(1) + "deg");
+      ws(spin, "--spy", spinY.toFixed(1) + "deg"); ws(spin, "--spx", (Math.sin(now / 900) * 16).toFixed(1) + "deg");
     }
     if (state === "outro") {
       const tx = vw / 2 + Math.sin(op * Math.PI * 4) * vw * (phone ? .12 : .2), ty = vh * .42;
       outroX = lerp(outroX, tx, 1 - Math.pow(.93, k)); outroY = lerp(outroY, ty, 1 - Math.pow(.9, k)); outroS = lerp(outroS, phone ? 2.1 : 2.6, .04 * k);
       placeMain(outroX, outroY, outroS, Math.sin(now / 1300) * 8);
-      if (orc.top > vh * .8) { state = "landed"; ws(main, "--spy", "0deg"); ws(main, "--spx", "0deg"); main.classList.add("landed"); }
+      if (orc.top > vh * .8) { state = "landed"; ws(spin, "--spy", "0deg"); ws(spin, "--spx", "0deg"); main.classList.add("landed"); }
       if (crc.top < vh * .85) state = "loopfall";
     }
     // заголовок, на который падает монета: копия внизу или настоящий наверху (после переноса)
@@ -3457,7 +3476,7 @@ function faller(){
       if (crc.top > vh * .95 && tEl === ctl) state = "outro";
       else if (hitY > 0 && hitY < vh && Math.hypot(outroX - hitX, outroY - hitY) < 14) {
         state = "fall"; main.classList.remove("show", "falling");
-        ws(main, "--spy", "0deg"); ws(main, "--spx", "0deg");
+        ws(spin, "--spy", "0deg"); ws(spin, "--spx", "0deg");
         tEl.classList.remove("hit"); void tEl.offsetWidth; tEl.classList.add("hit");
         burstAt(hitX, hitY, 80);
         flash.style.setProperty("--fx", hitX + "px"); flash.style.setProperty("--fy", hitY + "px");
@@ -3713,7 +3732,7 @@ function bg3d(){
   let mx = 0, my = 0, sx = 0, sy = 0;
   addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
   (function tick(){
-    if (window.RDX_LITE) return requestAnimationFrame(tick);   // в оптимизированном режиме фигур нет
+    if (window.RDX_LITE || window.RDX_OVER) return requestAnimationFrame(tick);   // в оптимизированном режиме фигур нет
     const vw = innerWidth, vh = innerHeight, span = vh * 1.5, y = scrollY;
     sx = lerp(sx, mx, .05); sy = lerp(sy, my, .05);
     for (const it of items) {
@@ -3730,10 +3749,10 @@ function bg3d(){
 
 /* ===== движок прокрутки: всё, что зависит от положения страницы ===== */
 function scrollFx(){
-  const prog = $("#prog"), depthN = $("#depthN"), rows = $$("#title .row"), lead = $(".hero-sub"), emb = $("#heroEmb");
+  const prog = $("#prog"), depthN = $("#depthN"), rows = $$("#title .row"), lead = $(".hero-sub"), emb = $("#heroEmb svg");
   const curtains = $$(".curtain"), tapes = $$("[data-tape]"), pin = $("#dirs"), track = $("#pinTrack"), cards = $$("#pinTrack .pcard"), pinN = $("#pinN"), pinBar = $("#pinBar");
   const root = document.documentElement;
-  let ly = scrollY, vy = 0, mx = 0, my = 0, last = 0, pinDone = new Set(), hpS = 0, ppS = 0, curScreen = -1, sweepT = 0;
+  let ly = scrollY, vy = 0, mx = 0, my = 0, last = 0, pinDone = new Set(), hpS = 0, ppS = 0, ppL = 0, ppT = -1e4, curScreen = -1, sweepT = 0;
   const label = $("#scr-label");
   const cardIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); cardIO.unobserve(e.target); } }), { threshold: .35 });
   cards.forEach(c => cardIO.observe(c));
@@ -3743,6 +3762,7 @@ function scrollFx(){
   const names = { top: "00 · RDX", about: "01 · DOSSIER", dirs: "01.5 · UNITS", gallery: "02 · FIELD", apply: "03 · RECRUIT", help: "04 · SUPPORT", finale: "05 · LANDING" };
   addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
   function frame(now){
+    if (window.RDX_OVER) return requestAnimationFrame(frame);
     const k = last ? Math.min(3, (now - last) / 16.667) : 1; last = now;
     const y = scrollY, vh = innerHeight, max = Math.max(1, root.scrollHeight - vh), f = fit();
     vy = lerp(vy, y - ly, .2 * k); ly = y;
@@ -3765,7 +3785,7 @@ function scrollFx(){
       rows.forEach(r => { ws(r, "opacity", (1 - hp * 1.1).toFixed(3)); ws(r, "filter", hp > .02 ? `blur(${(hp * 10).toFixed(1)}px)` : ""); });
       ws(lead, "transform", `translateY(${(-hp * 80).toFixed(1)}px)`); ws(lead, "opacity", (1 - hp * 1.4).toFixed(3));
     }
-    ws(emb, "--hr", (y * .06).toFixed(2) + "deg"); ws(emb, "--hy", (mx * 24).toFixed(2) + "deg"); ws(emb, "--hx", (-my * 18).toFixed(2) + "deg");
+    ws(emb, "--hr", (y < vh * 1.3 ? y * .06 : 0).toFixed(2) + "deg"); ws(emb, "--hy", (mx * 24).toFixed(2) + "deg"); ws(emb, "--hx", (-my * 18).toFixed(2) + "deg");
     // секции наезжают
     for (const c of curtains) {
       const r = c.getBoundingClientRect(); const e = clamp((vh - r.top) / (vh * .7), 0, 1);
@@ -3778,6 +3798,8 @@ function scrollFx(){
     if (pin && innerWidth > 900) {
       const r = pin.getBoundingClientRect(), total = pin.offsetHeight * f - vh;
       ppS = lerp(ppS, clamp(-r.top / Math.max(1, total), 0, 1), 1 - Math.pow(.82, k)); const pp = ppS;
+      if (Math.abs(pp - ppL) > 1e-5) { ppL = pp; ppT = now; }
+      track.classList.toggle("mv", now - ppT < 160);
       const dist = track.scrollWidth - innerWidth / f + 40;
       track.style.transform = `translateX(${(-pp * dist).toFixed(1)}px)`;
       ws(pinBar, "--pp", pp.toFixed(3));
@@ -3787,7 +3809,7 @@ function scrollFx(){
         ws(c, "--pr", (mid * -6).toFixed(2) + "deg"); ws(c, "--py", (Math.abs(mid) * 60).toFixed(1) + "px");
         ws(c._n || (c._n = c.querySelector(".bigN")), "--nx", (mid * 120).toFixed(1) + "px");
         if (mid < .35 && !pinDone.has(i)) { pinDone.add(i); const b = c.querySelector(".bar i"); if (b) b.style.setProperty("--fill", 1); }
-        if (mid < .42) c.classList.add("in");   // описание отдела проявляется по словам, когда карточка выехала на экран
+        if (mid < .42 && !c._in) { c._in = true; c.classList.add("in"); }   // описание отдела проявляется по словам, когда карточка выехала на экран
       });
     }
     // эффект «переключения экрана», когда середину экрана пересекает новая секция
@@ -3860,6 +3882,15 @@ smooth(); bg3d(); account(); shop(); assault(); newYear(); cursor(); bands(); na
   };
   sw.checked = !!window.RDX_LITE;
   sw.addEventListener("change", () => set(sw.checked, true, sw.checked ? "lite.on" : "lite.off"));
+})();
+/* открыта страница во весь экран (вход, аккаунт, магазин, Штурм) — главная под ней стоит */
+(function under(){
+  const pages = $$(".axp");
+  const look = () => {
+    const on = pages.some(p => !p.hidden && p.classList.contains("show") && getComputedStyle(p).opacity === "1");
+    if (on !== !!window.RDX_OVER) { window.RDX_OVER = on; document.documentElement.classList.toggle("over", on); }
+  };
+  pages.forEach(p => { p.addEventListener("transitionend", e => { if (e.target === p) look(); }); new MutationObserver(look).observe(p, { attributes: true, attributeFilter: ["class", "hidden"] }); });
 })();
 (function pauseOff(){
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("zz", !e.isIntersecting)), { rootMargin: "300px 0px" });
