@@ -365,7 +365,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area
 
 /* тост */
 .toast{position:fixed;left:50%;bottom:28px;z-index:80;visibility:hidden;transform:translate(-50%,calc(100% + 60px));background:var(--ink);color:#141414;padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .5s var(--spring)}
-.toast.show{visibility:visible;transform:translate(-50%,0)}
+.toast.show{visibility:visible;z-index:87;transform:translate(-50%,0)}
 
 /* ===== ещё больше движения ===== */
 html.lenis,html.lenis body{height:auto}
@@ -1810,6 +1810,29 @@ const TR = {
   "5 неверных кодов подряд — вход сброшен": ["5 wrong codes in a row — login reset", "5 неправильних кодів поспіль — вхід скинуто"], "Google Authenticator подключён": ["Google Authenticator connected", "Google Authenticator підключено"],
   "Google Authenticator включён": ["Google Authenticator turned on", "Google Authenticator увімкнено"], "Google Authenticator выключен": ["Google Authenticator turned off", "Google Authenticator вимкнено"], "Почта отвязана": ["Email unlinked", "Пошту відв'язано"],
   "Все другие входы сброшены с сайта": ["All other logins were reset from the site", "Усі інші входи скинуто із сайту"], "Вход сброшен с сайта": ["Login reset from the site", "Вхід скинуто із сайту"], "не выбран": ["not chosen", "не обрано"],
+  "Аккаунт заморожен на проверку": ["Account frozen for review", "Акаунт заморожено на перевірку"], "Аккаунт разморожен": ["Account unfrozen", "Акаунт розморожено"], "Бан снят: покупка в магазине RDX": ["Ban lifted: bought in the RDX shop", "Бан знято: покупка в магазині RDX"],
+  // полюса: проверка документов
+  "Бойцам твоего звания и выше": ["To members of your rank and above", "Бійцям твого звання і вище"], "Этого бойца проверить нельзя по правилам полюсов.": ["The pole rules don't let you check this member.", "Цього бійця не можна перевірити за правилами полюсів."],
+  "Попроси у бойца код удостоверения и код лицензии. Северный полюс: можно проверить бойца своего звания и ниже. Южный: бойца на 2 звания ниже тебя. Бойца другого полюса — только паспорт. Боец получит уведомление о проверке.": ["Ask the member for their ID code and licence code. Northern pole: you can check members of your rank and below. Southern: members 2 ranks below you. Members of the other pole — passport only. The member will be notified about the check.", "Попроси в бійця код посвідчення і код ліцензії. Північний полюс: можна перевірити бійця свого звання і нижче. Південний: бійця на 2 звання нижче за тебе. Бійця іншого полюса — лише паспорт. Боєць отримає сповіщення про перевірку."],
+  "Боец другого полюса — остальное по паспорту не показывается.": ["A member of the other pole — a passport doesn't show the rest.", "Боєць іншого полюса — решта за паспортом не показується."],
+  "Свои документы проверять нельзя.": ["You can't check your own documents.", "Свої документи перевіряти не можна."], "Этот человек не в составе RDX.": ["This person isn't in RDX.", "Ця людина не в складі RDX."], "Аккаунт проверяющего заморожен.": ["The checker's account is frozen.", "Акаунт того, хто перевіряє, заморожено."],
+  "Проверять документы могут только бойцы RDX.": ["Only RDX members can check documents.", "Перевіряти документи можуть лише бійці RDX."], "Паспорт бойца своего полюса проверяют только модераторы.": ["Only moderators check passports within one pole.", "Паспорт бійця свого полюса перевіряють лише модератори."],
+  "Паспорт старшего по званию проверить нельзя.": ["You can't check the passport of someone who outranks you.", "Паспорт старшого за званням перевірити не можна."], "Документы старшего по званию проверить нельзя.": ["You can't check the documents of someone who outranks you.", "Документи старшого за званням перевірити не можна."],
+  "Проверить можно только бойца твоего звания или ниже.": ["You can only check members of your rank or below.", "Перевірити можна лише бійця твого звання або нижче."], "В Южном документы проверяет только тот, кто на 2 звания выше.": ["In the Southern pole only someone 2 ranks higher can check documents.", "У Південному документи перевіряє лише той, хто на 2 звання вищий."],
+  // ответы панели модератора
+  "Заморозить аккаунт? Боты RDX будут отвечать, что аккаунт на проверке.": ["Freeze the account? RDX bots will answer that it is under review.", "Заморозити акаунт? Боти RDX відповідатимуть, що акаунт на перевірці."], "Разморозить аккаунт?": ["Unfreeze the account?", "Розморозити акаунт?"],
+  "Отправлено.": ["Sent.", "Надіслано."], "✅ Ответ отправлен.": ["✅ Reply sent.", "✅ Відповідь надіслано."], "Пустой ответ.": ["The reply is empty.", "Порожня відповідь."], "Пустое сообщение.": ["The message is empty.", "Порожнє повідомлення."], "Заявка не найдена.": ["Application not found.", "Заявку не знайдено."],
+  "Сначала начни допрос.": ["Start the interrogation first.", "Спершу почни допит."], "Допрос уже завершён.": ["The interrogation is already over.", "Допит уже завершено."], "Допрос — только по открытым заявкам в сквад.": ["Interrogation is only for open squad applications.", "Допит — лише за відкритими заявками в сквад."],
+  "Человек ещё не открыл бота.": ["They haven't opened the bot yet.", "Людина ще не відкрила бота."], "⏳ Человек ещё не открыл бота — отправлю, когда он нажмёт «Старт».": ["⏳ They haven't opened the bot yet — it will be sent once they press Start.", "⏳ Людина ще не відкрила бота — надішлю, коли вона натисне «Старт»."], "⏳ Человек ещё не открыл бота — допрос начнётся, когда он нажмёт «Старт».": ["⏳ They haven't opened the bot yet — the interrogation starts once they press Start.", "⏳ Людина ще не відкрила бота — допит почнеться, коли вона натисне «Старт»."],
+  "Принимать в RDX может только создатель. Модераторы проводят допрос, отвечают и могут отклонить заявку.": ["Only the creator accepts into RDX. Moderators interrogate, reply and can reject an application.", "Приймати в RDX може лише творець. Модератори проводять допит, відповідають і можуть відхилити заявку."],
+  "Можно выбрать только игры из списка.": ["Only games from the list can be chosen.", "Можна обрати лише ігри зі списку."], "Игры создателя и модераторов меняет только создатель.": ["Only the creator changes games of the creator and moderators.", "Ігри творця і модераторів змінює лише творець."], "Такого бана нет.": ["There is no such ban.", "Такого бану немає."],
+  "Этого бойца уже нет в составе.": ["This member is no longer in the squad.", "Цього бійця вже немає в складі."], "👑 Создателя убрать нельзя.": ["👑 The creator can't be removed.", "👑 Творця прибрати не можна."], "Себя убрать нельзя — подай заявление на выход через меню бота RDX.": ["You can't remove yourself — ask to leave in the RDX bot menu.", "Себе прибрати не можна — подай заяву на вихід через меню бота RDX."], "Модератора может убрать только создатель.": ["Only the creator can remove a moderator.", "Модератора може прибрати лише творець."],
+  "У бойца не привязан Telegram — варн выдать нельзя.": ["This member has no Telegram linked — a warn can't be given.", "У бійця не прив'язаний Telegram — варн видати не можна."], "👑 Создателю варн не выдать.": ["👑 The creator can't be warned.", "👑 Творцю варн не видати."], "Себе варн выдать нельзя.": ["You can't warn yourself.", "Собі варн видати не можна."], "Модератору варн выдаёт только создатель.": ["Only the creator warns a moderator.", "Модератору варн видає лише творець."],
+  "👑 Создателя заморозить нельзя.": ["👑 The creator can't be frozen.", "👑 Творця заморозити не можна."], "Себя заморозить нельзя.": ["You can't freeze yourself.", "Себе заморозити не можна."], "Модератора замораживает только создатель.": ["Only the creator freezes a moderator.", "Модератора заморожує лише творець."], "У бойца нет привязанного Telegram.": ["This member has no Telegram linked.", "У бійця немає прив'язаного Telegram."],
+  "Не дошло — открой бота RDX и нажми «Старт», потом попробуй снова.": ["Not delivered — open the RDX bot, press Start and try again.", "Не дійшло — відкрий бота RDX і натисни «Старт», потім спробуй знову."], "Не получилось загрузить документ — попробуй через минуту.": ["Couldn't load the document — try in a minute.", "Не вдалося завантажити документ — спробуй за хвилину."], "Не получилось записать — попробуй через минуту.": ["Couldn't save — try in a minute.", "Не вдалося записати — спробуй за хвилину."],
+  "сообщение отправлено": ["message sent", "повідомлення надіслано"], "поздравление отправлено": ["congratulations sent", "привітання надіслано"], "сообщение не дошло (не писал ботам)": ["message not delivered (never wrote to the bots)", "повідомлення не дійшло (не писав ботам)"], "Telegram не привязан": ["no Telegram linked", "Telegram не прив'язаний"],
+  "аккаунт заморожен": ["account frozen", "акаунт заморожено"], "аккаунт разморожен": ["account unfrozen", "акаунт розморожено"], "выгнан из клана": ["kicked from the clan", "вигнаний з клану"], "уволен": ["dismissed", "звільнений"], "забанен": ["banned", "забанений"],
+  "принята": ["accepted", "прийнята"], "бан снят": ["ban lifted", "бан знято"], "прочитано": ["read", "прочитано"], "отклонено": ["rejected", "відхилено"], "принят в состав": ["taken into the squad", "прийнятий до складу"], "отпущен из сквада": ["released from the squad", "відпущений зі скваду"], "выход не одобрен": ["leaving not approved", "вихід не схвалено"],
   // часовые пояса формы
   "UTC+2 / Калининград": ["UTC+2 / Kaliningrad", "UTC+2 / Калінінград"], "UTC+3 / Москва": ["UTC+3 / Moscow", "UTC+3 / Москва"], "Европа": ["Europe", "Європа"], "Другое": ["Other", "Інше"],
 };
@@ -1820,6 +1843,7 @@ const VOC = {
   "Полковник": ["Colonel", "Полковник"], "Генерал": ["General", "Генерал"], "Маршал": ["Marshal", "Маршал"], "Модератор": ["Moderator", "Модератор"], "Админ": ["Admin", "Адмін"], "Создатель": ["Creator", "Творець"],
   "АВИА": ["AVIA", "АВІА"], "ВБ": ["IS", "ВБ"], "МОГ-1": ["MTF-1", "МОГ-1"], "МОГ-2": ["MTF-2", "МОГ-2"], "ГБР-1": ["QRF-1", "ГШР-1"], "ГБР-2": ["QRF-2", "ГШР-2"], "Альфа-1": ["Alpha-1", "Альфа-1"], "Альфа-7": ["Alpha-7", "Альфа-7"], "Омега-7": ["Omega-7", "Омега-7"], "Омега-0": ["Omega-0", "Омега-0"],
   "Экономика": ["Economy", "Економіка"], "Штурм": ["Assault", "Штурм"], "Наука": ["Science", "Наука"],
+  "Северный": ["Northern", "Північний"], "Южный": ["Southern", "Південний"], "Северо-Юг": ["North-South", "Північ-Південь"], "RDX Северный": ["RDX Northern", "RDX Північний"], "RDX Южный": ["RDX Southern", "RDX Південний"], "RDX Северо-Юг": ["RDX North-South", "RDX Північ-Південь"], "звание снято": ["rank removed", "звання знято"],
   "Россия": ["Russia", "Росія"], "Украина": ["Ukraine", "Україна"], "Беларусь": ["Belarus", "Білорусь"], "Казахстан": ["Kazakhstan", "Казахстан"], "Германия": ["Germany", "Німеччина"], "Польша": ["Poland", "Польща"],
   "РПГ": ["RPG", "РПГ"], "Гранатомёт": ["Grenade launcher", "Гранатомет"], "Медик": ["Medic", "Медик"], "Ближний бой": ["Melee", "Ближній бій"], "Револьверы": ["Revolvers", "Револьвери"], "Гранаты": ["Grenades", "Гранати"],
   "Все разделы": ["All sections", "Усі розділи"], "Все классы орудия": ["All weapon classes", "Усі класи зброї"], "Полный класс": ["Full class", "Повний клас"], "Полный тип класса": ["Full class type", "Повний тип класу"], "не выбран": ["not chosen", "не обрано"], "не выбраны": ["none chosen", "не обрано"],
@@ -1845,7 +1869,40 @@ function V(s){
   return s;
 }
 // строки с данными внутри: история, сообщения проверки и т.п.
+const unitFull = (n) => { const k = Object.keys(UNIT_T.ru.u).find((x) => UNIT_T.ru.u[x][0] === n); return k ? [UNIT_T.en, UNIT_T.uk].map((t) => `${t.u[k][0]} (${t.u[k][1]})`) : [n, n]; };
 const TRX = [
+  // полюса, звания в играх, подразделения, магазин
+  [/^сайт · аккаунт RDX(.*)$/, (m) => [`site · RDX account${m[1]}`, `сайт · акаунт RDX${m[1]}`]],
+  [/^Боец (.+) · id (\d+)$/, (m) => [`Member ${m[1]} · id ${m[2]}`, `Боєць ${m[1]} · id ${m[2]}`]],
+  [/^🧭 (\S+) · 🎮 (.+)$/, (m) => { const t = `🧭 ${V(m[1])} · 🎮 ${m[2]}`; return [t, t]; }],
+  [/^Полюс: (\S+)( \(сам\))?$/, (m) => [`Pole: ${V(m[1])}${m[2] ? " (own choice)" : ""}`, `Полюс: ${V(m[1])}${m[2] ? " (сам)" : ""}`]],
+  [/^Animal Company — .+$/, (m) => { const t = m[0].split(" · ").map((g) => g.replace(/ — (.+)$/, (_, x) => " — " + V(x))).join(" · "); return [t, t]; }],
+  [/^(GillaVR|J\.O\.B VR): (.+)$/, (m) => { const t = `${m[1]}: ${V(m[2])}`; return [t, t]; }],
+  [/^Назначен в подразделение: (.+?) \(.+\)$/, (m) => { const u = unitFull(m[1]); return [`Assigned to a unit: ${u[0]}`, `Призначений у підрозділ: ${u[1]}`]; }],
+  [/^Снят с подразделения: (.+)$/, (m) => [`Removed from the unit: ${V(m[1])}`, `Знятий з підрозділу: ${V(m[1])}`]],
+  [/^Заявка на (оформление|переоформление|продление|изменение) документов отклонена( создателем|: .+)$/, (m) => { const w = { "оформление": ["issue", "оформлення"], "переоформление": ["reissue", "переоформлення"], "продление": ["renew", "продовження"], "изменение": ["change", "зміну"] }[m[1]], own = m[2] === " создателем"; return [`Request to ${w[0]} documents rejected${own ? " by the creator" : m[2]}`, `Заявку на ${w[1]} документів відхилено${own ? " творцем" : m[2]}`]; }],
+  [/^Быстрая проверка: (.+) показан id (\d+)$/, (m) => { const d = TR[m[1]] || [m[1], m[1]]; return [`Quick check: ${d[0]} shown to id ${m[2]}`, `Швидка перевірка: ${d[1]} — показано id ${m[2]}`]; }],
+  [/^Магазин: возврат по заказу (\S+) · (.+)$/, (m) => [`Shop: refund for order ${m[1]} · ${m[2]}`, `Магазин: повернення за замовленням ${m[1]} · ${m[2]}`]],
+  [/^Магазин: (?:(получен|оплачен) )?заказ (\S+)( по промокоду)? — (.+?)(?: на (\d+) (?:день|дня|дней))?( для @\w+)?( \(промокод\))?( · .+)?$/, (m) => { const G = { "Разбан RDX": ["RDX unban", "Розбан RDX"], "Пожертвование в сквад": ["Donation to the squad", "Пожертва в сквад"] }[m[4]] || [m[4], m[4]], P = (m[8] || "").replace("по промокоду −100%", lang === "en" ? "promo code −100%" : "за промокодом −100%");
+    return [`Shop: order ${m[2]}${m[1] === "оплачен" ? " paid" : m[1] ? " received" : ""}${m[3] ? " with a promo code" : ""} — ${G[0]}${m[5] ? ` for ${m[5]} ${m[5] === "1" ? "day" : "days"}` : ""}${(m[6] || "").replace(" для", " for")}${m[7] ? " (promo code)" : ""}${P}`, `Магазин: ${m[1] === "оплачен" ? "оплачено " : m[1] ? "отримано " : ""}замовлення ${m[2]}${m[3] ? " за промокодом" : ""} — ${G[1]}${m[5] ? ` на ${m[5]} дн.` : ""}${m[6] || ""}${m[7] || ""}${P}`]; }],
+  [/^Бойцы разных полюсов проверяют друг у друга только паспорт — чтобы убедиться, что человек действительно из (\S+)\.$/, (m) => { const i = ["Северного", "Южного", "Северо-Юга"].indexOf(m[1]); return [`Members of different poles only check each other's passport — to make sure the person really is from the ${["Northern", "Southern", "North-South"][i]} pole.`, `Бійці різних полюсів перевіряють одне в одного лише паспорт — щоб переконатися, що людина справді з ${["Північного", "Південного", "Північ-Півдня"][i]}.`]; }],
+  // ответы панелей
+  [/^(.+) · (сообщение отправлено|поздравление отправлено|сообщение не дошло \(не писал ботам\)|Telegram не привязан)$/, (m) => [`${T(m[1])} · ${TR[m[2]][0]}`, `${T(m[1])} · ${TR[m[2]][1]}`]],
+  [/^#(\d+): (это решение сейчас недоступно|по заявке уже принято решение)\.$/, (m) => m[2][0] === "э" ? [`#${m[1]}: this decision isn't available now.`, `#${m[1]}: це рішення зараз недоступне.`] : [`#${m[1]}: a decision has already been made.`, `#${m[1]}: за заявкою вже ухвалено рішення.`]],
+  [/^(#\d+.*): ([✅❌🎖🚪]+) ([^.·]+?)(?:\. Бойцов теперь: (\d+))?( · человек ещё не открыл бота — сообщу, когда откроет)?$/u, (m) => TR[m[3]] ? [`${m[1]}: ${m[2]} ${TR[m[3]][0]}${m[4] ? `. Members now: ${m[4]}` : ""}${m[5] ? " · they haven't opened the bot yet — they'll be told once they do" : ""}`, `${m[1]}: ${m[2]} ${TR[m[3]][1]}${m[4] ? `. Бійців тепер: ${m[4]}` : ""}${m[5] ? " · людина ще не відкрила бота — повідомлю, коли відкриє" : ""}`] : null],
+  [/^(.+) — (👢|📄|🚫) (.+?)\. Бойцов теперь: (\d+)$/u, (m) => { const w = TR[m[3]] || [m[3], m[3]]; return [`${m[1]} — ${m[2]} ${w[0]}. Members now: ${m[4]}`, `${m[1]} — ${m[2]} ${w[1]}. Бійців тепер: ${m[4]}`]; }],
+  [/^(.+) — (🧊|♨️) (аккаунт (?:за|раз)морожен)\.$/u, (m) => [`${m[1]} — ${m[2]} ${TR[m[3]][0]}.`, `${m[1]} — ${m[2]} ${TR[m[3]][1]}.`]],
+  [/^(.+) — (🧊|🔥|🌐) (RDX \S+)$/u, (m) => { const t = `${m[1]} — ${m[2]} ${V(m[3])}`; return [t, t]; }],
+  [/^(.+) (уже|не) заморожен\.$/, (m) => m[2] === "уже" ? [`${m[1]} is already frozen.`, `${m[1]} уже заморожено.`] : [`${m[1]} isn't frozen.`, `${m[1]} не заморожено.`]],
+  [/^⚠️ (.+): варн (\d\/5) \(сгорит через месяц\)\.$/u, (m) => [`⚠️ ${m[1]}: warn ${m[2]} (expires in a month).`, `⚠️ ${m[1]}: варн ${m[2]} (згорить за місяць).`]],
+  [/^✅ Бан снят: (.+)\. В состав он не возвращается — нужна новая заявка\.$/, (m) => [`✅ Ban lifted: ${m[1]}. They aren't back in the squad — a new application is needed.`, `✅ Бан знято: ${m[1]}. До складу це не повертає — потрібна нова заявка.`]],
+  [/^🎮 Игры (.+): (.+)$/u, (m) => [`🎮 Games of ${m[1]}: ${V(m[2])}`, `🎮 Ігри ${m[1]}: ${V(m[2])}`]],
+  [/^🕵️ Допрос по #(\d+) начат\. .+$/u, (m) => [`🕵️ Interrogation on #${m[1]} started. The answers will come here and to you in the RDX bot.`, `🕵️ Допит за #${m[1]} почато. Відповіді людини прийдуть сюди й тобі в бот RDX.`]],
+  [/^⏹ Допрос по #(\d+) завершён\.$/u, (m) => [`⏹ Interrogation on #${m[1]} ended.`, `⏹ Допит за #${m[1]} завершено.`]],
+  [/^([⬆⬇]️) (.+): (.+) → (.+)$/u, (m) => { const t = `${m[1]} ${m[2]}: ${V(m[3])} → ${V(m[4])}`; return [t, t]; }],
+  [/^🎯 (.+): шанс на повышение — (\d+%)$/u, (m) => [`🎯 ${m[1]}: promotion chance — ${m[2]}`, `🎯 ${m[1]}: шанс на підвищення — ${m[2]}`]],
+  [/^([🗂🔫]) (.+): (раздел|класс орудия) → (.+) · класс: (.+)$/u, (m) => { const d = m[3] === "раздел"; return [`${m[1]} ${m[2]}: ${d ? "section" : "weapon class"} → ${V(m[4])} · class: ${V(m[5])}`, `${m[1]} ${m[2]}: ${d ? "розділ" : "клас зброї"} → ${V(m[4])} · клас: ${V(m[5])}`]; }],
+  [/^(.+) · (GillaVR|J\.O\.B VR): (.+)$/, (m) => { const t = `${m[1]} · ${m[2]}: ${V(m[3])}`; return [t, t]; }],
   [/^Шанс на повышение до «(.+)»$/, (m) => [`Chance of promotion to “${V(m[1])}”`, `Шанс на підвищення до «${V(m[1])}»`]],
   [/^(Повышение|Понижение): (.+?) → (.+?) \((\d+\/\d+)\)(?: — (.+))?$/, (m) => [`${m[1] === "Повышение" ? "Promotion" : "Demotion"}: ${V(m[2])} → ${V(m[3])} (${m[4]})${m[5] ? " — " + m[5] : ""}`, `${m[1] === "Повышение" ? "Підвищення" : "Пониження"}: ${V(m[2])} → ${V(m[3])} (${m[4]})${m[5] ? " — " + m[5] : ""}`]],
   [/^Предупреждение (\d+\/5)(?:: (.+?))? \(сгорит через месяц\)$/, (m) => [`Warning ${m[1]}${m[2] ? ": " + m[2] : ""} (expires in a month)`, `Попередження ${m[1]}${m[2] ? ": " + m[2] : ""} (згорить за місяць)`]],
@@ -1940,7 +1997,7 @@ function applyLang(){
   $$("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
   renderFaq(); renderGallery(); splitAll(); rollLinks(); wordify(); buildClone();
   document.querySelector("#gal")?.dispatchEvent(new Event("scroll"));
-  trTree($("#burger")); ACC.relang?.();
+  trTree($("#burger")); $$(".ax-close").forEach(trEl); ACC.relang?.();
 }
 $("#lang").innerHTML = LANGS.map(l => `<button type="button" data-l="${l}">${l.toUpperCase()}</button>`).join("");
 $("#lang").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lang = b.dataset.l; try { localStorage.setItem("rdx_lang", lang); } catch (er) {} applyLang(); });
@@ -2061,6 +2118,7 @@ function account(){
     e.preventDefault(); $("#mmenu")?.classList.remove("open"); document.body.classList.remove("menu-open");
     if (b.dataset.mode === "account") openAccount(); else openAuth(b.dataset.mode);
   });
+  const forget = () => { try { localStorage.removeItem("rdx_tok"); sessionStorage.removeItem("rdx_tok"); } catch {} st.token = ""; };
   // кнопки в шапке: до входа — Log_In / Sign_In, после — «Аккаунт»
   let slotsOn = false;
   function slots(on){
@@ -2110,9 +2168,12 @@ function account(){
   let accTab = "home";   // открытая вкладка аккаунта (не сбрасывается, когда страница аккаунта перерисовывается после действия)
   async function openAccount(){
     const r = await api({ type: "acc_me", token: st.token });
-    if (!r.ok) { try { localStorage.removeItem("rdx_tok"); sessionStorage.removeItem("rdx_tok"); } catch {} st.token = ""; slots(false); return openAuth("login"); }
+    if (!r.ok) {
+      if (r.error === "session" || r.error === "banned") { forget(); slots(false); return openAuth("login"); }
+      return toast(ax(r.error), 4500);   // нет связи или аккаунт заморожен — вход остаётся
+    }
     const me = r.me, m = me.member;
-    const ICON = { rank_up: "⬆️", rank_down: "⬇️", warn: "⚠️", login: "🔐", security: "🛡", dept: "🗂", unit: "🎯", weapon: "🔫", chance: "🎯", kick: "👢", fire: "📄", docs: "🪪", games: "🎮", apply: "📝", unban: "✅", full: "🏅" };
+    const ICON = { rank_up: "⬆️", rank_down: "⬇️", warn: "⚠️", login: "🔐", security: "🛡", dept: "🗂", unit: "🎯", weapon: "🔫", chance: "🎯", kick: "👢", fire: "📄", docs: "🪪", games: "🎮", apply: "📝", unban: "✅", full: "🏅", pole: "🧭", rank_game: "🎮", freeze: "🧊", shop: "⭐" };
     const TABS = [["home", "👤 Аккаунт"], ...(me.staff ? [["mod", "🛡 Панель модератора"]] : []), ...(me.owner ? [["adm", "👑 Панель админа"]] : []), ...(m || me.check ? [["docs", "🪪 Документы"]] : []), ["sec", "🔐 Безопасность"]];
     if (!TABS.some(([k]) => k === accTab)) accTab = "home";
     $("#accBody").innerHTML = `
@@ -2151,7 +2212,7 @@ function account(){
     if (C.hidden) await openPage(C);
     accPlace?.();   // окно уже видно — подсветку ставим по настоящим размерам кнопок
     requestAnimationFrame(() => C.querySelectorAll(".acc-bar i").forEach((i) => i.style.width = i.style.getPropertyValue("--w")));
-    $("#accOut").onclick = async () => { await api({ type: "acc_logout", token: st.token }); try { localStorage.removeItem("rdx_tok"); sessionStorage.removeItem("rdx_tok"); } catch {} st.token = ""; slots(false); closePage(C); };
+    $("#accOut").onclick = async () => { await api({ type: "acc_logout", token: st.token }); forget(); slots(false); closePage(C); };
     C.querySelectorAll("[data-kill]").forEach((b) => b.onclick = async () => { b.disabled = true; await api({ type: "acc_kill", token: st.token, id: b.dataset.kill === "all" ? "all" : Number(b.dataset.kill) }); openAccount(); });
     if (m) docsPanel(me);
     if (me.check) checkPanel(me.check);
@@ -2173,9 +2234,11 @@ function account(){
       if (k === "2off") { sm(""); codeForm("код из Google Authenticator", async (c) => { const q = await api({ type: "acc_sec_2fa", op: "off", token: st.token, code: c }); q.ok ? openAccount() : sm(ax(q.error)); }); }
     });
   }
+  const noPanel = (box, r) => { if (r.error === "forbidden" || !box.firstElementChild) box.textContent = r.error === "forbidden" ? "Нет доступа" : "Не загрузилось"; };
   async function admin(){
     const box = $("#accAdm"); const r = await api({ type: "acc_admin", token: st.token });
-    if (!r.ok) { box.textContent = "Нет доступа"; return; }
+    if (!r.ok) return noPanel(box, r);
+    const was = [$("#accAdmMsg")?.textContent || "", box.querySelector(".acc-scroll")?.scrollLeft || 0];
     box.innerHTML = `<div class="acc-scroll"><table class="acc-adm"><tr><th>БОЕЦ</th><th>ЗВАНИЕ</th><th>ПОЛЮС</th><th>ИГРЫ</th><th>ШАНС</th><th>РАЗДЕЛ</th><th>ПОДРАЗДЕЛЕНИЕ</th><th>ОРУДИЕ</th><th>ОСОБОЕ</th><th>ВАРНЫ</th><th></th></tr>
       ${r.members.map((x) => `<tr data-id="${x.id}"><td>${H(x.nick || "")}${x.username ? "<br><small style='color:var(--dim)'>@" + H(x.username) + "</small>" : ""}</td>
         <td>${x.owner ? "👑" : `<select data-act="rank">${r.ranks.map((n, i) => `<option value="${i}"${i === x.rank ? " selected" : ""}>${i} · ${H(n)}</option>`).join("")}</select>`}</td>
@@ -2190,7 +2253,8 @@ function account(){
       <datalist id="accW">${r.weapons.map((w) => `<option value="${H(w)}">`).join("")}</datalist></div>
       <p id="accAdmMsg" style="color:var(--or);min-height:1.4em"></p>
       <h3 style="margin-top:18px">Последние входы</h3>${r.logins.map((x) => `<div class="acc-sess"><div>@${H(x.who)} · ${H(x.country || "—")} · <code>${H(x.ip)}</code><small>${H(x.dev || "")} · ${tm(x.created_at)}</small></div></div>`).join("") || '<p style="color:var(--dim)">Пока нет</p>'}`;
-    const doAct = async (id, act, value) => { const m2 = $("#accAdmMsg"); m2.textContent = "…"; const q = await api({ type: "acc_admin_do", token: st.token, member: id, act, value }); m2.textContent = q.text || (q.ok ? "Готово" : "Ошибка"); if (act === "warn" || act === "rank" || act === "dept" || (act === "unit" && !q.ok) || ((act === "pole" || act === "grank") && !q.ok)) setTimeout(admin, 900); };
+    $("#accAdmMsg").textContent = was[0]; box.querySelector(".acc-scroll").scrollLeft = was[1];
+    const doAct = async (id, act, value) => { const m2 = $("#accAdmMsg"); m2.textContent = "…"; const q = await api({ type: "acc_admin_do", token: st.token, member: id, act, value }); m2.textContent = q.text || (q.ok ? "Готово" : "Ошибка"); if (!q.ok || act === "warn" || act === "rank" || act === "dept") setTimeout(admin, 900); };
     box.querySelectorAll("select[data-act]").forEach((sel) => sel.onchange = () => sel.value !== "" && doAct(Number(sel.closest("tr").dataset.id), sel.dataset.act, sel.value));
     box.querySelectorAll("select[data-unit]").forEach((sel) => sel.onchange = () => doAct(Number(sel.closest("tr").dataset.id), "unit", sel.value));
     box.querySelectorAll("select[data-gr]").forEach((sel) => sel.onchange = () => doAct(Number(sel.closest("tr").dataset.id), "grank", sel.dataset.gr + "|" + sel.value));
@@ -2204,7 +2268,7 @@ function account(){
   const KIND_N = { apply: "Заявка в сквад", appeal: "Обжалование бана", help: "Сообщение командирам", leave: "Выход из сквада" };
   const ST_N = { new: "новая", reply: "есть ответ", ok: "одобрена", no: "отклонена", closed: "в составе", left: "отпущен", stay: "оставлен" };
   const DEC_N = { apply: { ok: "✅ Принять", no: "❌ Отклонить", close: "🔒 Закрыть заявку — в состав" }, appeal: { ok: "✅ Снять бан", no: "❌ Оставить бан" }, help: { ok: "✅ Прочитано", no: "❌ Отклонить" }, leave: { left: "✅ Отпустить", stay: "❌ Оставить" } };
-  const F_N = { nick: "Ник", tg: "Telegram", age: "Возраст", tz: "Пояс", platform: "Платформа", exp: "Опыт", weapon: "Любимое оружие", dept: "Отдел", unit: "Подразделение", games: "Игры", reason: "За что бан", text: "Сообщение", from: "От" };
+  const F_N = { nick: "Ник", tg: "Telegram", age: "Возраст", tz: "Пояс", platform: "Платформа", exp: "Опыт", weapon: "Любимое оружие", dept: "Отдел", unit: "Подразделение", games: "Игры", pole: "Полюс", reason: "За что бан", text: "Сообщение", from: "От" };
   const fLabel = (a, k) => k === "why" ? (a.kind === "appeal" ? "Почему снять" : "Почему RDX") : F_N[k];
   const OPEN = (a) => a.can.length > 0 || a.talk;
   const MA = [["warn", "Варн", ""], ["kick", "Кик", "red"], ["ban", "Бан", "red"], ["fire", "Уволить", "red"]];
@@ -2293,7 +2357,7 @@ function account(){
   async function modPanel(){
     const box = $("#accMod"); if (!box) return;
     const r = await api({ type: "acc_mod", token: st.token });
-    if (!r.ok) { box.textContent = "Нет доступа"; return; }
+    if (!r.ok) return noPanel(box, r);
     mp.data = r; drawMod();
   }
   function appBody(a){
@@ -2334,7 +2398,9 @@ function account(){
     } else {
       body = r.bans.map((x) => `<div class="acc-sess"><div>${H(x.nick || "")}${x.username ? " @" + H(x.username) : ""}<small>забанен ${tm(x.at)}</small></div><button type="button" class="acc-btn or" data-unban="${Number(x.id)}">Снять бан</button></div>`).join("") || '<p style="color:var(--dim)">Забаненных нет</p>';
     }
+    const left = box.querySelector(".acc-scroll")?.scrollLeft || 0;
     box.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${tabs}</div><p id="modMsg" style="color:var(--or);min-height:1.2em;margin:0 0 6px"></p>${body}`;
+    if (left && mp.tab === "clan") box.querySelector(".acc-scroll").scrollLeft = left;
     if (mp.tab === "apps" && mp.open) modLog();
   }
   async function modLog(){
@@ -2376,7 +2442,7 @@ function account(){
     if (b.dataset.dec) { if (confirm(b.textContent.trim() + "?")) await modDo("app_" + b.dataset.dec, id, ""); return; }
     const x = b.dataset.x;
     if (x === "log") return modLog();
-    if (x === "reply") { const v = ($("#mReply")?.value || "").trim(); if (v) await modDo("app_reply", id, v); return; }
+    if (x === "reply") { const v = ($("#mReply")?.value || "").trim(); if (v && !(await modDo("app_reply", id, v)).ok && $("#mReply")) $("#mReply").value = v; return; }
     if (x === "tstart") return modDo("talk_start", id, "");
     if (x === "tend") { if (confirm("Завершить допрос?")) await modDo("talk_end", id, ""); return; }
     if (x === "tsend") { const inp = $("#mTalk"), v = (inp?.value || "").trim(); if (!v) return; b.disabled = true; const q = await modDo("talk_send", id, v, false); b.disabled = false; if (q.ok) { inp.value = ""; modLog(); } }
@@ -2396,7 +2462,7 @@ function account(){
     const at = decodeURIComponent((hash.match(/access_token=([^&#]+)/) || [])[1] || "");
     history.replaceState(null, "", location.pathname + location.search);
     (async () => { try { $("#axRem").checked = localStorage.getItem("rdx_rem") === "1"; } catch {} tabs("login"); await openPage(A); const r = await api({ type: "acc_email_link", pending: st.pending, access_token: at }); if (r.ok) next(r); else { step("nick"); err(r.error); } })();
-  } else if (st.token) api({ type: "acc_me", token: st.token }).then((r) => { if (r.ok) slots(true); else { try { localStorage.removeItem("rdx_tok"); sessionStorage.removeItem("rdx_tok"); } catch {} st.token = ""; } });
+  } else if (st.token) api({ type: "acc_me", token: st.token }).then((r) => { if (r.error === "session" || r.error === "banned") forget(); else slots(true); });
 }
 
 /* ===== магазин RDX: привилегии RDX_AI, промокоды, разбан (звёзды Telegram) ===== */
@@ -3622,7 +3688,7 @@ function form(){
     finally { eb.classList.remove("loading"); }
   });
 }
-function toast(msg){ const el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 1800); }
+function toast(msg, ms = 1800){ const el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), ms); }
 
 /* ===== сколько бойцов — берём у бота ===== */
 async function liveStats(){
