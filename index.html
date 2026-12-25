@@ -39,6 +39,7 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:auto;background:var(--bg);overscroll-behavior-y:none;overflow-anchor:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:hidden}
 header.nav,main,footer{zoom:var(--fit)}
+main{overflow-x:clip}
 a{color:inherit}
 img{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -107,12 +108,13 @@ header.nav.hide{transform:translateY(-100%)}
 body.menu .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
 body.menu .burger i:nth-child(2){opacity:0}
 body.menu .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.mmenu{position:fixed;inset:0;z-index:45;background:rgba(17,18,20,.97);display:flex;flex-direction:column;justify-content:center;padding:0 28px;clip-path:circle(0 at calc(100% - 40px) 34px);transition:clip-path .7s var(--ease)}
+.mmenu{position:fixed;inset:0;z-index:45;background:rgba(17,18,20,.97);display:flex;flex-direction:column;padding:0 28px;overflow:hidden auto;overscroll-behavior:contain;clip-path:circle(0 at calc(100% - 40px) 34px);transition:clip-path .7s var(--ease)}
+.mmenu::before,.mmenu::after{content:"";flex:1 0 84px}
 body.menu .mmenu{clip-path:circle(150% at calc(100% - 40px) 34px)}
 .mmenu a{font:900 clamp(30px,9vw,48px)/1.3 var(--display);text-decoration:none;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .5s var(--ease)}
 body.menu .mmenu a{opacity:1;transform:none}
-body.menu .mmenu a:nth-child(2){transition-delay:.06s}body.menu .mmenu a:nth-child(3){transition-delay:.12s}body.menu .mmenu a:nth-child(4){transition-delay:.18s}body.menu .mmenu a:nth-child(5){transition-delay:.24s}
-@media (max-width:900px){.links{display:none}.burger{display:block}.nav .btn-sm{display:none}}
+body.menu .mmenu a:nth-child(2){transition-delay:.06s}body.menu .mmenu a:nth-child(3){transition-delay:.12s}body.menu .mmenu a:nth-child(4){transition-delay:.18s}body.menu .mmenu a:nth-child(5){transition-delay:.24s}body.menu .mmenu a:nth-child(6){transition-delay:.3s}
+@media (max-width:900px){.links{display:none}.burger{margin-left:auto}.nav .btn-sm{display:none}}
 
 /* кнопки */
 .btn{--bx:0px;--by:0px;position:relative;display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;
@@ -391,7 +393,7 @@ html.lenis{scroll-behavior:auto}
 /* анимации того, что сейчас за пределами экрана, стоят на паузе — их всё равно не видно */
 .zz,.zz *{animation-play-state:paused!important}
 .zz .drop-lines{display:none}
-html.over body>:not(.axp):not(#axw):not(.cur):not(.cur-ring):not(#trail):not(.toast):not(.boom):not(#boot):not(svg){visibility:hidden}
+html.over body>:not(.axp):not(#axw):not(.cur):not(.cur-ring):not(#trail):not(.toast):not(.boom):not(#boot):not(#guide):not(svg){visibility:hidden}
 /* ===== оптимизированный режим: меньше объектов и тяжёлых эффектов ===== */
 .lite #bg3d,.lite .grain{display:none}
 .lite header.nav.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(22,23,26,.96)}
@@ -655,7 +657,7 @@ body.shake main{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
 .asl-head{padding-right:min(300px,34%);margin-bottom:34px}
 .asl-head h2{position:relative;width:max-content;max-width:100%;font:900 clamp(44px,10.500vw,124px)/.95 var(--display);letter-spacing:-.04em;text-transform:uppercase;margin:6px 0 16px;color:var(--or)}
 .asl-head h2 span{position:relative}
-html.ny .asl-head h2::before{content:attr(data-t);position:absolute;left:0;top:-.055em;color:#f1f7fd;filter:url(#aslSnow)}
+html.ny .asl-head h2::before{content:attr(data-t);position:absolute;left:0;top:0;z-index:1;color:#fff;filter:url(#aslSnow);pointer-events:none}
 .asl-head p{margin:0;max-width:44ch;color:#b9bec8}
 
 /* лист с планом */
@@ -708,11 +710,12 @@ html.ny .asl-head h2::before{content:attr(data-t);position:absolute;left:0;top:-
 @keyframes aslBlk{50%{opacity:.25}}
 
 /* сугроб и снеговик */
+html.ny .asl-head{margin-bottom:52px}
 .asl-ny{display:none}
 html.ny .asl-ny{display:block}
 .asl-ny{position:absolute;left:-14px;right:-14px;top:0;height:0;z-index:2;pointer-events:none}
-.asl-ny .cap{position:absolute;left:0;top:-22px;width:100%;height:52px;filter:drop-shadow(0 5px 4px rgba(20,30,50,.28))}
-.asl-ny .firs{position:absolute;right:228px;bottom:-9px;width:210px}
+.asl-ny .cap{position:absolute;left:-12px;right:-12px;top:-48px;height:92px;background:url("assets/frost-desk.webp") 0 0/100% 100% no-repeat}
+.asl-ny .firs{position:absolute;right:216px;bottom:-12px;width:236px}
 .asl-ny .firs svg{display:block;overflow:visible}
 .snowman{position:absolute;right:26px;bottom:-16px;width:208px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 .snowman svg{display:block;width:100%;height:auto;overflow:visible}
@@ -899,10 +902,10 @@ html.ny .asl-ny{display:block}
 .asl-u.pre.u-alfa1{transform:rotate(-7deg) translateY(50px)}
 .asl-u.pre.u-omega{transform:scale(.94)}
 .asl-u{transition:opacity .6s,transform .7s var(--ease)}
-html.ny :is(.u-mog1,.u-vb,.u-alfa7,.u-omega7)::after{content:"";position:absolute;left:0;right:0;top:-6px;height:30px;background:var(--ny-cap1) -120px 0 no-repeat;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-html.ny .u-vb::after{background-image:var(--ny-cap3)}
-html.ny .u-alfa7::after{background-image:var(--ny-cap4)}
-html.ny .u-omega7::after{background:var(--ny-cap2) 0 0/1100px 30px no-repeat}
+html.ny :is(.u-mog1,.u-vb,.u-alfa7,.u-omega7)::after{content:"";position:absolute;left:0;right:0;top:-6px;height:34px;background:var(--ny-cap) -120px 0/900px 34px repeat-x;pointer-events:none;z-index:2}
+html.ny .u-vb::after{background-position:-520px 0}
+html.ny .u-alfa7::after{background-position:-330px 0}
+html.ny .u-omega7::after{background-position:-760px 0}
 #asltx .ny-s3d{z-index:0}
 #asltx:not([hidden])~.cur-ring.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:none}
 .lite .asl *,.lite .asl *::before,.lite .asl *::after{animation:none!important}
@@ -913,7 +916,7 @@ html.ny .u-omega7::after{background:var(--ny-cap2) 0 0/1100px 30px no-repeat}
 .unit-inv{margin:10px 0 0!important;max-width:none!important}
 @media (max-width:900px){.asl-u,.u-mog1,.u-mog2,.u-gbr1,.u-gbr2,.u-avia,.u-vb{grid-column:1/-1}.u-omega7{grid-template-columns:1fr;padding:30px 24px}.u-omega7 .set{grid-column:1;grid-row:auto;margin-bottom:26px}.u-omega{grid-template-columns:1fr}.u-omega>svg{max-width:270px;margin:0 0 26px -40px}}
 @media (max-width:760px){
-.asl-head{padding-right:0;margin-bottom:172px}
+.asl-head,html.ny .asl-head{padding-right:0;margin-bottom:176px}
 .asl-head h2{font-size:14vw}
 html:not(.ny) .asl-head{margin-bottom:30px}
 .asl-map{padding:30px 8px 22px;margin:0 -6px;background-position:-34px 0,0 0,0 0}
@@ -921,7 +924,8 @@ html:not(.ny) .asl-head{margin-bottom:30px}
 .asl-plan{grid-template-columns:1fr;padding:0 6px 0 30px;gap:0}
 .asl-ny{left:-12px;right:-12px}
 .snowman{width:136px;right:8px;bottom:-13px}
-.asl-ny .firs{right:148px;width:150px}
+.asl-ny .firs{right:138px;bottom:2px;width:170px}
+.asl-ny .cap{left:-20px;right:-16px;top:-38px;height:73px;background-image:url("assets/frost-desk-m.webp")}
 .asl-list{gap:22px;margin-bottom:54px}
 .asl-u{padding:24px 22px}
 .u-mog1{padding-top:212px}
@@ -1069,10 +1073,9 @@ html:not(.ny) .asl-head{margin-bottom:30px}
 html.lite .shp-art::before,html.lite .shp-art svg,html.lite .shp-art *,html.lite .shp-head h2,html.lite .shp-card::before{animation:none!important}
 @media (prefers-reduced-motion:reduce){.shp-card,.shp-panel,.shp-art::before,.shp-art svg,.shp-art *,.shp-head h2{animation:none!important;opacity:1!important;transform:none!important}.shp-card::before{animation:none!important}}
 /* ===== Новый год: с 1 декабря по 3 января (копия сайта без него — Seals_Manager/site_backups) ===== */
-#nySnow{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
 .ny-s3d{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-html:not(.ny) #nySnow,html:not(.ny) .ny-s3d,html:not(.ny) .ny-lights,html:not(.ny) .ny-greet,html:not(.ny) .ny-eave,html:not(.ny) .ny-drift{display:none}
-html.ny{--ny-eave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2400' height='34'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f1f4f7'/%3E%3Cstop offset='.55' stop-color='%23d9e2eb'/%3E%3Cstop offset='1' stop-color='%23a9b9c9'/%3E%3C/linearGradient%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23dfe9f2' stop-opacity='.95'/%3E%3Cstop offset='.6' stop-color='%23b5cbe0' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%239fbbd6' stop-opacity='.15'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.4' stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M60.6 3.0Q62.4 12.9 64.4 20.2Q66.2 12.1 67.4 3.0ZM68.5 3.0Q69.2 8.0 69.9 11.2Q70.9 7.6 71.5 3.0ZM92.5 3.0Q93.7 8.0 94.8 11.2Q96.4 7.6 97.5 3.0ZM98.2 3.0Q99.2 6.7 100.0 8.8Q102.3 6.4 103.8 3.0ZM176.6 3.0Q177.8 9.6 179.1 14.1Q180.5 9.1 181.4 3.0ZM180.3 3.0Q181.9 7.8 183.7 10.8Q184.9 7.4 185.7 3.0ZM185.8 3.0Q186.8 8.3 187.8 11.8Q189.3 7.9 190.2 3.0ZM279.4 3.0Q281.1 8.4 282.9 12.0Q283.9 8.0 284.6 3.0ZM422.6 3.0Q424.1 8.1 425.7 11.5Q426.8 7.7 427.4 3.0ZM461.1 3.0Q462.4 6.8 463.6 9.2Q465.6 6.6 466.9 3.0ZM644.2 3.0Q645.3 9.6 646.3 14.2Q647.2 9.1 647.8 3.0ZM872.4 3.0Q873.7 7.7 875.0 10.7Q876.6 7.4 877.6 3.0ZM881.9 3.0Q882.6 10.9 883.2 16.6Q884.9 10.3 886.1 3.0ZM889.5 3.0Q891.4 7.0 893.3 9.5Q895.2 6.7 896.5 3.0ZM943.0 3.0Q944.6 8.2 946.3 11.6Q947.9 7.8 949.0 3.0ZM1039.6 3.0Q1040.3 8.4 1041.1 12.1Q1041.9 8.0 1042.4 3.0ZM1083.9 3.0Q1084.6 9.5 1085.2 14.1Q1086.9 9.0 1088.1 3.0ZM1090.4 3.0Q1091.1 7.0 1091.6 9.4Q1092.8 6.7 1093.6 3.0ZM1127.8 3.0Q1128.8 10.0 1129.8 15.0Q1131.3 9.5 1132.2 3.0ZM1187.2 3.0Q1188.4 7.7 1189.5 10.7Q1191.5 7.3 1192.8 3.0ZM1281.2 3.0Q1282.3 12.8 1283.1 20.0Q1285.3 12.0 1286.8 3.0ZM1287.6 3.0Q1288.0 6.6 1288.1 8.7Q1289.5 6.4 1290.4 3.0ZM1321.3 3.0Q1322.4 6.4 1323.5 8.4Q1324.2 6.2 1324.7 3.0ZM1327.7 3.0Q1328.9 7.4 1330.0 10.2Q1331.4 7.1 1332.3 3.0ZM1334.6 3.0Q1335.6 12.8 1336.6 20.0Q1338.3 12.0 1339.4 3.0ZM1339.7 3.0Q1341.1 7.3 1342.4 10.1Q1344.7 7.0 1346.3 3.0ZM1423.9 3.0Q1424.9 7.7 1425.8 10.7Q1427.2 7.4 1428.1 3.0ZM1480.8 3.0Q1481.4 6.3 1481.8 8.2Q1483.9 6.1 1485.2 3.0ZM1484.2 3.0Q1485.2 13.9 1486.2 22.1Q1487.2 13.0 1487.8 3.0ZM1492.5 3.0Q1493.4 9.8 1494.4 14.6Q1495.0 9.3 1495.5 3.0ZM1495.4 3.0Q1496.2 6.5 1497.0 8.6Q1498.0 6.3 1498.6 3.0ZM1695.2 3.0Q1696.3 6.4 1697.5 8.4Q1698.3 6.2 1698.8 3.0ZM1701.8 3.0Q1703.1 9.7 1704.3 14.4Q1706.7 9.2 1708.2 3.0ZM1742.0 3.0Q1742.7 14.2 1743.3 22.5Q1744.9 13.3 1746.0 3.0ZM1768.5 3.0Q1770.1 6.5 1771.7 8.5Q1772.8 6.3 1773.5 3.0ZM1773.1 3.0Q1774.8 8.3 1776.6 11.7Q1778.0 7.9 1778.9 3.0ZM1780.8 3.0Q1781.7 8.3 1782.4 11.8Q1784.1 7.9 1785.2 3.0ZM1837.4 3.0Q1838.7 7.1 1840.0 9.7Q1841.6 6.8 1842.6 3.0ZM1840.3 3.0Q1841.2 9.0 1842.0 13.1Q1844.2 8.6 1845.7 3.0ZM1891.9 3.0Q1893.8 8.6 1895.9 12.4Q1897.2 8.2 1898.1 3.0ZM1902.1 3.0Q1903.0 9.3 1903.8 13.7Q1905.1 8.8 1905.9 3.0ZM1909.1 3.0Q1910.3 16.3 1911.5 26.4Q1913.6 15.2 1914.9 3.0ZM1941.4 3.0Q1942.3 8.5 1943.2 12.2Q1945.2 8.1 1946.6 3.0ZM1946.8 3.0Q1947.7 9.6 1948.4 14.2Q1950.1 9.1 1951.2 3.0ZM1949.7 3.0Q1950.6 13.6 1951.3 21.5Q1953.1 12.7 1954.3 3.0ZM2013.5 3.0Q2014.4 8.8 2015.1 12.8Q2017.1 8.4 2018.5 3.0ZM2070.8 3.0Q2072.1 8.7 2073.6 12.6Q2074.6 8.3 2075.2 3.0ZM2075.4 3.0Q2076.8 6.6 2078.4 8.7Q2079.7 6.3 2080.6 3.0ZM2125.8 3.0Q2126.8 9.0 2127.8 13.2Q2129.3 8.6 2130.2 3.0ZM2202.8 3.0Q2204.1 6.8 2205.6 9.1Q2206.6 6.6 2207.2 3.0ZM2209.0 3.0Q2210.4 7.7 2212.0 10.7Q2212.6 7.3 2213.0 3.0ZM2211.7 3.0Q2213.1 6.4 2214.6 8.4Q2215.6 6.2 2216.3 3.0ZM2288.6 3.0Q2289.9 9.7 2291.1 14.3Q2292.4 9.2 2293.4 3.0ZM2353.9 3.0Q2355.2 16.1 2356.3 26.0Q2358.6 15.0 2360.1 3.0ZM2359.1 3.0Q2359.9 7.1 2360.6 9.6Q2362.0 6.8 2362.9 3.0ZM2368.2 3.0Q2369.5 6.9 2371.0 9.3Q2371.5 6.7 2371.8 3.0ZM2371.5 3.0Q2372.5 7.1 2373.3 9.6Q2375.2 6.8 2376.5 3.0Z' fill='url%28%23i%29'/%3E%3Cpath d='M63.0 5.0L63.9 15.3M178.3 5.0L178.8 11.1M281.2 5.0L282.3 9.6M645.5 5.0L646.0 11.2M883.4 5.0L883.3 12.8M1040.6 5.0L1040.9 9.6M1085.4 5.0L1085.3 11.0M1129.3 5.0L1129.7 11.7M1283.2 5.0L1283.2 15.2M1336.3 5.0L1336.5 15.2M1485.5 5.0L1485.9 16.6M1493.6 5.0L1494.1 11.4M1704.0 5.0L1704.3 11.3M1743.4 5.0L1743.4 17.0M1842.2 5.0L1842.1 10.4M1894.1 5.0L1895.2 9.9M1903.4 5.0L1903.7 10.8M1911.1 5.0L1911.4 19.7M1943.2 5.0L1943.2 9.7M1948.3 5.0L1948.5 11.2M1951.3 5.0L1951.3 16.2M2015.3 5.0L2015.2 10.1M2072.3 5.0L2073.1 10.0M2127.3 5.0L2127.7 10.4M2290.3 5.0L2290.8 11.2M2356.1 5.0L2356.2 19.4' stroke='%23fff' stroke-opacity='.55' stroke-width='.8' fill='none' stroke-linecap='round'/%3E%3Cpath d='M0 0L0 5.0Q10 5.4 19 5.9Q28 1.0 37 2.3Q50 4.6 63 5.4Q81 5.8 99 5.8Q110 4.5 120 3.8Q134 5.6 147 4.6Q159 2.4 171 3.4Q188 3.4 206 2.5Q224 4.6 243 3.6Q252 5.5 261 3.2Q281 7.3 301 5.5Q319 5.6 337 5.6Q352 6.1 366 4.2Q376 6.4 387 5.1Q400 4.8 413 5.6Q424 4.5 436 3.8Q450 5.0 464 2.9Q484 4.5 505 4.1Q524 4.6 544 5.4Q562 7.1 579 5.6Q599 4.5 619 5.6Q630 6.0 641 5.6Q650 4.7 658 3.5Q670 3.1 682 4.3Q694 5.4 706 6.1Q726 3.1 746 3.9Q763 3.3 780 2.6Q790 4.8 801 3.3Q810 3.0 819 2.5Q837 5.1 855 4.6Q874 5.3 894 5.3Q908 4.6 923 2.5Q934 3.5 946 3.1Q956 4.0 965 3.4Q983 4.0 1001 5.2Q1020 4.3 1038 2.6Q1046 6.7 1054 4.5Q1064 3.8 1073 4.6Q1086 4.4 1099 4.0Q1109 3.3 1119 2.3Q1137 2.4 1155 3.5Q1168 5.5 1182 4.3Q1198 4.4 1214 3.7Q1230 3.7 1245 4.1Q1266 6.0 1287 5.5Q1302 1.7 1317 2.9Q1332 5.6 1348 3.3Q1366 3.0 1383 2.3Q1402 5.6 1421 5.3Q1439 3.4 1457 4.9Q1474 2.0 1490 2.8Q1504 6.5 1517 5.2Q1536 3.8 1554 3.1Q1574 2.8 1595 2.6Q1610 5.9 1626 3.9Q1644 1.9 1663 3.2Q1682 5.3 1702 6.1Q1714 5.1 1726 5.0Q1740 2.4 1755 3.3Q1768 3.9 1782 3.2Q1799 3.8 1816 4.3Q1837 4.3 1858 4.8Q1880 2.5 1901 2.3Q1912 5.9 1923 4.1Q1941 6.3 1959 5.5Q1972 5.2 1984 5.6Q1994 4.8 2004 3.8Q2016 2.7 2029 3.0Q2042 4.8 2056 5.6Q2067 6.6 2078 4.6Q2090 5.9 2102 4.9Q2123 5.3 2144 3.3Q2165 1.3 2186 2.6Q2198 5.2 2209 3.2Q2218 1.4 2227 2.3Q2236 6.2 2244 5.2Q2254 3.9 2264 2.3Q2282 5.0 2301 4.5Q2314 5.5 2326 4.5Q2338 4.9 2350 4.3Q2360 6.3 2369 4.8Q2386 5.5 2402 6.0L2400 0Z' fill='%231a2430' fill-opacity='.35' transform='translate%280 1.6%29'/%3E%3Cpath d='M0 0L0 5.0Q10 5.4 19 5.9Q28 1.0 37 2.3Q50 4.6 63 5.4Q81 5.8 99 5.8Q110 4.5 120 3.8Q134 5.6 147 4.6Q159 2.4 171 3.4Q188 3.4 206 2.5Q224 4.6 243 3.6Q252 5.5 261 3.2Q281 7.3 301 5.5Q319 5.6 337 5.6Q352 6.1 366 4.2Q376 6.4 387 5.1Q400 4.8 413 5.6Q424 4.5 436 3.8Q450 5.0 464 2.9Q484 4.5 505 4.1Q524 4.6 544 5.4Q562 7.1 579 5.6Q599 4.5 619 5.6Q630 6.0 641 5.6Q650 4.7 658 3.5Q670 3.1 682 4.3Q694 5.4 706 6.1Q726 3.1 746 3.9Q763 3.3 780 2.6Q790 4.8 801 3.3Q810 3.0 819 2.5Q837 5.1 855 4.6Q874 5.3 894 5.3Q908 4.6 923 2.5Q934 3.5 946 3.1Q956 4.0 965 3.4Q983 4.0 1001 5.2Q1020 4.3 1038 2.6Q1046 6.7 1054 4.5Q1064 3.8 1073 4.6Q1086 4.4 1099 4.0Q1109 3.3 1119 2.3Q1137 2.4 1155 3.5Q1168 5.5 1182 4.3Q1198 4.4 1214 3.7Q1230 3.7 1245 4.1Q1266 6.0 1287 5.5Q1302 1.7 1317 2.9Q1332 5.6 1348 3.3Q1366 3.0 1383 2.3Q1402 5.6 1421 5.3Q1439 3.4 1457 4.9Q1474 2.0 1490 2.8Q1504 6.5 1517 5.2Q1536 3.8 1554 3.1Q1574 2.8 1595 2.6Q1610 5.9 1626 3.9Q1644 1.9 1663 3.2Q1682 5.3 1702 6.1Q1714 5.1 1726 5.0Q1740 2.4 1755 3.3Q1768 3.9 1782 3.2Q1799 3.8 1816 4.3Q1837 4.3 1858 4.8Q1880 2.5 1901 2.3Q1912 5.9 1923 4.1Q1941 6.3 1959 5.5Q1972 5.2 1984 5.6Q1994 4.8 2004 3.8Q2016 2.7 2029 3.0Q2042 4.8 2056 5.6Q2067 6.6 2078 4.6Q2090 5.9 2102 4.9Q2123 5.3 2144 3.3Q2165 1.3 2186 2.6Q2198 5.2 2209 3.2Q2218 1.4 2227 2.3Q2236 6.2 2244 5.2Q2254 3.9 2264 2.3Q2282 5.0 2301 4.5Q2314 5.5 2326 4.5Q2338 4.9 2350 4.3Q2360 6.3 2369 4.8Q2386 5.5 2402 6.0L2400 0Z' fill='url%28%23s%29'/%3E%3Cpath d='M0 .8H2400' stroke='url%28%23h%29' stroke-width='1.2'/%3E%3C/svg%3E");--ny-cap1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='30'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f1f4f7'/%3E%3Cstop offset='.55' stop-color='%23d9e2eb'/%3E%3Cstop offset='1' stop-color='%23a9b9c9'/%3E%3C/linearGradient%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23dfe9f2' stop-opacity='.95'/%3E%3Cstop offset='.6' stop-color='%23b5cbe0' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%239fbbd6' stop-opacity='.15'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.4' stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M143.0 5.0Q144.4 8.5 146.0 10.6Q146.6 8.3 147.0 5.0ZM183.5 5.0Q184.9 9.4 186.0 12.2Q188.7 9.1 190.5 5.0ZM213.3 5.0Q214.7 10.0 216.2 13.2Q217.7 9.6 218.7 5.0ZM413.3 5.0Q414.1 9.6 414.8 12.6Q415.9 9.3 416.7 5.0ZM421.1 5.0Q421.7 13.3 422.1 19.2Q423.8 12.6 424.9 5.0ZM855.5 5.0Q857.4 9.9 859.4 13.1Q861.3 9.5 862.5 5.0Z' fill='url%28%23i%29'/%3E%3Cpath d='M422.4 7.0L422.3 15.2' stroke='%23fff' stroke-opacity='.55' stroke-width='.8' fill='none' stroke-linecap='round'/%3E%3Cpath d='M0 0L0 7.0Q17 10.0 34 7.6Q50 9.6 67 7.9Q82 6.4 97 4.4Q113 5.8 129 5.1Q140 7.0 152 7.9Q168 8.8 183 7.0Q194 6.0 205 5.5Q220 6.4 235 4.5Q246 4.1 257 4.8Q272 7.8 287 7.3Q300 6.9 314 5.0Q334 7.7 355 5.5Q373 6.1 391 7.4Q406 5.8 420 5.0Q434 6.7 449 6.1Q460 5.9 471 4.6Q492 6.9 513 6.7Q526 8.5 539 6.9Q561 6.4 583 5.3Q604 6.6 624 5.7Q638 5.4 653 4.5Q672 7.2 692 6.9Q700 8.7 708 7.7Q719 7.5 730 6.3Q744 9.5 757 7.4Q770 6.3 784 7.0Q792 7.4 800 5.2Q821 5.4 842 4.8Q850 8.2 859 5.9Q871 6.7 883 4.5Q893 4.6 903 5.8L900 0Z' fill='%231a2430' fill-opacity='.35' transform='translate%280 1.6%29'/%3E%3Cpath d='M0 0L0 7.0Q17 10.0 34 7.6Q50 9.6 67 7.9Q82 6.4 97 4.4Q113 5.8 129 5.1Q140 7.0 152 7.9Q168 8.8 183 7.0Q194 6.0 205 5.5Q220 6.4 235 4.5Q246 4.1 257 4.8Q272 7.8 287 7.3Q300 6.9 314 5.0Q334 7.7 355 5.5Q373 6.1 391 7.4Q406 5.8 420 5.0Q434 6.7 449 6.1Q460 5.9 471 4.6Q492 6.9 513 6.7Q526 8.5 539 6.9Q561 6.4 583 5.3Q604 6.6 624 5.7Q638 5.4 653 4.5Q672 7.2 692 6.9Q700 8.7 708 7.7Q719 7.5 730 6.3Q744 9.5 757 7.4Q770 6.3 784 7.0Q792 7.4 800 5.2Q821 5.4 842 4.8Q850 8.2 859 5.9Q871 6.7 883 4.5Q893 4.6 903 5.8L900 0Z' fill='url%28%23s%29'/%3E%3Cpath d='M0 .8H900' stroke='url%28%23h%29' stroke-width='1.2'/%3E%3C/svg%3E");--ny-cap2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='30'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f1f4f7'/%3E%3Cstop offset='.55' stop-color='%23d9e2eb'/%3E%3Cstop offset='1' stop-color='%23a9b9c9'/%3E%3C/linearGradient%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23dfe9f2' stop-opacity='.95'/%3E%3Cstop offset='.6' stop-color='%23b5cbe0' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%239fbbd6' stop-opacity='.15'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.4' stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M192.0 4.0Q193.2 13.6 194.6 20.6Q195.4 12.8 196.0 4.0Z' fill='url%28%23i%29'/%3E%3Cpath d='M193.4 6.0L194.2 15.9' stroke='%23fff' stroke-opacity='.55' stroke-width='.8' fill='none' stroke-linecap='round'/%3E%3Cpath d='M0 0L0 6.0Q10 7.0 20 5.9Q34 5.8 47 3.9Q66 7.6 85 5.8Q96 5.7 106 4.7Q124 5.2 141 4.9Q158 5.6 175 3.4Q191 5.6 207 5.4Q226 6.2 246 5.3Q268 5.8 290 3.9Q310 5.9 331 4.7Q342 5.3 354 5.2Q363 7.8 372 6.4Q391 4.8 410 3.9Q427 7.0 444 5.0Q460 7.5 476 6.5Q495 5.9 514 5.3Q524 7.5 534 5.2Q548 6.3 563 5.7Q582 3.5 600 3.5Q618 5.7 635 3.6Q648 6.9 661 4.7Q672 4.4 683 5.2Q702 4.4 722 5.6Q743 6.6 764 4.8Q784 5.8 805 3.9Q816 3.5 827 3.5Q838 5.2 850 5.7Q864 4.9 879 3.7Q896 7.1 914 5.0L900 0Z' fill='%231a2430' fill-opacity='.35' transform='translate%280 1.6%29'/%3E%3Cpath d='M0 0L0 6.0Q10 7.0 20 5.9Q34 5.8 47 3.9Q66 7.6 85 5.8Q96 5.7 106 4.7Q124 5.2 141 4.9Q158 5.6 175 3.4Q191 5.6 207 5.4Q226 6.2 246 5.3Q268 5.8 290 3.9Q310 5.9 331 4.7Q342 5.3 354 5.2Q363 7.8 372 6.4Q391 4.8 410 3.9Q427 7.0 444 5.0Q460 7.5 476 6.5Q495 5.9 514 5.3Q524 7.5 534 5.2Q548 6.3 563 5.7Q582 3.5 600 3.5Q618 5.7 635 3.6Q648 6.9 661 4.7Q672 4.4 683 5.2Q702 4.4 722 5.6Q743 6.6 764 4.8Q784 5.8 805 3.9Q816 3.5 827 3.5Q838 5.2 850 5.7Q864 4.9 879 3.7Q896 7.1 914 5.0L900 0Z' fill='url%28%23s%29'/%3E%3Cpath d='M0 .8H900' stroke='url%28%23h%29' stroke-width='1.2'/%3E%3C/svg%3E");--ny-cap3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='30'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f1f4f7'/%3E%3Cstop offset='.55' stop-color='%23d9e2eb'/%3E%3Cstop offset='1' stop-color='%23a9b9c9'/%3E%3C/linearGradient%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23dfe9f2' stop-opacity='.95'/%3E%3Cstop offset='.6' stop-color='%23b5cbe0' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%239fbbd6' stop-opacity='.15'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.4' stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M99.3 5.0Q100.3 13.8 101.4 20.2Q102.2 13.1 102.7 5.0ZM243.3 5.0Q244.8 11.8 246.4 16.6Q247.8 11.3 248.7 5.0ZM248.2 5.0Q249.7 11.5 251.3 15.9Q252.8 11.0 253.8 5.0ZM465.9 5.0Q467.7 11.3 469.7 15.6Q471.1 10.8 472.1 5.0ZM470.0 5.0Q471.5 10.8 473.1 14.8Q474.9 10.4 476.0 5.0ZM526.6 5.0Q527.5 14.1 528.4 20.7Q530.2 13.3 531.4 5.0ZM748.5 5.0Q749.6 10.2 750.9 13.7Q751.3 9.9 751.5 5.0ZM755.7 5.0Q757.1 10.9 758.4 14.9Q760.7 10.4 762.3 5.0ZM766.0 5.0Q766.8 11.2 767.5 15.4Q769.0 10.7 770.0 5.0Z' fill='url%28%23i%29'/%3E%3Cpath d='M100.5 7.0L101.0 15.9M245.2 7.0L246.0 13.4M250.2 7.0L250.9 12.9M468.1 7.0L469.1 12.7M472.1 7.0L472.8 12.1M528.3 7.0L528.4 16.3M758.0 7.0L758.3 12.2M767.4 7.0L767.5 12.6' stroke='%23fff' stroke-opacity='.55' stroke-width='.8' fill='none' stroke-linecap='round'/%3E%3Cpath d='M0 0L0 7.0Q19 6.5 38 6.0Q58 9.1 77 7.0Q98 5.4 119 5.1Q128 7.7 137 7.8Q156 6.5 176 4.7Q190 7.1 204 6.0Q217 9.4 230 7.7Q240 5.8 249 6.2Q259 6.2 269 5.1Q290 7.1 311 8.1Q320 7.2 328 5.1Q338 8.5 347 7.0Q364 5.2 382 6.3Q392 7.2 403 7.2Q424 5.7 446 7.1Q466 7.3 485 6.9Q496 8.3 508 7.3Q525 7.3 542 7.3Q560 6.5 577 5.2Q590 4.5 604 5.0Q615 10.0 626 8.0Q644 5.4 661 6.2Q682 6.7 703 5.2Q716 7.6 728 7.8Q748 7.8 768 8.1Q790 6.0 812 7.4Q827 5.7 842 6.3Q861 5.7 880 6.3Q888 5.5 897 6.1Q907 6.9 917 4.7L900 0Z' fill='%231a2430' fill-opacity='.35' transform='translate%280 1.6%29'/%3E%3Cpath d='M0 0L0 7.0Q19 6.5 38 6.0Q58 9.1 77 7.0Q98 5.4 119 5.1Q128 7.7 137 7.8Q156 6.5 176 4.7Q190 7.1 204 6.0Q217 9.4 230 7.7Q240 5.8 249 6.2Q259 6.2 269 5.1Q290 7.1 311 8.1Q320 7.2 328 5.1Q338 8.5 347 7.0Q364 5.2 382 6.3Q392 7.2 403 7.2Q424 5.7 446 7.1Q466 7.3 485 6.9Q496 8.3 508 7.3Q525 7.3 542 7.3Q560 6.5 577 5.2Q590 4.5 604 5.0Q615 10.0 626 8.0Q644 5.4 661 6.2Q682 6.7 703 5.2Q716 7.6 728 7.8Q748 7.8 768 8.1Q790 6.0 812 7.4Q827 5.7 842 6.3Q861 5.7 880 6.3Q888 5.5 897 6.1Q907 6.9 917 4.7L900 0Z' fill='url%28%23s%29'/%3E%3Cpath d='M0 .8H900' stroke='url%28%23h%29' stroke-width='1.2'/%3E%3C/svg%3E");--ny-cap4:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='30'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f1f4f7'/%3E%3Cstop offset='.55' stop-color='%23d9e2eb'/%3E%3Cstop offset='1' stop-color='%23a9b9c9'/%3E%3C/linearGradient%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23dfe9f2' stop-opacity='.95'/%3E%3Cstop offset='.6' stop-color='%23b5cbe0' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%239fbbd6' stop-opacity='.15'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.4' stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M220.2 4.0Q221.4 12.3 222.6 18.3Q224.5 11.7 225.8 4.0ZM381.5 4.0Q382.5 13.9 383.4 21.2Q385.2 13.1 386.5 4.0ZM394.7 4.0Q396.4 8.7 398.1 11.8Q400.0 8.4 401.3 4.0ZM774.0 4.0Q774.7 13.1 775.4 19.7Q777.0 12.3 778.0 4.0Z' fill='url%28%23i%29'/%3E%3Cpath d='M222.1 6.0L222.5 14.3M383.3 6.0L383.4 16.4M775.4 6.0L775.4 15.3' stroke='%23fff' stroke-opacity='.55' stroke-width='.8' fill='none' stroke-linecap='round'/%3E%3Cpath d='M0 0L0 6.0Q8 6.7 16 6.7Q36 5.3 55 6.3Q69 3.6 83 4.5Q102 4.6 121 3.7Q142 2.1 163 3.3Q174 2.7 184 3.6Q194 2.2 204 3.7Q222 7.9 240 6.2Q254 5.2 267 5.8Q288 2.8 310 4.0Q322 5.7 334 4.8Q347 8.3 360 7.0Q370 6.7 381 5.7Q396 4.0 410 3.4Q425 5.9 440 5.3Q452 8.4 464 7.0Q486 5.2 507 5.5Q516 5.1 526 3.4Q546 7.6 567 6.4Q588 5.7 609 3.9Q626 6.8 642 4.9Q651 6.4 660 4.6Q676 4.5 693 4.0Q714 4.1 735 3.6Q754 7.2 774 5.9Q794 7.1 815 6.4Q830 4.3 846 5.7Q858 9.3 869 7.2Q880 5.9 890 6.6Q900 3.7 911 3.4L900 0Z' fill='%231a2430' fill-opacity='.35' transform='translate%280 1.6%29'/%3E%3Cpath d='M0 0L0 6.0Q8 6.7 16 6.7Q36 5.3 55 6.3Q69 3.6 83 4.5Q102 4.6 121 3.7Q142 2.1 163 3.3Q174 2.7 184 3.6Q194 2.2 204 3.7Q222 7.9 240 6.2Q254 5.2 267 5.8Q288 2.8 310 4.0Q322 5.7 334 4.8Q347 8.3 360 7.0Q370 6.7 381 5.7Q396 4.0 410 3.4Q425 5.9 440 5.3Q452 8.4 464 7.0Q486 5.2 507 5.5Q516 5.1 526 3.4Q546 7.6 567 6.4Q588 5.7 609 3.9Q626 6.8 642 4.9Q651 6.4 660 4.6Q676 4.5 693 4.0Q714 4.1 735 3.6Q754 7.2 774 5.9Q794 7.1 815 6.4Q830 4.3 846 5.7Q858 9.3 869 7.2Q880 5.9 890 6.6Q900 3.7 911 3.4L900 0Z' fill='url%28%23s%29'/%3E%3Cpath d='M0 .8H900' stroke='url%28%23h%29' stroke-width='1.2'/%3E%3C/svg%3E");--ny-drift:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23b9c7d5'/%3E%3Cstop offset='1' stop-color='%237f93a7'/%3E%3C/linearGradient%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e9eef3'/%3E%3Cstop offset='.5' stop-color='%23cdd8e2'/%3E%3Cstop offset='1' stop-color='%239eb0c2'/%3E%3C/linearGradient%3E%3Cfilter id='bl' x='-5%25' y='-50%25' width='110%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M0 13.8Q11.6 16.4 23.2 20.2Q26.1 22.4 29.0 23.3Q44.7 9.4 60.3 20.7Q94.9 20.1 129.5 25.1Q137.9 7.3 146.3 24.7Q174.6 17.0 203.0 28.2Q208.7 23.2 214.4 27.2Q237.4 18.9 260.4 20.9Q330.2 21.9 400.0 22.3V60H0Z' fill='url%28%23b%29'/%3E%3Cpath d='M0 27.3Q36.1 35.0 72.3 33.6Q110.6 25.1 149.0 35.4Q184.0 31.0 219.1 36.7Q225.9 28.7 232.6 34.4Q244.1 23.3 255.6 37.6Q291.0 32.1 326.5 36.6Q363.2 27.6 400.0 39.0V60H0Z' fill='%230e141b' fill-opacity='.4' filter='url%28%23bl%29' transform='translate%280 -1%29'/%3E%3Cpath d='M0 27.3Q36.1 35.0 72.3 33.6Q110.6 25.1 149.0 35.4Q184.0 31.0 219.1 36.7Q225.9 28.7 232.6 34.4Q244.1 23.3 255.6 37.6Q291.0 32.1 326.5 36.6Q363.2 27.6 400.0 39.0V60H0Z' fill='url%28%23f%29'/%3E%3Cg fill='%23fff' fill-opacity='.8'%3E%3Ccircle cx='291.8' cy='45.2' r='0.54'/%3E%3Ccircle cx='47.2' cy='47.5' r='0.48'/%3E%3Ccircle cx='60.8' cy='48.8' r='0.26'/%3E%3Ccircle cx='267.3' cy='53.8' r='0.42'/%3E%3Ccircle cx='350.2' cy='45.6' r='0.46'/%3E%3Ccircle cx='237.7' cy='50.4' r='0.39'/%3E%3Ccircle cx='336.0' cy='57.0' r='0.39'/%3E%3Ccircle cx='265.7' cy='41.1' r='0.46'/%3E%3Ccircle cx='258.9' cy='57.9' r='0.50'/%3E%3Ccircle cx='113.8' cy='46.9' r='0.45'/%3E%3Ccircle cx='9.0' cy='48.3' r='0.30'/%3E%3Ccircle cx='46.8' cy='41.1' r='0.48'/%3E%3Ccircle cx='51.7' cy='44.5' r='0.37'/%3E%3Ccircle cx='348.6' cy='41.5' r='0.38'/%3E%3Ccircle cx='219.8' cy='55.9' r='0.50'/%3E%3Ccircle cx='345.6' cy='45.0' r='0.37'/%3E%3Ccircle cx='143.5' cy='55.9' r='0.54'/%3E%3Ccircle cx='60.4' cy='43.2' r='0.32'/%3E%3Ccircle cx='93.3' cy='48.7' r='0.43'/%3E%3Ccircle cx='105.1' cy='40.1' r='0.38'/%3E%3Ccircle cx='147.7' cy='50.2' r='0.54'/%3E%3Ccircle cx='276.2' cy='49.3' r='0.44'/%3E%3Ccircle cx='270.5' cy='41.0' r='0.52'/%3E%3Ccircle cx='312.0' cy='55.7' r='0.49'/%3E%3Ccircle cx='157.0' cy='47.2' r='0.28'/%3E%3Ccircle cx='253.7' cy='41.1' r='0.27'/%3E%3C/g%3E%3C/svg%3E")}
+html:not(.ny) .ny-s3d,html:not(.ny) .ny-lights,html:not(.ny) .ny-greet,html:not(.ny) .ny-eave,html:not(.ny) .ny-drift{display:none}
+html.ny{--ny-cap:url("assets/frost-cap.webp")}
 .ny-greet{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:7px 15px;border-radius:99px;border:1px solid rgba(255,255,255,.13);background:rgba(214,40,57,.14);font:700 13px/1.2 var(--body);letter-spacing:.04em;color:#f3ede4}
 .ny-greet span{color:#bfdcf5}
 
@@ -1084,8 +1087,45 @@ html.ny{--ny-eave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 .ny-lights.off{visibility:hidden}
 header.nav .ny-lights{top:auto;bottom:-38px}
 
-.ny-eave{position:absolute;left:0;right:0;bottom:-32px;height:34px;pointer-events:none;background:var(--ny-eave) 0 0 no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.ny-drift{position:absolute;left:0;right:0;bottom:-2px;height:clamp(34px,6vw,70px);pointer-events:none;background:var(--ny-drift) 0 0/100% 100% no-repeat;z-index:2;filter:drop-shadow(0 -4px 10px rgba(0,0,0,.35))}
+.ny-eave{position:absolute;left:0;right:0;bottom:-44px;height:46px;pointer-events:none;background:url("assets/frost-eave.webp") 0 0/1200px 46px repeat-x}
+.ny-drift{position:absolute;left:0;right:0;bottom:-2px;height:clamp(56px,5.600vw,88px);pointer-events:none;background:url("assets/frost-drift.webp") 0 100%/auto 100% repeat-x;z-index:2}
+
+/* снеговик показывает сайт */
+#guideGo i{display:inline-block;width:.82em;height:1.04em;margin-right:.24em;vertical-align:-.16em}
+#guideGo svg{display:block;width:100%;height:100%;overflow:visible}
+#guide{position:fixed;inset:0;z-index:87;overflow:hidden;pointer-events:none;--w:calc(120px*var(--fit,1))}
+#guide[hidden]{display:none}
+.gd-man{position:absolute;left:0;top:0;width:var(--w);height:calc(var(--w)*1.28);margin:calc(var(--w)*-1.28) 0 0 calc(var(--w)*-.5);will-change:transform;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gd-turn{transition:transform .2s ease-out}
+.gd-turn.l{transform:scaleX(-1)}
+.gd-b{transform-origin:50% 98%}
+#guide .snowman{position:static;width:100%;cursor:inherit}
+.gd-sh{position:absolute;left:0;top:0;width:calc(var(--w)*.86);height:calc(var(--w)*.13);margin:calc(var(--w)*-.085) 0 0 calc(var(--w)*-.43);background:radial-gradient(closest-side,rgba(3,5,9,.62),transparent)}
+.gd-heap{position:absolute;left:0;bottom:0;width:calc(var(--w)*2.1);height:calc(var(--w)*.66);margin-left:calc(var(--w)*-1.05);background:url("assets/frost-heap.webp") 50% 0/100% auto no-repeat;transform:translateY(101%)}
+.gd-pf{position:absolute;left:0;top:0;background:url("assets/frost-dots.webp") 0 0 no-repeat}
+.gd-say{position:absolute;left:0;top:0;width:max-content;max-width:min(14.6em,100vw - 24px);padding:.65em .85em .45em;background:#e9edf1;color:#1b1d21;font:calc(20px*var(--fit,1))/1.24 "Neucha","Onest",cursive;border-radius:26px 30px 24px 32px/28px 24px 32px 26px;box-shadow:0 0 0 1.500px rgba(20,24,30,.55),0 14px 32px rgba(0,0,0,.42);opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .14s,transform .26s var(--spring),visibility 0s .14s}
+.gd-say.on{opacity:1;visibility:visible;transform:none;transition-delay:0s;pointer-events:auto}
+.gd-say.r{transform-origin:0 100%}
+.gd-say.l{transform-origin:100% 100%}
+.gd-say p{margin:0}
+.gd-say .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gd-say .no{opacity:0}
+.gd-say .tl{position:absolute;bottom:-.85em;left:.7em;width:2em;height:1.3em;overflow:visible}
+.gd-say.l .tl{left:auto;right:.7em;transform:scaleX(-1)}
+.gd-btn{display:flex;align-items:center;gap:.1em;margin:.35em -.35em 0}
+.gd-btn button{min-width:2.25em;min-height:2.15em;padding:.28em .6em .4em;border:0;border-radius:.8em;background:none;color:#59606b;font:inherit;font-size:.9em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gd-btn button:hover{color:#1b1d21}
+.gd-btn button:focus-visible{outline:2px solid #1b1d21}
+.gd-btn .nx{margin-left:auto;color:#b8480a}
+.gd-btn svg{display:block;width:1.17em;height:1.17em;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
+.gd-btn .off .w{display:none}
+.gd-btn .x{display:none}
+.gd-btn .off .x{display:inline}
+.talk .hd{animation:gdTalk .3s ease-in-out infinite alternate}
+@keyframes gdTalk{from{transform:rotate(-1.500deg)}to{transform:translateY(1.500px) rotate(2.500deg)}}
+.snowman.away{visibility:hidden}
+@media (min-width:901px){#guide{--w:calc(172px*var(--fit,1))}.gd-say{max-width:16em;font-size:calc(23px*var(--fit,1))}}
+@media (max-height:480px){#guide{--w:86px}.gd-say{font-size:17px;max-width:19em}}
 
 .card,.pcard,.hcard{--tc:255,122,26}
 .card{background:linear-gradient(160deg,rgba(var(--tc),.08),transparent 55%),linear-gradient(180deg,var(--panel),var(--bg2))}
@@ -1125,12 +1165,11 @@ header.nav .ny-lights{top:auto;bottom:-38px}
 .tgi::before{content:"";display:block;width:100%;height:100%;background:linear-gradient(135deg,#a8f2ff,#2aabee 50%,#7d6bff);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10.9' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3Cpath transform='translate(5.2 5.6) scale(.56)' d='M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.2-7.4c.9-.3 1.7.2 1.4 1.3z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10.9' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3Cpath transform='translate(5.2 5.6) scale(.56)' d='M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.2-7.4c.9-.3 1.7.2 1.4 1.3z'/%3E%3C/svg%3E") center/contain no-repeat}
 .hcard .go .tgi{width:16px;height:16px;vertical-align:-3px}
 html.ny .card,html.ny .acc-card,html.ny .shp-card{border-color:rgba(170,215,255,.24)}
-html.ny .card::after,html.ny .acc-card::before,html.ny .shp-card::after,html.ny .shp-panel::before{content:"";position:absolute;top:-1px;left:0;right:0;height:30px;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));background:var(--ny-cap1) var(--cx,0) 0 no-repeat;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+html.ny .card::after,html.ny .acc-card::before,html.ny .shp-card::after,html.ny .shp-panel::before{content:"";position:absolute;top:-1px;left:0;right:0;height:34px;pointer-events:none;z-index:2;background:var(--ny-cap) var(--cx,0) 0/900px 34px repeat-x;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
 html.ny .acc-card,html.ny .shp-panel{position:relative}
-html.ny :is(.card,.acc-card,.shp-card):nth-child(4n+2){--cx:-210px}
-html.ny :is(.card,.acc-card,.shp-card):nth-child(4n+2)::after,html.ny .acc-card:nth-child(4n+2)::before{background-image:var(--ny-cap2)}
-html.ny :is(.card,.acc-card,.shp-card):nth-child(4n+3)::after,html.ny .acc-card:nth-child(4n+3)::before{background-image:var(--ny-cap3);--cx:-90px}
-html.ny :is(.card,.acc-card,.shp-card):nth-child(4n)::after,html.ny .acc-card:nth-child(4n)::before,html.ny .shp-panel::before{background-image:var(--ny-cap4);--cx:-330px}
+html.ny :is(.card,.acc-card,.shp-card):nth-child(4n+2){--cx:-430px}
+html.ny :is(.card,.acc-card,.shp-card):nth-child(4n+3){--cx:-215px}
+html.ny :is(.card,.acc-card,.shp-card):nth-child(4n),html.ny .shp-panel{--cx:-680px}
 html.ny .btn-ghost{border-color:rgba(170,215,255,.4)}
 html.ny #accx,html.ny #authx,html.ny #shopx{background:radial-gradient(circle at 50% 0,rgba(140,200,255,.1),transparent 60%),#101318}
 #shopx .ny-s3d,#accx .ny-s3d,#authx .ny-s3d{z-index:0}
@@ -1242,6 +1281,7 @@ html.lite .ny-s3d{display:none}
   <a href="#apply" data-i18n="nav.apply">Заявка</a>
   <a href="#help" data-i18n="nav.help">Нужна помощь</a>
   <a href="#shop" data-i18n="nav.shop">Магазин</a>
+  <a href="#" id="guideGo"><i></i><span data-i18n="nav.guide">О RDX</span></a>
   <a href="#" class="tg-link or" target="_blank" rel="noopener"><i class="tgi"></i> <span data-i18n="nav.bot">Открыть бота</span></a>
   <span class="acc-slot m"><a href="#" class="acc-open" data-mode="login">Log_In</a><a href="#" class="acc-open" data-mode="signup">Sign_In</a></span>
   <label class="mlite"><span><b data-i18n="lite.t">Оптимизированный режим</b><small data-i18n="lite.d">Меньше эффектов — плавнее на слабых телефонах</small></span><input type="checkbox" id="liteSw" role="switch"><i class="sw"></i></label>
@@ -1614,7 +1654,7 @@ function wflush(){
 /* ===== языки ===== */
 const I18N = {
   ru: {
-    "nav.about":"Кто мы","nav.gallery":"Снимки","nav.apply":"Заявка","nav.help":"Нужна помощь","nav.shop":"Магазин","nav.bot":"Открыть бота","o.1":"РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ","o.2":"ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ","o.3":"РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА","o.4":"ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ","o.5":"НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА","o.6":"НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ","f.tzK":"UTC+2 / Калининград","f.tzM":"UTC+3 / Москва","f.tzE":"Европа","f.tzO":"Другое","lite.t":"Оптимизированный режим","lite.d":"Меньше эффектов — плавнее на слабых телефонах","lite.on":"Включён оптимизированный режим","lite.off":"Оптимизированный режим выключен",
+    "nav.about":"Кто мы","nav.gallery":"Снимки","nav.apply":"Заявка","nav.help":"Нужна помощь","nav.shop":"Магазин","nav.guide":"О RDX","nav.bot":"Открыть бота","o.1":"РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ","o.2":"ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ","o.3":"РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА","o.4":"ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ","o.5":"НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА","o.6":"НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ","f.tzK":"UTC+2 / Калининград","f.tzM":"UTC+3 / Москва","f.tzE":"Европа","f.tzO":"Другое","lite.t":"Оптимизированный режим","lite.d":"Меньше эффектов — плавнее на слабых телефонах","lite.on":"Включён оптимизированный режим","lite.off":"Оптимизированный режим выключен",
     "hero.tag1":"Animal Company","hero.tag2":"Сквад","hero.tag3":"Набор открыт",
     "hero.lead":"<b>Revolvers and Explosives.</b> Мы исследуем каждый уголок Animal Company, проводим регулярные рейды и захватываем позиции других кланов.",
     "hero.apply":"Подать заявку","hero.bot":"Открыть бота","hero.scroll":"Листай",
@@ -1648,7 +1688,7 @@ const I18N = {
     "fin.tag":"Конец досье","fin.sub":"RDX Squad · Animal Company","foot.na":"Фан-сквад. Не связан с разработчиками Animal Company.","toast.copy":"Скопировано"
   },
   en: {
-    "nav.about":"Who we are","nav.gallery":"Shots","nav.apply":"Apply","nav.help":"Need help","nav.shop":"Shop","nav.bot":"Open the bot","o.1":"RAIDS · CAPTURE &nbsp;·&nbsp; RAIDS · CAPTURE &nbsp;·&nbsp; RAIDS · CAPTURE","o.2":"ECONOMY · ASSAULT &nbsp;·&nbsp; ECONOMY · ASSAULT &nbsp;·&nbsp; ECONOMY · ASSAULT","o.3":"REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES","o.4":"CHAIN REACTION &nbsp;·&nbsp; CHAIN REACTION &nbsp;·&nbsp; CHAIN REACTION","o.5":"SCIENCE · ECONOMY &nbsp;·&nbsp; SCIENCE · ECONOMY &nbsp;·&nbsp; SCIENCE · ECONOMY","o.6":"RECRUITING OPEN &nbsp;·&nbsp; RECRUITING OPEN &nbsp;·&nbsp; RECRUITING OPEN","f.tzK":"UTC+2 / Kaliningrad","f.tzM":"UTC+3 / Moscow","f.tzE":"Europe","f.tzO":"Other","lite.t":"Optimized mode","lite.d":"Fewer effects — smoother on weaker phones","lite.on":"Optimized mode is on","lite.off":"Optimized mode is off",
+    "nav.about":"Who we are","nav.gallery":"Shots","nav.apply":"Apply","nav.help":"Need help","nav.shop":"Shop","nav.guide":"About RDX","nav.bot":"Open the bot","o.1":"RAIDS · CAPTURE &nbsp;·&nbsp; RAIDS · CAPTURE &nbsp;·&nbsp; RAIDS · CAPTURE","o.2":"ECONOMY · ASSAULT &nbsp;·&nbsp; ECONOMY · ASSAULT &nbsp;·&nbsp; ECONOMY · ASSAULT","o.3":"REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES","o.4":"CHAIN REACTION &nbsp;·&nbsp; CHAIN REACTION &nbsp;·&nbsp; CHAIN REACTION","o.5":"SCIENCE · ECONOMY &nbsp;·&nbsp; SCIENCE · ECONOMY &nbsp;·&nbsp; SCIENCE · ECONOMY","o.6":"RECRUITING OPEN &nbsp;·&nbsp; RECRUITING OPEN &nbsp;·&nbsp; RECRUITING OPEN","f.tzK":"UTC+2 / Kaliningrad","f.tzM":"UTC+3 / Moscow","f.tzE":"Europe","f.tzO":"Other","lite.t":"Optimized mode","lite.d":"Fewer effects — smoother on weaker phones","lite.on":"Optimized mode is on","lite.off":"Optimized mode is off",
     "hero.tag1":"Animal Company","hero.tag2":"Squad","hero.tag3":"Recruiting",
     "hero.lead":"<b>Revolvers and Explosives.</b> We explore every corner of Animal Company, run regular raids and take over the positions of other clans.",
     "hero.apply":"Apply now","hero.bot":"Open the bot","hero.scroll":"Scroll",
@@ -1681,7 +1721,7 @@ const I18N = {
     "fin.tag":"End of dossier","fin.sub":"RDX Squad · Animal Company","foot.na":"Fan squad. Not affiliated with the Animal Company developers.","toast.copy":"Copied"
   },
   uk: {
-    "nav.about":"Хто ми","nav.gallery":"Знімки","nav.apply":"Заявка","nav.help":"Потрібна допомога","nav.shop":"Магазин","nav.bot":"Відкрити бота","o.1":"РЕЙДИ · ЗАХОПЛЕННЯ &nbsp;·&nbsp; РЕЙДИ · ЗАХОПЛЕННЯ &nbsp;·&nbsp; РЕЙДИ · ЗАХОПЛЕННЯ","o.2":"ЕКОНОМІКА · ШТУРМ &nbsp;·&nbsp; ЕКОНОМІКА · ШТУРМ &nbsp;·&nbsp; ЕКОНОМІКА · ШТУРМ","o.3":"РЕВОЛЬВЕРИ Й ВИБУХІВКА &nbsp;·&nbsp; РЕВОЛЬВЕРИ Й ВИБУХІВКА &nbsp;·&nbsp; РЕВОЛЬВЕРИ Й ВИБУХІВКА","o.4":"ЛАНЦЮГОВА РЕАКЦІЯ &nbsp;·&nbsp; ЛАНЦЮГОВА РЕАКЦІЯ &nbsp;·&nbsp; ЛАНЦЮГОВА РЕАКЦІЯ","o.5":"НАУКА · ЕКОНОМІКА &nbsp;·&nbsp; НАУКА · ЕКОНОМІКА &nbsp;·&nbsp; НАУКА · ЕКОНОМІКА","o.6":"НАБІР ВІДКРИТО &nbsp;·&nbsp; НАБІР ВІДКРИТО &nbsp;·&nbsp; НАБІР ВІДКРИТО","f.tzK":"UTC+2 / Калінінград","f.tzM":"UTC+3 / Москва","f.tzE":"Європа","f.tzO":"Інше","lite.t":"Оптимізований режим","lite.d":"Менше ефектів — плавніше на слабких телефонах","lite.on":"Увімкнено оптимізований режим","lite.off":"Оптимізований режим вимкнено",
+    "nav.about":"Хто ми","nav.gallery":"Знімки","nav.apply":"Заявка","nav.help":"Потрібна допомога","nav.shop":"Магазин","nav.guide":"Про RDX","nav.bot":"Відкрити бота","o.1":"РЕЙДИ · ЗАХОПЛЕННЯ &nbsp;·&nbsp; РЕЙДИ · ЗАХОПЛЕННЯ &nbsp;·&nbsp; РЕЙДИ · ЗАХОПЛЕННЯ","o.2":"ЕКОНОМІКА · ШТУРМ &nbsp;·&nbsp; ЕКОНОМІКА · ШТУРМ &nbsp;·&nbsp; ЕКОНОМІКА · ШТУРМ","o.3":"РЕВОЛЬВЕРИ Й ВИБУХІВКА &nbsp;·&nbsp; РЕВОЛЬВЕРИ Й ВИБУХІВКА &nbsp;·&nbsp; РЕВОЛЬВЕРИ Й ВИБУХІВКА","o.4":"ЛАНЦЮГОВА РЕАКЦІЯ &nbsp;·&nbsp; ЛАНЦЮГОВА РЕАКЦІЯ &nbsp;·&nbsp; ЛАНЦЮГОВА РЕАКЦІЯ","o.5":"НАУКА · ЕКОНОМІКА &nbsp;·&nbsp; НАУКА · ЕКОНОМІКА &nbsp;·&nbsp; НАУКА · ЕКОНОМІКА","o.6":"НАБІР ВІДКРИТО &nbsp;·&nbsp; НАБІР ВІДКРИТО &nbsp;·&nbsp; НАБІР ВІДКРИТО","f.tzK":"UTC+2 / Калінінград","f.tzM":"UTC+3 / Москва","f.tzE":"Європа","f.tzO":"Інше","lite.t":"Оптимізований режим","lite.d":"Менше ефектів — плавніше на слабких телефонах","lite.on":"Увімкнено оптимізований режим","lite.off":"Оптимізований режим вимкнено",
     "hero.tag1":"Animal Company","hero.tag2":"Сквад","hero.tag3":"Набір відкрито",
     "hero.lead":"<b>Revolvers and Explosives.</b> Ми досліджуємо кожен куточок Animal Company, проводимо регулярні рейди та захоплюємо позиції інших кланів.",
     "hero.apply":"Подати заявку","hero.bot":"Відкрити бота","hero.scroll":"Гортай",
@@ -2829,8 +2869,7 @@ function unitMap(t, up){
 const SNOWMAN = `<svg viewBox="0 0 200 256" aria-hidden="true"><g class="body"><g class="al"><image href="assets/snow-al.webp" x="10.0" y="114.6" width="66.4" height="50.7"/></g><g class="ar"><image href="assets/snow-ar.webp" x="123.9" y="72.5" width="68.6" height="61.8"/></g>
   <image href="assets/snow-body.webp" x="39.6" y="98.2" width="120.7" height="157.8"/><g class="tail"><image href="assets/snow-tail.webp" x="109.3" y="113.2" width="26.4" height="62.8"/></g>
   <g class="hd"><image href="assets/snow-head.webp" x="50.7" y="8.6" width="98.6" height="102.8"/><g class="eye"><image href="assets/snow-eyes.webp" x="80.4" y="67.8" width="39.3" height="13.2"/></g></g><image href="assets/snow-scarf.webp" x="60.7" y="100.3" width="79.3" height="25.0"/></g></svg>`;
-const ASL_FIRS = `<svg viewBox="0 0 210 170" aria-hidden="true">${[[44, 168, .92, "#17362a"], [150, 166, .7, "#17362a"], [98, 170, 1.3, "#1f4a37"]].map(([x, y, k, c]) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-5-12h10V2H-5z" fill="#4a3526"/><path d="M0-122c8 16 17 25 27 31l-11 1c8 14 18 22 30 28l-14 2c8 15 17 24 30 31-38 15-86 15-124 0 13-7 22-16 30-31l-14-2c12-6 22-14 30-28l-11-1c10-6 19-15 27-31z" fill="${c}"/><path d="M0-122c8 16 17 25 27 31-9 4-15-4-20 1-6 5-11-5-17 0-5 4-11 2-17-1 10-6 19-15 27-31zM-42-62c12-5 18 5 27 0 8-6 13 5 22 0 11-6 20 4 35 0-4-2-7-5-10-8-12 5-20-3-31 1-10 4-20-3-32 0-3 3-7 5-11 7z" fill="#edf4fa"/></g>`).join("")}<g>${[[82, 78, "#ff5a48"], [112, 92, "#ffd24a"], [94, 116, "#6fb2ff"], [124, 128, "#ff5a48"], [76, 134, "#ffd24a"], [104, 142, "#6fe0a0"]].map(([x, y, c]) => `<circle class="blk" cx="${x}" cy="${y}" r="4.500" fill="${c}"/>`).join("")}</g></svg>`;
-const ASL_CAP = `<svg class="cap" viewBox="0 0 1100 52" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C30 12 88 20 140 18s96-10 152 0 98-6 160-4 100 10 156 2 92-12 150-6 92-6 150-10 118-4 150 8 40 14 42 28c-20 10-30 22-46 14s-22-8-40 0-26 10-44 2-60-10-90-2-34 10-54 0-52-4-74 2-38 8-62-2-66-2-90 4-46 4-70-4-60 2-86 6-52-8-78-4-46 10-74 2-54-6-78 2-46 6-66-2-34 14-52 8S14 50 0 34z" fill="#f3f8fd"/><path d="M8 38c40-10 90-6 140-8s104-6 150 0 110-2 160-2 100 8 150 2 100-8 150-4 100-4 150-6 130 0 180 12" stroke="#c9dbec" stroke-width="3" fill="none" opacity=".7"/></svg>`;
+const ASL_FIRS = `<svg viewBox="0 0 236 196" aria-hidden="true"><image href="assets/frost-firs.webp" width="236" height="196"/>${[[112, 62, 1], [96, 84, 3], [131, 96, 0], [84, 121, 4], [118, 116, 2], [148, 132, 1], [102, 147, 0], [70, 158, 1], [134, 160, 4], [40, 134, 0], [58, 112, 3], [30, 163, 2], [186, 139, 1], [198, 164, 0], [174, 166, 3]].map(([x, y, c], i) => `<g class="blk" style="animation-delay:-${(i * .73 % 2.4).toFixed(2)}s" transform="translate(${x} ${y})"><circle r="9" fill="url(#nyG${c})"/><ellipse rx="2.100" ry="2.800" fill="url(#nyB${c})"/><circle cx="-.6" cy="-.9" r=".6" fill="#fff" opacity=".8"/></g>`).join("")}</svg>`;
 // предметы на карточках
 const UNIT_ART = (() => {
   const wall = `<svg class="art" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="mgH"><stop offset="0" stop-color="#ffb45c" stop-opacity=".75"/><stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/></radialGradient></defs><image href="assets/breach-fire.webp" x="0.0" y="0.0" width="320.0" height="420.0"/><ellipse class="glow" cx="172" cy="236" rx="120" ry="130" fill="url(#mgH)"/><image class="smoke" href="assets/breach-smoke.webp" x="8.0" y="169.9" width="308.9" height="198.9"/><image href="assets/breach-wall.webp" x="0.0" y="0.0" width="320.0" height="420.0"/><g class="fly" style="--x:-34px;--y:-26px"><image transform="rotate(-24 66 112)" href="assets/breach-1.webp" x="47" y="97.7" width="38" height="28.6"/></g><g class="fly" style="--x:30px;--y:-30px"><image transform="rotate(31 214 128)" href="assets/breach-2.webp" x="197" y="114.5" width="34" height="27.0"/></g><g class="fly" style="--x:-30px;--y:34px"><image transform="rotate(16 84 262)" href="assets/breach-3.webp" x="66" y="243.55" width="36" height="36.9"/></g><g class="fly" style="--x:26px;--y:30px"><image transform="rotate(-38 206 280)" href="assets/breach-1.webp" x="191" y="268.7" width="30" height="22.6"/></g><g class="fly" style="--x:4px;--y:-36px"><image transform="rotate(8 150 84)" href="assets/breach-3.webp" x="136" y="69.65" width="28" height="28.7"/></g></svg>`;
@@ -2851,6 +2890,14 @@ const UNIT_ART = (() => {
   const lit = '<span class="lit"></span>';
   return { mog1: () => wall + lit, mog2: () => '<svg class="way" aria-hidden="true"></svg>' + lit, gbr1: () => lamp, gbr2: () => kit + lit, avia: () => scope + lit, vb: () => lit + spy, alfa1: () => `<span class="lit">${rings}</span>`, alfa7: () => `<span class="lit">${tnt}</span>`, omega7: (t) => radio(t) + lit, omega: () => cyl + lit };
 })();
+// снег на буквах: берём верхние кромки, рвём край шумом и светим как объём
+const snowOn = (k) => { const f = (v) => (v * k).toFixed(2); return `<filter id="aslSnow" x="-4%" y="-24%" width="108%" height="142%" color-interpolation-filters="sRGB">
+  <feOffset in="SourceAlpha" dy="${f(10)}" result="d"/><feComposite in="SourceAlpha" in2="d" operator="out"/><feMorphology operator="dilate" radius="${f(1.8)} ${f(1.4)}"/><feOffset dy="${f(-6)}" result="e"/>
+  <feTurbulence type="fractalNoise" baseFrequency="${(.034 / k).toFixed(3)} ${(.05 / k).toFixed(3)}" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="e" in2="n" scale="${f(17)}" xChannelSelector="R" yChannelSelector="G"/>
+  <feGaussianBlur stdDeviation="${f(2.3)}"/><feComponentTransfer result="m"><feFuncA type="linear" slope="6" intercept="-1.700"/></feComponentTransfer>
+  <feGaussianBlur in="m" stdDeviation="${f(3.4)}" result="h"/><feTurbulence type="fractalNoise" baseFrequency="${(.22 / k).toFixed(2)}" numOctaves="3" seed="5" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="ga"/><feComposite in="h" in2="ga" operator="arithmetic" k1=".12" k2=".88" result="hh"/>
+  <feDiffuseLighting in="hh" surfaceScale="${f(8)}" diffuseConstant=".900" lighting-color="#c9d6e8" result="l"><feDistantLight azimuth="236" elevation="52"/></feDiffuseLighting><feColorMatrix in="l" values=".62 0 0 0 .235 0 .62 0 0 .265 0 0 .62 0 .31 0 0 0 1 0"/><feComposite in2="m" operator="in" result="s"/>
+  <feGaussianBlur in="m" stdDeviation="${f(2.4)}"/><feOffset dy="${f(3.4)}"/><feColorMatrix values="0 0 0 0 .10 0 0 0 0 .04 0 0 0 0 .02 0 0 0 .55 0"/><feComposite in2="SourceAlpha" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="s"/></feMerge></filter>`; };
 function assault(){
   const P = $("#asltx"), B = $("#asltBody"), F = $("#applyForm");
   const calm = () => window.RDX_LITE || matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -2868,9 +2915,9 @@ function assault(){
   const watch = () => { io?.disconnect(); io = new IntersectionObserver((es) => es.forEach((e) => { e.target.classList.toggle("vis", e.isIntersecting); if (e.isIntersecting) e.target.classList.remove("pre"); }), { root: P, threshold: .12 });
     B.querySelectorAll(".asl-desk,.asl-u").forEach((e) => io.observe(e)); };
   const draw = (first) => { const t = UNIT_T[lang] || UNIT_T.ru, list = (a) => `<div class="asl-list">${a.map((k) => card(t, k)).join("")}</div>`; stop();
-    B.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="aslSnow" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="${innerWidth < 760 ? 5 : 9}"/></filter></svg>
+    B.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${snowOn(innerWidth < 760 ? .55 : 1)}</svg>
       <div class="asl-head"><h2 data-t="${t.h}"><span>${t.h}</span></h2><p>${t.lead}</p></div>
-      <div class="asl-desk"><div class="asl-ny"><div class="firs">${ASL_FIRS}</div><button type="button" class="snowman" aria-label="${t.snow}">${SNOWMAN}<span class="say"></span></button>${ASL_CAP}</div>
+      <div class="asl-desk"><div class="asl-ny"><div class="firs">${ASL_FIRS}</div><button type="button" class="snowman" aria-label="${t.snow}">${SNOWMAN}<span class="say"></span></button><i class="cap"></i></div>
       <div class="asl-map">${unitMap(t, false)}${unitMap(t, true)}<ol class="asl-plan">${t.plan.map(([a, b], i) => `<li><button type="button" data-step="${i}" aria-pressed="false"><b>${i + 1}. ${a}</b><span>${b}</span></button></li>`).join("")}</ol></div></div>
       <h3 class="asl-h3">${t.g[0]}</h3>${list(["mog1", "mog2", "gbr1", "gbr2", "avia", "vb"])}
       <h3 class="asl-h3">${t.g[1]}</h3>${list(["alfa1", "alfa7"])}
@@ -2926,53 +2973,280 @@ function assault(){
   const prev = ACC.relang; ACC.relang = () => { prev?.(); names(); if (!P.hidden) draw(); };
 }
 
+/* ===== «О RDX»: снеговик водит по сайту и рассказывает ===== */
+const GUIDE_T = {
+  ru: { next: "дальше", stop: "хватит", snd: "Голос снеговика", s: {
+    hi: "О, гости! Я Снеговик. Пошли, покажу, кто такие RDX.",
+    rdx: "RDX — это револьверы и взрывчатка. Ходим в рейды в Animal Company и забираем чужие базы.",
+    code: "Правил четыре: не предавать, не деанонить, не брать взяток и не врать.",
+    dirs: "Отделов три. Экономика добывает, Штурм захватывает, Наука строит.",
+    home: "А тут я живу! Это Штурм, у него десять подразделений.",
+    plan: "На листе план захвата. Ткни в человечка и узнаешь, кто он.",
+    gal: "Снимки с вылазок. Их можно тянуть вбок, вот так.",
+    shop: "Магазин: RDX_AI, промокоды, разбан. Платят звёздами, на возврат 48 часов.",
+    help: "Забанили зря или есть вопрос? Тебе сюда, ответят в боте.",
+    form: "А это анкета. Заполни, командиры прочитают и ответят в Telegram.",
+    bye: "Всё, я пошёл, а то растаю. Увидимся в рейде!" } },
+  en: { next: "next", stop: "enough", snd: "Snowman's voice", s: {
+    hi: "Oh, guests! I'm the Snowman. Come on, I'll show you who RDX are.",
+    rdx: "RDX means revolvers and explosives. We raid in Animal Company and take other clans' bases.",
+    code: "Four rules: no betrayal, no doxxing, no bribes and no lies.",
+    dirs: "Three departments. Economy gathers, Assault captures, Science builds.",
+    home: "And this is where I live! It's Assault, it has ten units.",
+    plan: "The sheet is our raid plan. Tap a little man to see who he is.",
+    gal: "Pictures from our raids. You can drag them sideways, like this.",
+    shop: "The shop: RDX_AI, promo codes, unbans. Paid in Stars, 48 hours for a refund.",
+    help: "Banned by mistake or got a question? Come here, the bot will answer.",
+    form: "And this is the form. Fill it in, the commanders will read it and answer in Telegram.",
+    bye: "That's it, I'm off before I melt. See you in a raid!" } },
+  uk: { next: "далі", stop: "досить", snd: "Голос сніговика", s: {
+    hi: "О, гості! Я Сніговик. Ходімо, покажу, хто такі RDX.",
+    rdx: "RDX — це револьвери та вибухівка. Ходимо в рейди в Animal Company й забираємо чужі бази.",
+    code: "Правил чотири: не зраджувати, не деанонити, не брати хабарів і не брехати.",
+    dirs: "Відділів три. Економіка добуває, Штурм захоплює, Наука будує.",
+    home: "А тут я живу! Це Штурм, у нього десять підрозділів.",
+    plan: "На аркуші план захоплення. Тицьни в чоловічка й дізнаєшся, хто він.",
+    gal: "Знімки з вилазок. Їх можна тягнути вбік, ось так.",
+    shop: "Магазин: RDX_AI, промокоди, розбан. Платять зірками, на повернення 48 годин.",
+    help: "Забанили даремно чи є питання? Тобі сюди, відповідять у боті.",
+    form: "А це анкета. Заповни, командири прочитають і дадуть відповідь у Telegram.",
+    bye: "Усе, я пішов, бо розтану. Побачимось у рейді!" } }
+};
+function guide(){
+  const STOP = {}, calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches, vw = () => document.documentElement.clientWidth;
+  let G, man, turn, body, shade, heap, say, run = 0, now = "", skip = null, pin = null, pos = { x: 0, y: 0 }, ac = null, out = null, snow = null, mute = false, ready = null, loop = false, low = 0;
+  try { mute = localStorage.getItem("rdx_guide_mute") === "1"; } catch (e) {}
+  const T = () => GUIDE_T[lang] || GUIDE_T.ru, w = () => man.offsetWidth, h = () => man.offsetHeight;
+  // каждая прогулка со своим номером: остановили — старые ожидания сами сходят с дистанции
+  const nap = (ms, n) => new Promise((ok, no) => setTimeout(function go(){
+    if (n !== run) no(STOP); else if (document.hidden) document.addEventListener("visibilitychange", go, { once: true }); else ok();
+  }, ms));
+
+  /* звук: слов нет, на буквы — короткое «бу», как у персонажей в старых играх */
+  const sound = () => {
+    if (ac) return void ac.resume?.();
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    ac = new A(); out = ac.createGain(); out.gain.value = .85; out.connect(ac.destination);
+    snow = ac.createBuffer(1, ac.sampleRate * .16, ac.sampleRate); const d = snow.getChannelData(0); let g = 0;
+    for (let i = 0; i < d.length; i++) { if (Math.random() < .004) g = .4 + Math.random() * .6; g *= .992; d[i] = (Math.random() * 2 - 1) * g * (1 - i / d.length); }
+  };
+  const VOW = [[640, 1080], [520, 860], [430, 1180], [560, 960]];
+  const blip = () => {
+    if (!ac || mute || document.hidden) return;
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(), f0 = 168 * (1 + (Math.random() - .5) * .16);
+    o.type = "sawtooth"; o.frequency.setValueAtTime(f0 * 1.08, t); o.frequency.exponentialRampToValueAtTime(f0 * .86, t + .07);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(1, t + .006); g.gain.setValueAtTime(1, t + .03); g.gain.exponentialRampToValueAtTime(.001, t + .075);
+    VOW[Math.random() * VOW.length | 0].forEach((f, i) => { const b = ac.createBiquadFilter(), v = ac.createGain(); b.type = "bandpass"; b.frequency.value = f; b.Q.value = 4; v.gain.value = i ? .55 : .9; o.connect(b).connect(v).connect(g); });
+    g.connect(out); o.start(t); o.stop(t + .09);
+  };
+  const crunch = (v = .5) => {
+    if (!ac || mute || document.hidden) return;
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = snow; s.playbackRate.value = .8 + Math.random() * .4; f.type = "lowpass"; f.frequency.value = 2600; g.gain.value = v; s.connect(f).connect(g).connect(out); s.start();
+  };
+
+  const build = async () => {
+    G = document.createElement("div"); G.id = "guide"; G.hidden = true;
+    G.innerHTML = `<i class="gd-sh"></i><div class="gd-man" aria-hidden="true"><div class="gd-turn"><div class="gd-b vis"><div class="snowman">${SNOWMAN}</div></div></div></div><i class="gd-heap"></i>
+      <div class="gd-say"><svg class="tl" viewBox="0 0 40 26" aria-hidden="true"><path d="M36 9C24 11 13 16 2 25 6 17 9 9 10 0h28z" fill="#e9edf1"/></svg><p aria-hidden="true"><span class="yes"></span><span class="no"></span></p><p class="sr" role="status"></p>
+      <div class="gd-btn"><button type="button" class="sn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="w" d="M15.500 9c1.500 1.700 1.500 4.300 0 6M18.300 6.500c3 3.100 3 7.900 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><button type="button" class="st"></button><button type="button" class="nx"></button></div></div>`;
+    document.body.append(G);
+    [man, turn, body, shade, heap, say] = [".gd-man", ".gd-turn", ".gd-b", ".gd-sh", ".gd-heap", ".gd-say"].map((q) => G.querySelector(q));
+    G.querySelector(".snowman").removeAttribute("tabindex");
+    say.querySelector(".nx").onclick = () => skip?.(); man.onclick = () => skip?.();
+    say.querySelector(".st").onclick = () => leave();
+    say.querySelector(".sn").onclick = () => { mute = !mute; try { localStorage.setItem("rdx_guide_mute", mute ? "1" : "0"); } catch (e) {} words(); };
+    const im = [...G.querySelectorAll("image")]; words();
+    await Promise.race([Promise.all([...im.map((i) => new Promise((ok) => { i.onload = i.onerror = ok; })), document.fonts?.load('20px "Neucha"', "Яa")]), new Promise((ok) => setTimeout(ok, 4000))]);
+    G.querySelector(".snowman svg").classList.add("in");
+  };
+  const words = () => { const t = T(), b = say.querySelector(".sn"); say.querySelector(".nx").textContent = t.next; say.querySelector(".st").textContent = t.stop; b.classList.toggle("off", mute); b.setAttribute("aria-label", t.snd); b.setAttribute("aria-pressed", !mute); };
+
+  /* где стоит */
+  const put = (x, y) => { pos = { x, y }; man.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; shade.style.transform = man.style.transform; };
+  // встать на верхнюю кромку вещи, если она в нижней половине экрана, иначе — у нижнего края
+  const spot = (q, side) => {
+    const m = w() * .5 + 6, foot = innerHeight - 5;
+    const el = q && [...document.querySelectorAll(q)].find((e) => { const r = e.getBoundingClientRect(); return r.width > 80 && r.top > innerHeight * .4 && r.top < foot && r.left < vw() - m && r.right > m; });
+    if (!el) return { x: side === "l" ? m : vw() - m, y: foot };
+    const r = el.getBoundingClientRect(), x = clamp(r.left + r.width * (side === "l" ? .2 : .8), m, vw() - m);
+    return { el, x, y: r.top + 6, dx: x - r.left, dy: 6 };
+  };
+  const bubble = () => {
+    const right = pos.x < vw() / 2, bw = say.offsetWidth, bh = say.offsetHeight;
+    say.classList.toggle("r", right); say.classList.toggle("l", !right);
+    const x = clamp(right ? pos.x + w() * .2 : pos.x - w() * .2 - bw, 12, Math.max(12, vw() - bw - 12));
+    const tight = right ? x < pos.x + w() * .14 : x + bw > pos.x - w() * .14, y = pos.y - h() * (tight ? .97 : .66) - bh;   // узкий экран — облачко над шапкой
+    const top = document.querySelector("header.nav.hide") || window.RDX_OVER ? 14 : 78; low = tight ? top + bh + h() * .9 : h() * .7;   // выше low облачко легло бы на лицо
+    say.style.left = x.toFixed(0) + "px"; say.style.top = Math.max(top, y).toFixed(0) + "px";
+  };
+  // пока стоит на карточке, держится за неё: страницу листают — едет вместе с ней
+  const hold = () => {
+    if (G.hidden) { loop = false; return; } requestAnimationFrame(hold);
+    if (!pin || pin.fly) return;
+    const r = pin.el.getBoundingClientRect(), y = r.top + pin.dy, x = r.left + pin.dx;
+    if (!r.width || y < (say.classList.contains("on") ? low : h() * .7) || y > innerHeight + 20 || x < 0 || x > vw()) { pin = null; const s = spot(null, pos.x < vw() / 2 ? "l" : "r"); hop(s.x, s.y, run).then(bubble).catch(() => {}); return; }
+    if (Math.abs(y - pos.y) > .4 || Math.abs(x - pos.x) > .4) { put(x, y); bubble(); }
+  };
+
+  const puff = (x, y, k = 9) => {
+    if (window.RDX_LITE || calm()) return;
+    for (let i = 0; i < k; i++) { const e = document.createElement("i"), s = 5 + Math.random() * w() * .075, a = Math.PI * (1.06 + Math.random() * .88), d = w() * (.2 + Math.random() * .4), c = Math.cos(a) * d; e.className = "gd-pf";
+      e.style.cssText = `width:${s}px;height:${s}px;background-size:${s * 12}px ${s}px;background-position:${-(Math.random() * 12 | 0) * s}px 0`; G.append(e);
+      e.animate([{ transform: `translate(${x + c * .5}px,${y - 5}px)`, opacity: .95, easing: "ease-out" }, { transform: `translate(${x + c * 1.4}px,${y + Math.sin(a) * d}px) rotate(80deg)`, opacity: .9, offset: .45, easing: "ease-in" }, { transform: `translate(${x + c * 2}px,${y + 6}px) rotate(190deg)`, opacity: 0 }], { duration: 480 + Math.random() * 300 }).onfinish = () => e.remove(); }
+  };
+  const look = (d) => turn.classList.toggle("l", d < 0);
+  // прыжок: присел, вытянулся, приземлился с отдачей
+  const hop = async (x, y, n, k = 1) => {
+    const x0 = pos.x, y0 = pos.y, d = Math.hypot(x - x0, y - y0), dir = Math.sign(x - x0);
+    if (calm()) { put(x, y); return nap(60, n); }
+    if (dir) look(dir);
+    const up = clamp(d * .45, h() * .22, innerHeight * .24) * k, c = 110, fly = clamp(330 + d * .85, 380, 820), land = 330, all = c + fly + land, K = [], q = (ms) => ms / all, lean = (dir || (Math.random() < .5 ? 1 : -1)) * Math.min(9, 3 + d * .03);
+    for (let i = 0; i <= 16; i++) { const t = i / 16; K.push({ transform: `translate(${(x0 + (x - x0) * t).toFixed(1)}px,${(y0 + (y - y0) * t - up * 4 * t * (1 - t)).toFixed(1)}px)` }); }
+    if (pin) pin.fly = true;
+    put(x, y); const o = { duration: fly, delay: c, fill: "backwards" };
+    man.animate(K, o); shade.animate([{ transform: `translate(${x0}px,${y0}px)`, opacity: 1 }, { transform: `translate(${(x0 + x) / 2}px,${(y0 + y) / 2}px) scale(.6)`, opacity: .35 }, { transform: `translate(${x}px,${y}px)`, opacity: 1 }], o);
+    body.animate([{ transform: "none" }, { offset: q(c), transform: "scale(1.09,.85)" }, { offset: q(c + fly * .16), transform: `rotate(${lean}deg) scale(.94,1.08)` }, { offset: q(c + fly * .5), transform: `rotate(${lean * .3}deg)` }, { offset: q(c + fly * .9), transform: `rotate(${-lean * .7}deg) scale(.96,1.06)` }, { offset: q(c + fly + 50), transform: "scale(1.13,.8)" }, { offset: q(c + fly + 190), transform: "scale(.97,1.04)" }, { offset: 1, transform: "none" }], { duration: all, easing: "linear" });
+    const part = (s, a, b) => body.querySelector(s).animate([{ transform: "none" }, { offset: q(c), transform: `rotate(${-a * .4}deg)` }, { offset: q(c + fly * .35), transform: `rotate(${a}deg)` }, { offset: q(c + fly), transform: `rotate(${b}deg)` }, { offset: 1, transform: "none" }], { duration: all, easing: "ease-in-out" });
+    part(".al", 34, 12); part(".ar", -30, -10); part(".tail", -26, 16);
+    await nap(c + fly, n); puff(x, y, d > 60 ? 9 : 4); crunch(d > 60 ? .5 : .22); await nap(land * .7, n);
+  };
+  const stand = async (q, side, n) => { const s = spot(q, side); pin = null; const x0 = pos.x, far = s.x - x0, k = clamp(Math.ceil(Math.abs(far) / Math.max(420, w() * 2.6)), 1, 4);
+    for (let i = 1; i < k; i++) await hop(x0 + far * i / k, innerHeight - 5, n);   // далеко — в несколько прыжков
+    const t = spot(q, side); await hop(t.x, t.y, n); pin = t.el ? t : null; look(vw() / 2 - pos.x); };
+
+  /* речь */
+  const speak = async (key, n) => {
+    now = key; const yes = say.querySelector(".yes"), no = say.querySelector(".no"); let i = 0, all = false; yes.textContent = ""; no.textContent = T().s[key]; say.querySelector(".sr").textContent = T().s[key];
+    bubble(); if (pin && pos.y < low - 1) { pin = null; const s = spot(null, pos.x < vw() / 2 ? "l" : "r"); await hop(s.x, s.y, n); bubble(); }   // над шапкой нет места — спрыгнул вниз
+    say.classList.add("on"); skip = () => { all = true; }; body.classList.add("talk");
+    try { while (!all && !calm()) { const s = T().s[key]; if (++i > s.length) break; const c = s[i - 1]; yes.textContent = s.slice(0, i); no.textContent = s.slice(i);
+      if (i % 2 && /[\p{L}\p{N}]/u.test(c)) blip(); await nap(i === s.length ? 0 : /[.!?]/.test(c) ? 230 : /[,:]/.test(c) ? 110 : 33, n); }
+    } finally { body.classList.remove("talk"); }
+    yes.textContent = T().s[key]; no.textContent = "";
+    await Promise.race([nap(850 + T().s[key].length * 17, n), new Promise((ok) => { skip = ok; })]); skip = null;
+    if (n !== run) throw STOP;
+    say.classList.remove("on"); await nap(120, n);
+  };
+
+  /* листает сам; тронули колесо или экран — отпускает */
+  const roll = async (y, n, slow = 1) => {
+    y = clamp(Math.round(y), 0, document.documentElement.scrollHeight - innerHeight); const y0 = scrollY, d = y - y0; if (Math.abs(d) < 6) return;
+    if (calm()) { window.RDX_TELEPORT(y); return nap(300, n); }
+    const ms = clamp(650 + Math.abs(d) * .6, 800, 2600) * slow; let mine = true; const off = (e) => { if (!G.contains(e.target)) mine = false; };
+    addEventListener("wheel", off, { passive: true }); addEventListener("touchstart", off, { passive: true });
+    const skipJump = (async () => { for (let t = 0; t < ms - 500; t += 640) await hop(pos.x, innerHeight - 5, n, .8); })().catch(() => {});
+    await new Promise((ok) => { const t0 = performance.now(); (function f(t){ const p = clamp((t - t0) / ms, 0, 1); if (!mine || n !== run) return ok(); window.scrollTo(0, y0 + d * (p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2)); p < 1 ? requestAnimationFrame(f) : ok(); })(t0); });
+    removeEventListener("wheel", off); removeEventListener("touchstart", off); await skipJump; await nap(160, n);
+  };
+  // верх вещи без сдвига: пока блок не выехал, он стоит ниже своего места
+  const rest = (e) => { let y = e.getBoundingClientRect().top, t; const fit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fit")) || 1;
+    for (let p = e; p && p !== document.body; p = p.parentElement) if ((t = getComputedStyle(p).transform) !== "none") y -= new DOMMatrixReadOnly(t).m42 * fit;
+    return y; };
+  const topOf = (q, at) => { const e = document.querySelector(q); return e ? rest(e) + scrollY - innerHeight * at : scrollY; };
+  const down = async (n) => { if (pin || pos.y < innerHeight - 12) { pin = null; const s = spot(null, pos.x < vw() / 2 ? "l" : "r"); await hop(s.x, s.y, n); } };
+  const page = async (id, n) => { const P = $(id); if (P.hidden) document.querySelector(`a[href="${id === "#shopx" ? "#shop" : "#assault"}"]`).click(); for (let i = 0; i < 60 && (P.hidden || !P.classList.contains("show")); i++) await nap(100, n); await nap(520, n); return P; };
+  const shut = async (P, n) => { if (P.hidden) return; P.querySelector("[data-close]").click(); for (let i = 0; i < 40 && !P.hidden; i++) await nap(80, n); await nap(760, n); };
+
+  /* куча снега: из неё вылез, в неё и уйдёт */
+  const pile = (up, x) => { if (up) heap.style.left = x + "px"; heap.animate([{ transform: "translateY(101%)" }, { transform: "translateY(-4%)", offset: .7 }, { transform: "none" }], { duration: calm() ? 1 : 420, easing: "ease-out", direction: up ? "normal" : "reverse", fill: "forwards" }); };
+  const appear = async (n) => {
+    G.hidden = false; still(); const m = w() * .5 + 6, x = vw() - m - w() * 1.15; put(x, innerHeight + h() * 1.05); look(-1); if (!loop) { loop = true; requestAnimationFrame(hold); }
+    pile(true, x); await nap(360, n); crunch(.4); puff(x, innerHeight - w() * .5, 7);
+    if (!calm()) { man.animate([{ transform: `translate(${x}px,${innerHeight + h()}px)` }, { transform: `translate(${x}px,${innerHeight + h() * .1}px)` }], { duration: 420, easing: "cubic-bezier(.2,.9,.3,1.2)" }); put(x, innerHeight + h() * .1); await nap(560, n); look(1); await nap(330, n); look(-1); await nap(300, n); }
+    puff(x, innerHeight - w() * .4, 12); await hop(vw() - m, innerHeight - 5, n, 1.5); look(-1); pile(false);
+  };
+  const gone = async (n) => {
+    say.classList.remove("on"); pin = null; const x = clamp(pos.x, w() * 1.05, vw() - w() * 1.05);
+    if (!calm()) { pile(true, x); await nap(260, n); await hop(x, innerHeight + h() * .95, n, 1.6); puff(x, innerHeight - w() * .4, 12); pile(false); await nap(430, n); }
+    twin(false); G.hidden = true; now = ""; ac?.suspend?.();
+  };
+  const still = () => { for (const a of [...man.getAnimations(), ...shade.getAnimations(), ...body.getAnimations()]) a.cancel(); say.classList.remove("on"); pin = null; skip = null; };
+  const twin = (on) => document.querySelector(".asl-ny .snowman")?.classList.toggle("away", on);   // на листе Штурма стоит он же — двоих не надо
+  const leave = () => {
+    if (!G || G.hidden || now === "off") return; const n = ++run, r = man.getBoundingClientRect(); now = "off";
+    still(); put(r.left + r.width / 2, r.bottom); gone(n).catch(() => {});   // если в прыжке — уходит с того места, где есть
+  };
+
+  const walk = async (n) => {
+    const at = innerHeight < 620 ? .74 : .62;   // на низком экране встаёт пониже, чтобы облачко влезло
+    await appear(n); await speak("hi", n);
+    await stand(null, "l", n); await speak("rdx", n);
+    await roll(topOf("#about .c-code", at), n); await stand("#about .c-code", "r", n); await speak("code", n); await down(n);
+    const wide = innerWidth > 900, D = $("#dirs").getBoundingClientRect();
+    if (wide) await roll(D.top + scrollY + (D.height - innerHeight) * .22, n, 1.4); else { await roll(topOf(".pcard.d-war", at), n); await stand(".pcard.d-war", "l", n); }
+    await speak("dirs", n); await down(n);
+
+    let P = await page("#asltx", n); P.scrollTop = 0; window.RDX_TELEPORT(topOf("#gallery", 0) - 60); await nap(200, n);
+    const own = P.querySelector(".asl-ny .snowman"); if (own) P.scrollTop = Math.max(0, own.getBoundingClientRect().bottom - innerHeight * .84);
+    const o = own?.getBoundingClientRect(); if (o?.width) { twin(true); await hop(o.left + o.width / 2, o.bottom - o.height * .1, n, 1.2); pin = { el: own, dx: o.width / 2, dy: o.height * .9 }; look(-1); }
+    await speak("home", n); await down(n);
+    P.scrollTo({ top: P.querySelector(".asl-map").getBoundingClientRect().top + P.scrollTop - innerHeight * .1, behavior: calm() ? "auto" : "smooth" }); await stand(null, "l", n); await speak("plan", n);
+    await shut(P, n); twin(false);
+
+    await roll(topOf("#gallery", 0) - 60, n); const g = $("#gal"); setTimeout(() => n === run && g?.scrollBy({ left: Math.min(340, g.clientWidth * .7), behavior: calm() ? "auto" : "smooth" }), 1500); await stand(null, "r", n); await speak("gal", n);
+
+    P = await page("#shopx", n); P.scrollTop = 0; window.RDX_TELEPORT(topOf("#help .hcard", at)); const c = P.querySelector(".shp-card"); if (c) { P.scrollTo({ top: Math.max(0, rest(c) + P.scrollTop - innerHeight * at), behavior: calm() ? "auto" : "smooth" }); await nap(600, n); }
+    await stand("#shopx .shp-card", "l", n); await speak("shop", n); await down(n);
+    P.scrollBy({ top: innerHeight * .7, behavior: calm() ? "auto" : "smooth" }); await stand(null, "r", n); await nap(700, n); await shut(P, n);
+
+    await stand("#help .hcard", "l", n); await speak("help", n); await down(n);
+    await roll(topOf("#applyForm", at), n); await stand("#applyForm", "r", n); await speak("form", n);
+    await down(n); await speak("bye", n); await gone(n);
+  };
+  const start = async () => {
+    sound(); const n = ++run; now = ""; if (G) twin(false);
+    if (scrollY > innerHeight * .2) window.RDX_TELEPORT(0);   // меню ещё закрывает экран
+    await (ready ||= build()); if (n !== run) return; words();
+    try { await nap(380, n); await walk(n); } catch (e) { if (e !== STOP) { console.error(e); leave(); } }
+  };
+
+  $("#guideGo").addEventListener("click", (e) => { e.preventDefault(); start(); });
+  $("#burger").addEventListener("click", () => { const i = $("#guideGo i"); if (!i.firstChild) i.innerHTML = '<svg viewBox="56 2 88 112" aria-hidden="true">' + SNOWMAN.slice(SNOWMAN.indexOf('<g class="hd">'), SNOWMAN.indexOf("</g></g>", SNOWMAN.indexOf('<g class="hd">')) + 8) + "</svg>"; });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") leave(); else if (e.key === "Enter" && document.activeElement === document.body) skip?.(); });
+  // человек сам что-то нажал на сайте — дальше без проводника
+  addEventListener("click", (e) => { if (e.isTrusted && G && !G.hidden && !G.contains(e.target) && e.target.closest?.("a,button,input,select,textarea,label") && !e.target.closest("#lang")) leave(); }, true);
+  // открыли вход или аккаунт — не мешаем
+  for (const el of [$("#authx"), $("#accx")]) new MutationObserver(() => { if (!el.hidden) leave(); }).observe(el, { attributes: true, attributeFilter: ["hidden"] });
+  addEventListener("resize", () => { if (!G || G.hidden || pin) return; const s = spot(null, pos.x < vw() / 2 ? "l" : "r"); if (pos.y <= innerHeight + 60) { put(s.x, s.y); bubble(); } }, { passive: true });
+  const prev = ACC.relang; ACC.relang = () => { prev?.(); if (!G || G.hidden) return; words(); if (body.classList.contains("talk")) return; const s = T().s[now]; if (s) { say.querySelector(".no").textContent = ""; say.querySelector(".yes").textContent = s; bubble(); } };
+}
+
 /* ===== Новый год (1 декабря – 3 января) ===== */
-function nySnow3d(host, on){
-  const cv = document.createElement("canvas"); cv.className = "ny-s3d"; cv.setAttribute("aria-hidden", "true");
-  host.prepend(cv);
-  const x = cv.getContext("2d"), S = 64, sprites = [];
-  for (let v = 0; v < 4; v++) {
-    const c = document.createElement("canvas"); c.width = c.height = S * 2; const g = c.getContext("2d");
-    g.translate(S, S); g.lineCap = "round";
-    const br = v === 0 ? [[.32, .3], [.58, .22]] : v === 1 ? [[.45, .36]] : v === 2 ? [[.25, .2], [.45, .26], [.65, .18]] : [[.55, .3]];
-    const arm = (w) => {
-      for (let a = 0; a < 6; a++) {
-        g.save(); g.rotate(a * Math.PI / 3); g.lineWidth = w;
-        g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -S * 0.84);
-        for (const [p, l] of br) { const y = -S * 0.84 * p, L = S * l; g.moveTo(0, y); g.lineTo(-L * 0.8, y - L); g.moveTo(0, y); g.lineTo(L * 0.8, y - L); }
-        g.stroke(); g.restore();
-      }
-    };
-    g.save(); g.translate(2.5, 3); g.strokeStyle = "rgba(8,12,18,.45)"; arm(4.5); g.restore();
-    g.strokeStyle = "#c9d6e2"; arm(4);
-    g.strokeStyle = "rgba(255,255,255,.85)"; arm(1.4);
-    sprites.push(c);
-  }
-  let W = 0, H = 0, R = 1, fl = [], lastY = scrollY, last = 0;
-  const mk = (any) => { const z = 0.2 + Math.random() * 0.8;
-    return { x: Math.random() * W, y: any ? Math.random() * H : -40 - Math.random() * 60, z, r: 5 + z * z * 17, vy: 0.2 + z * 0.7, sp: sprites[(Math.random() * 4) | 0],
-      a: Math.random() * 6.28, va: (Math.random() - .5) * 0.015, p: Math.random() * 6.28, vp: 0.006 + Math.random() * 0.014, w: Math.random() * 6.28 }; };
-  const size = () => { R = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * R; cv.height = H * R;
-    const N = Math.round(Math.max(12, Math.min(34, W * H / 40000))); while (fl.length < N) fl.push(mk(true)); fl.length = N; fl.sort((a, b) => a.z - b.z); };
-  addEventListener("resize", size, { passive: true }); size();
-  (function tick(t){
+// снегопад: комочки снега в три плана, ветер один на всех, порхает каждый сам
+const SNOW = { list: [], mip: [] };
+function nySnow(host, on, top){
+  const cv = document.createElement("canvas"); cv.className = "ny-s3d"; cv.setAttribute("aria-hidden", "true"); host.prepend(cv);
+  SNOW.list.push({ cv, on, top, x: cv.getContext("2d"), fl: [], W: 0, H: 0, R: 0, y: 0, t: 0 });
+  if (SNOW.list.length > 1) return;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const mk = (o, z) => { const near = z > .87, mid = z > .55, k = near ? (z - .87) / .13 : mid ? (z - .55) / .32 : z / .55;
+    return { z, x: rnd(0, o.W), y: rnd(-10, o.H), n: Math.random() * 12 | 0, r: near ? 2.4 + k * 1.1 : mid ? 1.3 + k : .7 + k * .5, a: near ? .9 : mid ? .55 + k * .25 : .28 + k * .25,
+      vy: near ? 1.15 + k * .6 : mid ? .68 + k * .4 : .34 + k * .3, w: rnd(0, 6.28), vw: rnd(.012, .034), s: rnd(.15, .5), q: rnd(0, 6.28), vq: rnd(-.022, .022) }; };
+  const fit = (o) => { const R = Math.min(2, devicePixelRatio || 1); if (o.W === innerWidth && o.H === innerHeight && o.R === R) return;
+    o.W = innerWidth; o.H = innerHeight; o.R = R; o.cv.width = o.W * R; o.cv.height = o.H * R; o.x.imageSmoothingQuality = "high";
+    const N = Math.round(Math.min(190, 42 + o.W * o.H / 9000)); while (o.fl.length < N) o.fl.push(mk(o, Math.random())); o.fl.length = N; o.fl.sort((a, b) => a.z - b.z); };
+  const img = new Image(); img.src = "assets/frost-dots.webp";
+  img.onload = () => { for (let c = img, s = 64; s >= 8; s /= 2) { const m = document.createElement("canvas"); m.width = s * 12; m.height = s; m.getContext("2d").drawImage(c, 0, 0, s * 12, s); SNOW.mip.push(m); c = m; } requestAnimationFrame(tick); };
+  function tick(t){
     requestAnimationFrame(tick);
-    if (document.hidden || window.RDX_LITE || !on()) { last = 0; return; }
-    const dt = Math.min(48, t - (last || t)) / 16.7, dy = scrollY - lastY; last = t; lastY = scrollY;
-    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height);
-    for (const f of fl) {
-      f.y += f.vy * dt - dy * f.z * 0.2; f.w += 0.01 * dt; f.x += Math.sin(f.w) * 0.25 * f.z * dt;
-      f.a += f.va * dt; f.p += f.vp * dt;
-      if (f.y > H + f.r * 2) Object.assign(f, mk(false), { z: f.z, r: f.r, vy: f.vy });
-      else if (f.y < -f.r * 3 - 80) f.y = H + f.r;
-      const k = f.r / S, cx = Math.abs(Math.cos(f.p)), kx = k * Math.max(.15, cx);
-      const ca = Math.cos(f.a), sa = Math.sin(f.a);
-      x.globalAlpha = 0.18 + f.z * 0.4;
-      x.setTransform(R * ca * kx, R * sa * kx, -R * sa * k, R * ca * k, R * f.x, R * f.y);
-      x.drawImage(f.sp, -S, -S);
+    if (document.hidden || window.RDX_LITE) return;
+    // порывы: ветер то стихает, то тянет сильнее
+    const wind = Math.sin(t * .00023) * .3 + Math.sin(t * .00061 + 1.7) * .16 + Math.max(0, Math.sin(t * .00011 + 4)) ** 5 * .9;
+    for (const o of SNOW.list) {
+      if (!o.on()) { o.t = 0; continue; }
+      fit(o); const y0 = o.top(), dt = Math.min(48, t - (o.t || t)) / 16.7, dy = o.t ? clamp(y0 - o.y, -140, 140) : 0; o.t = t; o.y = y0;
+      const { x, R, W, H } = o; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, o.cv.width, o.cv.height);
+      for (const f of o.fl) {
+        f.w += f.vw * dt; f.q += f.vq * dt; f.y += f.vy * dt - dy * f.z * .2; f.x += (wind * (.35 + f.z) + Math.sin(f.w) * f.s) * dt;
+        if (f.y > H + 9) { f.y = -9; f.x = rnd(0, W); } else if (f.y < -9) f.y = H + 9;
+        if (f.x > W + 9) f.x = -9; else if (f.x < -9) f.x = W + 9;
+        const d = f.r * 2.5 * R, k = d > 32 ? 0 : d > 16 ? 1 : d > 8 ? 2 : 3, m = SNOW.mip[k], c = 64 >> k;
+        x.globalAlpha = f.a;
+        if (f.r > 2.4) { x.setTransform(Math.cos(f.q), Math.sin(f.q), -Math.sin(f.q), Math.cos(f.q), f.x * R, f.y * R); x.drawImage(m, f.n * c, 0, c, c, -d / 2, -d / 2, d, d); x.setTransform(1, 0, 0, 1, 0, 0); }
+        else x.drawImage(m, f.n * c, 0, c, c, f.x * R - d / 2, f.y * R - d / 2, d, d);
+      }
     }
-    x.globalAlpha = 1;
-  })(0);
+  }
 }
 // гирлянда: провод провисает между крючками, лампочки висят неровно и мигают не все
 // лампочки: стекло с бликом и тенью, металлический цоколь, витой провод
@@ -3072,31 +3346,8 @@ function newYear(){
   }
   if (window.RDX_LITE || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const back = document.createElement("div"); back.style.cssText = "position:fixed;inset:0;z-index:0;pointer-events:none"; back.setAttribute("aria-hidden", "true"); document.body.prepend(back);
-  nySnow3d(back, () => [shopx, accx, authx, asltx].every((el) => !el || el.hidden));
-  for (const el of [shopx, accx, authx, asltx]) if (el) nySnow3d(el, () => !el.hidden);
-  const cv = document.createElement("canvas"); cv.id = "nySnow"; cv.setAttribute("aria-hidden", "true"); document.body.append(cv);
-  const x = cv.getContext("2d"); let W = 0, H = 0, R = 1, flakes = [];
-  const dot = document.createElement("canvas"); dot.width = dot.height = 32;
-  { const g = dot.getContext("2d"), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
-    gr.addColorStop(0, "rgba(240,245,250,1)"); gr.addColorStop(.35, "rgba(225,234,243,.75)"); gr.addColorStop(1, "rgba(210,222,235,0)");
-    g.fillStyle = gr; g.fillRect(0, 0, 32, 32); }
-  const size = () => { R = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * R; cv.height = H * R; x.setTransform(R, 0, 0, R, 0, 0);
-    const N = Math.round(Math.min(90, W * H / 16000)); while (flakes.length < N) flakes.push(mk(true)); flakes.length = N; };
-  const mk = (any) => ({ x: Math.random() * W, y: any ? Math.random() * H : -10, r: 0.9 + Math.random() * 2.4, s: 0.3 + Math.random() * 0.8, w: Math.random() * 6.28, a: 0.3 + Math.random() * 0.4 });
-  addEventListener("resize", size, { passive: true }); size();
-  let last = 0;
-  (function tick(t){
-    requestAnimationFrame(tick);
-    if (document.hidden || window.RDX_LITE || window.RDX_OVER) { if (window.RDX_LITE && cv.isConnected) x.clearRect(0, 0, W, H); return; }
-    const dt = Math.min(48, t - (last || t)) / 16.7; last = t;
-    x.clearRect(0, 0, W, H);
-    for (const f of flakes) {
-      f.y += f.s * dt; f.w += 0.02 * dt; f.x += Math.sin(f.w) * 0.3 * dt;
-      if (f.y > H + 6) Object.assign(f, mk(false));
-      x.globalAlpha = f.a; x.drawImage(dot, f.x - f.r * 2, f.y - f.r * 2, f.r * 4, f.r * 4);
-    }
-    x.globalAlpha = 1;
-  })(0);
+  nySnow(back, () => !window.RDX_OVER, () => scrollY);
+  for (const el of [shopx, accx, authx, asltx]) if (el) nySnow(el, () => !el.hidden, () => el.scrollTop);
 }
 
 /* ===== ссылки на бота ===== */
@@ -3936,7 +4187,7 @@ function clickBoom(){
 $("#year").textContent = new Date().getFullYear();
 splitTitle(); applyLang(); tgLinks();
 boot(() => { reveals(); titleFx(); scrambleWatch(); });
-smooth(); bg3d(); account(); shop(); assault(); newYear(); cursor(); bands(); navFx(); form(); faller(); scrollFx(); clickBoom(); liveStats();
+smooth(); bg3d(); account(); shop(); assault(); guide(); newYear(); cursor(); bands(); navFx(); form(); faller(); scrollFx(); clickBoom(); liveStats();
 (function flushLoop(){ wflush(); requestAnimationFrame(flushLoop); })();
 (function liteMode(){
   const sw = $("#liteSw"), root = document.documentElement;
