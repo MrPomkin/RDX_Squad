@@ -1827,7 +1827,7 @@ const TR = {
   "Нет доступа": ["No access", "Немає доступу"], "БОЕЦ": ["MEMBER", "БОЄЦЬ"], "ЗВАНИЕ": ["RANK", "ЗВАННЯ"], "ШАНС": ["CHANCE", "ШАНС"], "РАЗДЕЛ": ["SECTION", "РОЗДІЛ"], "ОРУДИЕ": ["WEAPON", "ЗБРОЯ"], "ОСОБОЕ": ["SPECIAL", "ОСОБЛИВЕ"], "ВАРНЫ": ["WARNS", "ВАРНИ"], "ПОЛЮС": ["POLE", "ПОЛЮС"], "ИГРЫ": ["GAMES", "ІГРИ"], "Полюс": ["Pole", "Полюс"], "Звания в играх": ["Ranks in games", "Звання в іграх"],
   "🧊 Заморозить": ["🧊 Freeze", "🧊 Заморозити"], "♨️ Разморозить": ["♨️ Unfreeze", "♨️ Розморозити"], "Паспорт другого полюса": ["Other pole passport", "Паспорт іншого полюса"], "✅ Паспорт действителен": ["✅ Passport is valid", "✅ Паспорт дійсний"],
   "оружие": ["weapon", "зброя"], "👑 всё": ["👑 all", "👑 усе"], "Все разделы": ["All sections", "Усі розділи"], "Все классы орудия": ["All weapon classes", "Усі класи зброї"], "Полный класс": ["Full class", "Повний клас"], "Полный тип класса": ["Full class type", "Повний тип класу"],
-  "ОБЩЕЕ ЗВАНИЕ": ["OVERALL RANK", "ЗАГАЛЬНЕ ЗВАННЯ"], "Общее звание": ["Overall rank", "Загальне звання"], "меняет только создатель": ["only the creator can change this", "змінює лише творець"], "Подтверждаю": ["Confirm", "Підтверджую"],
+  "ОБЩЕЕ ЗВАНИЕ": ["OVERALL RANK", "ЗАГАЛЬНЕ ЗВАННЯ"], "Общее звание": ["Overall rank", "Загальне звання"], "остальное меняет только создатель": ["only the creator changes the rest", "решту змінює лише творець"], "меняет только создатель": ["only the creator can change this", "змінює лише творець"], "Подтверждаю": ["Confirm", "Підтверджую"],
   "Проверь ник и должность.": ["Check the nickname and the position.", "Перевір нік і посаду."], "У человека будут права над другими бойцами.": ["This person will have power over other members.", "Людина матиме права над іншими бійцями."], "Последний шаг: после него права начнут действовать.": ["Last step: the rights take effect after it.", "Останній крок: після нього права почнуть діяти."],
   "Права Модератора и Админа останутся: они идут от звания в Animal Company.": ["Moderator and Admin rights stay: they come from the Animal Company rank.", "Права Модератора й Адміна залишаться: вони йдуть від звання в Animal Company."],
   "Назначить с правами модератора и выше?": ["Give moderator rights or higher?", "Призначити з правами модератора і вище?"], "Это модератор или Админ. Точно?": ["This is a moderator or an Admin. Are you sure?", "Це модератор або Адмін. Точно?"], "Это Модератор. Точно?": ["This is a Moderator. Are you sure?", "Це Модератор. Точно?"], "Это Админ. Точно?": ["This is an Admin. Are you sure?", "Це Адмін. Точно?"], "Это Креативный Директор. Точно?": ["This is the Creative Director. Are you sure?", "Це Креативний Директор. Точно?"],
@@ -2340,16 +2340,18 @@ function account(){
     const rankOpts = (cur, max = top) => r.ranks.map((n, i) => i <= max || i === cur ? opt(i, i + " · " + n, cur) : "").join("") + (own || cur === r.dirRank ? opt(r.dirRank, r.dirRank + " · " + r.dirGame, cur) : "");
     const genSel = (x) => {
       const g = x.gen >= 0 ? x.gen : x.rank >= r.modRank ? x.rank : x.genAuto;
-      return `<select data-act="gen">${r.ranks.map((n, i) => i < r.modRank || own ? opt(i, i + " · " + n, g) : "").join("")}${own ? opt(r.dirRank, r.dirRank + " · " + r.dirName, g) : ""}</select>`;
+      return `<select data-act="gen">${r.ranks.map((n, i) => i <= top ? opt(i, i + " · " + n, g) : "").join("")}${own ? opt(r.dirRank, r.dirRank + " · " + r.dirName, g) : ""}</select>`;
     };
+    const gameSel = (x) => (r.games || []).map((g) => `<label style="display:block;white-space:nowrap;font-size:.85em">${H(g)} <select data-gr="${H(g)}"><option value="">—</option>${rankOpts(x.gr?.[g])}</select></label>`).join("");
     const line = (x) => {
       const who = `<td>${H(x.nick || "")}${x.username ? "<br><small style='color:var(--dim)'>@" + H(x.username) + "</small>" : ""}</td>`;
       if (r.dir && x.lock) return `<tr data-id="${x.id}">${who}<td>${H(x.genName)}</td><td colspan="10" style="color:var(--dim)">меняет только создатель</td></tr>`;
+      if (x.part) return `<tr data-id="${x.id}">${who}<td>${genSel(x)}</td><td><select data-act="rank">${rankOpts(x.ac)}</select></td><td>—</td><td>${gameSel(x)}</td><td colspan="6" style="color:var(--dim)">остальное меняет только создатель</td><td>${x.warns}/5</td><td></td></tr>`;
       return `<tr data-id="${x.id}">${who}
         <td>${x.owner ? "👑 Создатель" : genSel(x)}</td>
         <td>${x.owner ? "👑" : `<select data-act="rank">${rankOpts(x.ac)}</select>`}</td>
         <td>${x.owner || !own ? "—" : `<select data-act="pole">${(r.poles || []).map(([v, n]) => opt(v, n, x.pole)).join("")}</select>`}</td>
-        <td>${x.owner ? "—" : (r.games || []).map((g) => `<label style="display:block;white-space:nowrap;font-size:.85em">${H(g)} <select data-gr="${H(g)}"><option value="">—</option>${rankOpts(x.gr?.[g])}</select></label>`).join("")}</td>
+        <td>${x.owner ? "—" : gameSel(x)}</td>
         <td>${x.owner ? "—" : `<select data-act="chance">${Array.from({ length: 11 }, (_, i) => i * 10).map((v) => `<option value="${v}"${v === x.chance ? " selected" : ""}>${v}%</option>`).join("")}</select>`}</td>
         <td><select data-act="dept"><option value="">—</option>${r.depts.map((d) => `<option${d === x.dept ? " selected" : ""}>${H(d)}</option>`).join("")}</select></td>
         <td>${x.ua ? `<select data-unit><option value="">—</option>${(r.units || []).map(([v, n]) => opt(v, n, x.unit)).join("")}</select>` : `<span style="color:var(--dim)" title="Только Штурм и Animal Company">—</span>`}</td>
