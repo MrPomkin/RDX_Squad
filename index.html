@@ -1829,6 +1829,7 @@ const TR = {
   "оружие": ["weapon", "зброя"], "👑 всё": ["👑 all", "👑 усе"], "Все разделы": ["All sections", "Усі розділи"], "Все классы орудия": ["All weapon classes", "Усі класи зброї"], "Полный класс": ["Full class", "Повний клас"], "Полный тип класса": ["Full class type", "Повний тип класу"],
   "ОБЩЕЕ ЗВАНИЕ": ["OVERALL RANK", "ЗАГАЛЬНЕ ЗВАННЯ"], "Общее звание": ["Overall rank", "Загальне звання"], "меняет только создатель": ["only the creator can change this", "змінює лише творець"], "Подтверждаю": ["Confirm", "Підтверджую"],
   "Проверь ник и должность.": ["Check the nickname and the position.", "Перевір нік і посаду."], "У человека будут права над другими бойцами.": ["This person will have power over other members.", "Людина матиме права над іншими бійцями."], "Последний шаг: после него права начнут действовать.": ["Last step: the rights take effect after it.", "Останній крок: після нього права почнуть діяти."],
+  "Права Модератора и Админа останутся: они идут от звания в Animal Company.": ["Moderator and Admin rights stay: they come from the Animal Company rank.", "Права Модератора й Адміна залишаться: вони йдуть від звання в Animal Company."],
   "Назначить с правами модератора и выше?": ["Give moderator rights or higher?", "Призначити з правами модератора і вище?"], "Это модератор или Админ. Точно?": ["This is a moderator or an Admin. Are you sure?", "Це модератор або Адмін. Точно?"], "Это Модератор. Точно?": ["This is a Moderator. Are you sure?", "Це Модератор. Точно?"], "Это Админ. Точно?": ["This is an Admin. Are you sure?", "Це Адмін. Точно?"], "Это Креативный Директор. Точно?": ["This is the Creative Director. Are you sure?", "Це Креативний Директор. Точно?"],
   "Отменено, ничего не изменилось.": ["Cancelled, nothing changed.", "Скасовано, нічого не змінилося."], "Выдать варн": ["Issue a warn", "Видати варн"], "Должность": ["Position", "Посада"], "Задача подразделения": ["Unit's task", "Завдання підрозділу"], "Особые права": ["Special rights", "Особливі права"], "Дней в составе": ["Days in the squad", "Днів у складі"], "Повышений и понижений": ["Promotions and demotions", "Підвищень і понижень"], "Уровень в ботах": ["Level in the bots", "Рівень у ботах"], "не привязан": ["not linked", "не прив'язано"], "✅ без ограничений": ["✅ no restrictions", "✅ без обмежень"], "🧊 заморожен, идёт проверка": ["🧊 frozen, under review", "🧊 заморожено, триває перевірка"], "Проверок документов": ["Document checks", "Перевірок документів"],
   "Варн": ["Warn", "Варн"], "Последние входы": ["Latest logins", "Останні входи"], "Пока нет": ["None yet", "Поки немає"], "Готово": ["Done", "Готово"], "Ошибка": ["Error", "Помилка"], "Выдать варн?": ["Give a warn?", "Видати варн?"],
@@ -2337,9 +2338,7 @@ function account(){
     const top = r.maxRank ?? r.ranks.length - 1, own = !r.dir;
     const opt = (v, n, cur) => `<option value="${H(v)}"${v === cur ? " selected" : ""}>${H(n)}</option>`;
     const rankOpts = (cur, max = top) => r.ranks.map((n, i) => i <= max || i === cur ? opt(i, i + " · " + n, cur) : "").join("") + (own || cur === r.dirRank ? opt(r.dirRank, r.dirRank + " · " + r.dirGame, cur) : "");
-    const genSel = (x) => x.rank >= r.modRank
-      ? (own && x.rank === r.modRank + 1 ? `<select data-act="gen">${opt(-1, x.rank + " · " + r.ranks[x.rank], x.gen)}${opt(r.dirRank, r.dirRank + " · " + r.dirName, x.gen)}</select>` : H(x.genName))
-      : `<select data-act="gen">${opt(-1, "по играм: " + r.ranks[x.genAuto], x.gen)}${r.ranks.slice(0, r.modRank).map((n, i) => opt(i, i + " · " + n, x.gen)).join("")}</select>`;
+    const genSel = (x) => `<select data-act="gen">${opt(-1, x.rank >= r.modRank ? "по должности: " + r.ranks[x.rank] : "по играм: " + r.ranks[x.genAuto], x.gen)}${r.ranks.map((n, i) => i < r.modRank || own ? opt(i, i + " · " + n, x.gen) : "").join("")}${own ? opt(r.dirRank, r.dirRank + " · " + r.dirName, x.gen) : ""}</select>`;
     const line = (x) => {
       const who = `<td>${H(x.nick || "")}${x.username ? "<br><small style='color:var(--dim)'>@" + H(x.username) + "</small>" : ""}</td>`;
       if (r.dir && x.lock) return `<tr data-id="${x.id}">${who}<td>${H(x.genName)}</td><td colspan="10" style="color:var(--dim)">меняет только создатель</td></tr>`;
@@ -2365,7 +2364,7 @@ function account(){
       const x = r.members.find((q) => Number(q.id) === id) || {}, up = (act === "rank" || act === "gen") && Number(value) >= r.modRank;
       let yes = 0;
       if (up || x.staff) {
-        yes = await sure(up ? "Назначить с правами модератора и выше?" : "Это " + (x.gen === r.dirRank ? "Креативный Директор" : x.rank === r.modRank + 1 ? "Админ" : "Модератор") + ". Точно?", (x.nick || "") + (x.username ? " (@" + x.username + ")" : "") + "\n" + what, up ? 3 : 1);
+        yes = await sure(up ? "Назначить с правами модератора и выше?" : "Это " + (x.gen === r.dirRank ? "Креативный Директор" : x.rank === r.modRank + 1 ? "Админ" : "Модератор") + ". Точно?", (x.nick || "") + (x.username ? " (@" + x.username + ")" : "") + "\n" + what + (act === "gen" && !up && Number(value) >= 0 ? "\n" + T("Права Модератора и Админа останутся: они идут от звания в Animal Company.") : ""), up ? 3 : 1);
         if (!yes) { await admin(); return $("#accAdmMsg").textContent = "Отменено, ничего не изменилось."; }
       }
       const m2 = $("#accAdmMsg"); m2.textContent = "…";
