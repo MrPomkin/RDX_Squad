@@ -403,7 +403,7 @@ html.lenis{scroll-behavior:auto}
 /* анимации того, что сейчас за пределами экрана, стоят на паузе — их всё равно не видно */
 .zz,.zz *{animation-play-state:paused!important}
 .zz .drop-lines{display:none}
-html.over body>:not(.axp):not(#axw):not(.cur):not(.cur-ring):not(#trail):not(.toast):not(.boom):not(#boot):not(#guide):not(svg){visibility:hidden}
+html.over body>:not(.axp):not(#axw):not(.cur):not(.cur-ring):not(#trail):not(.toast):not(.sure):not(.boom):not(#boot):not(#guide):not(svg){visibility:hidden}
 /* ===== оптимизированный режим: меньше объектов и тяжёлых эффектов ===== */
 .lite #bg3d,.lite .grain{display:none}
 .lite header.nav.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(22,23,26,.96)}
@@ -527,6 +527,19 @@ footer{position:relative}
 .acc-btn.or{background:var(--or);border-color:var(--or);color:#141414}
 .acc-btn.red{border-color:#5a2b26;color:#ff8a7a}
 .acc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.acc-adm select[data-act=gen]{max-width:230px}
+.sure{width:min(400px,calc(100vw - 32px));padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);font:500 15px/1.5 var(--body)}
+body.mouse .sure{cursor:default}
+body.mouse .sure button{cursor:pointer}
+.sure::backdrop{background:rgba(6,7,9,.72)}
+.sure h3{margin:0 0 8px;font:800 17px/1.3 var(--display)}
+.sure p{margin:0 0 6px;color:var(--muted);white-space:pre-line}
+.sure-n{display:flex;gap:6px;margin:14px 0 0}
+.sure-n i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.sure-n i.on{background:var(--or)}
+.sure-b{display:flex;gap:10px;margin-top:18px}
+.sure-b.rev{flex-direction:row-reverse}
+.sure-b .acc-btn{flex:1;min-height:44px;font-size:14px}
 .acc-adm{width:100%;border-collapse:collapse;font-size:13px}
 .acc-adm td,.acc-adm th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 .acc-adm th{color:var(--dim);font:600 11px var(--mono);letter-spacing:.06em}
@@ -1814,6 +1827,10 @@ const TR = {
   "Нет доступа": ["No access", "Немає доступу"], "БОЕЦ": ["MEMBER", "БОЄЦЬ"], "ЗВАНИЕ": ["RANK", "ЗВАННЯ"], "ШАНС": ["CHANCE", "ШАНС"], "РАЗДЕЛ": ["SECTION", "РОЗДІЛ"], "ОРУДИЕ": ["WEAPON", "ЗБРОЯ"], "ОСОБОЕ": ["SPECIAL", "ОСОБЛИВЕ"], "ВАРНЫ": ["WARNS", "ВАРНИ"], "ПОЛЮС": ["POLE", "ПОЛЮС"], "ИГРЫ": ["GAMES", "ІГРИ"], "Полюс": ["Pole", "Полюс"], "Звания в играх": ["Ranks in games", "Звання в іграх"],
   "🧊 Заморозить": ["🧊 Freeze", "🧊 Заморозити"], "♨️ Разморозить": ["♨️ Unfreeze", "♨️ Розморозити"], "Паспорт другого полюса": ["Other pole passport", "Паспорт іншого полюса"], "✅ Паспорт действителен": ["✅ Passport is valid", "✅ Паспорт дійсний"],
   "оружие": ["weapon", "зброя"], "👑 всё": ["👑 all", "👑 усе"], "Все разделы": ["All sections", "Усі розділи"], "Все классы орудия": ["All weapon classes", "Усі класи зброї"], "Полный класс": ["Full class", "Повний клас"], "Полный тип класса": ["Full class type", "Повний тип класу"],
+  "ОБЩЕЕ ЗВАНИЕ": ["OVERALL RANK", "ЗАГАЛЬНЕ ЗВАННЯ"], "Общее звание": ["Overall rank", "Загальне звання"], "меняет только создатель": ["only the creator can change this", "змінює лише творець"], "Подтверждаю": ["Confirm", "Підтверджую"],
+  "Проверь ник и должность.": ["Check the nickname and the position.", "Перевір нік і посаду."], "У человека будут права над другими бойцами.": ["This person will have power over other members.", "Людина матиме права над іншими бійцями."], "Последний шаг: после него права начнут действовать.": ["Last step: the rights take effect after it.", "Останній крок: після нього права почнуть діяти."],
+  "Назначить с правами модератора и выше?": ["Give moderator rights or higher?", "Призначити з правами модератора і вище?"], "Это модератор или Админ. Точно?": ["This is a moderator or an Admin. Are you sure?", "Це модератор або Адмін. Точно?"], "Это Модератор. Точно?": ["This is a Moderator. Are you sure?", "Це Модератор. Точно?"], "Это Админ. Точно?": ["This is an Admin. Are you sure?", "Це Адмін. Точно?"], "Это Креативный Директор. Точно?": ["This is the Creative Director. Are you sure?", "Це Креативний Директор. Точно?"],
+  "Отменено, ничего не изменилось.": ["Cancelled, nothing changed.", "Скасовано, нічого не змінилося."], "Выдать варн": ["Issue a warn", "Видати варн"], "Должность": ["Position", "Посада"], "Задача подразделения": ["Unit's task", "Завдання підрозділу"], "Особые права": ["Special rights", "Особливі права"], "Дней в составе": ["Days in the squad", "Днів у складі"], "Повышений и понижений": ["Promotions and demotions", "Підвищень і понижень"], "Уровень в ботах": ["Level in the bots", "Рівень у ботах"], "не привязан": ["not linked", "не прив'язано"], "✅ без ограничений": ["✅ no restrictions", "✅ без обмежень"], "🧊 заморожен, идёт проверка": ["🧊 frozen, under review", "🧊 заморожено, триває перевірка"], "Проверок документов": ["Document checks", "Перевірок документів"],
   "Варн": ["Warn", "Варн"], "Последние входы": ["Latest logins", "Останні входи"], "Пока нет": ["None yet", "Поки немає"], "Готово": ["Done", "Готово"], "Ошибка": ["Error", "Помилка"], "Выдать варн?": ["Give a warn?", "Видати варн?"],
   // модератор
   "Заявка в сквад": ["Squad application", "Заявка в сквад"], "Обжалование бана": ["Ban appeal", "Оскарження бану"], "Сообщение командирам": ["Message to commanders", "Повідомлення командирам"], "Выход из сквада": ["Leaving the squad", "Вихід зі скваду"],
@@ -1826,7 +1843,7 @@ const TR = {
   "🕵️ Допрос": ["🕵️ Interrogation", "🕵️ Допит"], "Завершить": ["End", "Завершити"], "Начать допрос": ["Start interrogation", "Почати допит"], "Вопрос — бот перешлёт человеку": ["Question — the bot forwards it to the person", "Питання — бот перешле людині"], "Отправить": ["Send", "Надіслати"],
   "📜 Переписка": ["📜 Conversation", "📜 Листування"], "Обновить": ["Refresh", "Оновити"], "показать закрытые": ["show closed", "показати закриті"], "🕵️ допрос": ["🕵️ interrogation", "🕵️ допит"], "с сайта": ["from the site", "із сайту"], "из бота": ["from the bot", "із бота"],
   "Открытых заявок нет": ["No open applications", "Відкритих заявок немає"], "🪪 Карточка": ["🪪 Card", "🪪 Картка"], "🎮 Игры": ["🎮 Games", "🎮 Ігри"], "Сохранить игры": ["Save games", "Зберегти ігри"], "Отмена": ["Cancel", "Скасувати"], "👑 Создатель": ["👑 Creator", "👑 Творець"],
-  "Звания меняет только создатель.": ["Only the creator changes ranks.", "Звання змінює лише творець."], "Снять бан": ["Lift the ban", "Зняти бан"], "Забаненных нет": ["No banned users", "Забанених немає"], "Не загрузилось": ["Failed to load", "Не завантажилось"],
+  "Звания меняют создатель и Креативный Директор — в панели админа.": ["The creator and the Creative Director change ranks in the admin panel.", "Звання змінюють творець і Креативний Директор — у панелі адміна."], "Снять бан": ["Lift the ban", "Зняти бан"], "Забаненных нет": ["No banned users", "Забанених немає"], "Не загрузилось": ["Failed to load", "Не завантажилось"],
   "Переписки ещё нет.": ["No messages yet.", "Листування ще немає."], "командир": ["commander", "командир"], "заявитель": ["applicant", "заявник"], "Снять бан?": ["Lift the ban?", "Зняти бан?"], "Причина варна (можно оставить пустой):": ["Warn reason (can be left empty):", "Причина варну (можна залишити порожньою):"],
   "Кикнуть из клана?": ["Kick from the clan?", "Кікнути з клану?"], "Забанить? Боты RDX перестанут ему отвечать.": ["Ban? RDX bots will stop answering them.", "Забанити? Боти RDX перестануть йому відповідати."], "Уволить по заявлению?": ["Dismiss at their request?", "Звільнити за заявою?"], "Завершить допрос?": ["End the interrogation?", "Завершити допит?"],
   // документы
@@ -2095,6 +2112,24 @@ function account(){
   };
   const confirm = (s) => window.confirm(T(s)), prompt = (s, d) => window.prompt(T(s), d);   // окна подтверждения — на выбранном языке
   const ax = (k) => (AX[lang] || AX.ru)[k] || AX.ru[k] || k;
+  // подтверждение важных действий; steps = 3 — назначение с правами модератора и выше
+  const STEP_T = ["Проверь ник и должность.", "У человека будут права над другими бойцами.", "Последний шаг: после него права начнут действовать."];
+  function sure(title, text, steps = 1){
+    return new Promise((done) => {
+      const d = document.createElement("dialog"); d.className = "sure"; let n = 1;
+      d.setAttribute("aria-labelledby", "sureT");
+      const draw = () => {
+        d.innerHTML = `<h3 id="sureT">${H(T(title))}</h3><p>${H(text)}</p>${steps > 1 ? `<p>${H(T(STEP_T[n - 1]))}</p><div class="sure-n" aria-hidden="true">${Array.from({ length: steps }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</div>` : ""}
+          <div class="sure-b${n === 2 ? " rev" : ""}"><button type="button" class="acc-btn" data-no>${H(T("Отмена"))}</button><button type="button" class="acc-btn or" data-yes>${H(T("Подтверждаю"))}${steps > 1 ? " " + n + "/" + steps : ""}</button></div>`;
+        d.querySelector("[data-no]").focus();
+      };
+      const end = (v) => { d.close(); d.remove(); done(v); };
+      d.onclick = (e) => { if (e.target.closest("[data-no]") || e.target === d && !e.target.closest("h3,p")) return end(0); if (e.target.closest("[data-yes]")) n < steps ? (n++, draw()) : end(steps); };
+      d.oncancel = (e) => { e.preventDefault(); end(0); };
+      d.onkeydown = (e) => { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); end(0); } };   // Esc закрывает окно, а не весь аккаунт
+      document.body.append(d); draw(); d.showModal(); d.querySelector("[data-no]").focus();
+    });
+  }
   const st = { mode: "login", nick: "", pending: localStorage.getItem("rdx_pending") || "", token: "" };
   try { st.token = localStorage.getItem("rdx_tok") || sessionStorage.getItem("rdx_tok") || ""; } catch {}
   let fpP = null;
@@ -2232,15 +2267,15 @@ function account(){
       return toast(ax(r.error), 4500);   // нет связи или аккаунт заморожен — вход остаётся
     }
     const me = r.me, m = me.member;
-    const ICON = { rank_up: "⬆️", rank_down: "⬇️", warn: "⚠️", login: "🔐", security: "🛡", dept: "🗂", unit: "🎯", weapon: "🔫", chance: "🎯", kick: "👢", fire: "📄", docs: "🪪", games: "🎮", apply: "📝", unban: "✅", full: "🏅", pole: "🧭", rank_game: "🎮", freeze: "🧊", shop: "⭐" };
-    const TABS = [["home", "👤 Аккаунт"], ...(me.staff ? [["mod", "🛡 Панель модератора"]] : []), ...(me.owner ? [["adm", "👑 Панель админа"]] : []), ...(m || me.check ? [["docs", "🪪 Документы"]] : []), ["sec", "🔐 Безопасность"]];
+    const ICON = { rank_up: "⬆️", rank_down: "⬇️", warn: "⚠️", login: "🔐", security: "🛡", dept: "🗂", unit: "🎯", weapon: "🔫", chance: "🎯", kick: "👢", fire: "📄", docs: "🪪", games: "🎮", apply: "📝", unban: "✅", full: "🏅", pole: "🧭", rank_game: "🎮", freeze: "🧊", shop: "⭐", gen: "⭐" };
+    const TABS = [["home", "👤 Аккаунт"], ...(me.staff ? [["mod", "🛡 Панель модератора"]] : []), ...(me.owner || me.director ? [["adm", "👑 Панель админа"]] : []), ...(m || me.check ? [["docs", "🪪 Документы"]] : []), ["sec", "🔐 Безопасность"]];
     if (!TABS.some(([k]) => k === accTab)) accTab = "home";
     $("#accBody").innerHTML = `
-      <div class="acc-top"><div><div class="mono" style="color:var(--or);letter-spacing:.14em;font-size:12px">RDX · ACCOUNT</div><h2 class="ax-h" style="margin:8px 0 0">${H(m?.nick || me.name || me.username)}</h2><div style="color:var(--muted)">@${H(me.username)}${me.owner ? " · 👑 создатель" : me.staff ? " · 🛡 модератор" : ""}</div></div>
+      <div class="acc-top"><div><div class="mono" style="color:var(--or);letter-spacing:.14em;font-size:12px">RDX · ACCOUNT</div><h2 class="ax-h" style="margin:8px 0 0">${H(m?.nick || me.name || me.username)}</h2><div style="color:var(--muted)">@${H(me.username)}${me.owner ? " · 👑 создатель" : me.director ? " · 🎬 креативный директор" : me.staff ? " · 🛡 модератор" : ""}</div></div>
         <button type="button" class="acc-btn red" id="accOut">Выйти</button></div>
       <div class="acc-tabs" id="accTabs" role="tablist" aria-label="Разделы аккаунта"><i class="acc-ind" aria-hidden="true"></i>${TABS.map(([k, n]) => `<button type="button" role="tab" class="acc-tab" id="accT-${k}" data-tab="${k}" aria-controls="accP-${k}" aria-selected="${k === accTab}" tabindex="${k === accTab ? 0 : -1}">${n}</button>`).join("")}</div>
       <div class="acc-pane" id="accP-home" data-pane="home" role="tabpanel" aria-labelledby="accT-home"><div class="acc-grid">
-        ${m ? `<div class="acc-card"><h3>Звание</h3><div class="acc-rank">${H(m.rankName)}</div><div style="color:var(--dim);font:600 12px var(--mono);margin-top:6px">${me.owner ? "выше всех званий" : m.rank + " / " + m.top}</div>
+        ${m ? `<div class="acc-card"><h3>Звание</h3><div class="acc-rank">${H(m.rankName)}</div><div style="color:var(--dim);font:600 12px var(--mono);margin-top:6px">${me.owner ? "выше всех званий" : m.rank + " / " + m.top}</div>${m.gen ? `<div class="acc-row" style="margin-top:12px"><span>Общее звание</span><b>${H(m.gen)}</b></div>` : ""}
           ${m.next ? `<div class="acc-bar"><i style="--w:${m.chance}%"></i></div><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>Шанс на повышение до «${H(m.next)}»</span><b style="color:var(--ink)">${m.chance}%</b></div>` : ""}</div>
         <div class="acc-card"><h3>Служба</h3>
           <div class="acc-row"><span>Раздел</span><b>${H(m.dept)}</b></div>${m.unit ? `<div class="acc-row"><span>Подразделение</span><b>${H(m.unit)}</b></div>` : ""}<div class="acc-row"><span>Класс</span><b>${H(m.cls)}</b></div>
@@ -2266,7 +2301,7 @@ function account(){
         ${me.check ? '<div class="acc-card full"><h3>🔎 Проверка удостоверения</h3><div id="accChk"></div></div>' : ""}
       </div></div>` : ""}
       ${me.staff ? '<div class="acc-pane" id="accP-mod" data-pane="mod" role="tabpanel" aria-labelledby="accT-mod"><div class="acc-grid"><div class="acc-card full"><h3>Панель модератора</h3><div id="accMod" style="color:var(--dim)">Загрузка…</div></div></div></div>' : ""}
-      ${me.owner ? '<div class="acc-pane" id="accP-adm" data-pane="adm" role="tabpanel" aria-labelledby="accT-adm"><div class="acc-grid"><div class="acc-card full"><h3>Панель админа</h3><div id="accAdm" style="color:var(--dim)">Загрузка…</div></div></div></div>' : ""}`;
+      ${me.owner || me.director ? '<div class="acc-pane" id="accP-adm" data-pane="adm" role="tabpanel" aria-labelledby="accT-adm"><div class="acc-grid"><div class="acc-card full"><h3>Панель админа</h3><div id="accAdm" style="color:var(--dim)">Загрузка…</div></div></div></div>' : ""}`;
     accTabs(TABS);
     if (C.hidden) await openPage(C);
     accPlace?.();   // окно уже видно — подсветку ставим по настоящим размерам кнопок
@@ -2276,7 +2311,7 @@ function account(){
     if (m) docsPanel(me);
     if (me.check) checkPanel(me.check);
     if (me.staff) modPanel();
-    if (me.owner) admin();
+    if (me.owner || me.director) admin();
     // безопасность: почта, Google Authenticator
     const sm = (t) => $("#secMsg").textContent = t, box = $("#secBox");
     const codeForm = (label, onOk) => { box.innerHTML = `<div class="acc-sec"><input inputmode="numeric" maxlength="6" placeholder="${label}" id="secCode"><button type="button" class="acc-btn or" id="secOk">OK</button></div>`; $("#secOk").onclick = () => onOk($("#secCode").value); $("#secCode").focus(); };
@@ -2298,28 +2333,56 @@ function account(){
     const box = $("#accAdm"); const r = await api({ type: "acc_admin", token: st.token });
     if (!r.ok) return noPanel(box, r);
     const was = [$("#accAdmMsg")?.textContent || "", box.querySelector(".acc-scroll")?.scrollLeft || 0];
-    box.innerHTML = `<div class="acc-scroll"><table class="acc-adm"><tr><th>БОЕЦ</th><th>ЗВАНИЕ</th><th>ПОЛЮС</th><th>ИГРЫ</th><th>ШАНС</th><th>РАЗДЕЛ</th><th>ПОДРАЗДЕЛЕНИЕ</th><th>ОРУДИЕ</th><th>ОСОБОЕ</th><th>ВАРНЫ</th><th></th></tr>
-      ${r.members.map((x) => `<tr data-id="${x.id}"><td>${H(x.nick || "")}${x.username ? "<br><small style='color:var(--dim)'>@" + H(x.username) + "</small>" : ""}</td>
-        <td>${x.owner ? "👑" : `<select data-act="rank">${r.ranks.map((n, i) => `<option value="${i}"${i === x.rank ? " selected" : ""}>${i} · ${H(n)}</option>`).join("")}</select>`}</td>
-        <td>${x.owner ? "—" : `<select data-act="pole">${(r.poles || []).map(([v, n]) => `<option value="${H(v)}"${v === x.pole ? " selected" : ""}>${H(n)}</option>`).join("")}</select>`}</td>
-        <td>${x.owner ? "—" : (r.games || []).map((g) => `<label style="display:block;white-space:nowrap;font-size:.85em">${H(g)} <select data-gr="${H(g)}"><option value="">—</option>${r.ranks.map((n, i) => `<option value="${i}"${x.gr?.[g] === i ? " selected" : ""}>${i} · ${H(n)}</option>`).join("")}</select></label>`).join("")}</td>
+    const top = r.maxRank ?? r.ranks.length - 1, own = !r.dir;
+    const opt = (v, n, cur) => `<option value="${H(v)}"${v === cur ? " selected" : ""}>${H(n)}</option>`;
+    const rankOpts = (cur, max = top) => r.ranks.map((n, i) => i <= max || i === cur ? opt(i, i + " · " + n, cur) : "").join("");
+    const genSel = (x) => x.rank >= 13
+      ? (own && x.rank === 14 ? `<select data-act="gen">${opt(-1, "14 · " + r.ranks[14], x.gen)}${opt(15, "15 · " + r.dirName, x.gen)}</select>` : H(x.genName))
+      : `<select data-act="gen">${opt(-1, "по играм: " + r.ranks[x.genAuto], x.gen)}${r.ranks.slice(0, 13).map((n, i) => opt(i, i + " · " + n, x.gen)).join("")}</select>`;
+    const line = (x) => {
+      const who = `<td>${H(x.nick || "")}${x.username ? "<br><small style='color:var(--dim)'>@" + H(x.username) + "</small>" : ""}</td>`;
+      if (r.dir && x.lock) return `<tr data-id="${x.id}">${who}<td>${H(x.genName)}</td><td colspan="10" style="color:var(--dim)">меняет только создатель</td></tr>`;
+      return `<tr data-id="${x.id}">${who}
+        <td>${x.owner ? "👑 Создатель" : genSel(x)}</td>
+        <td>${x.owner ? "👑" : `<select data-act="rank">${rankOpts(x.rank)}</select>`}</td>
+        <td>${x.owner || !own ? "—" : `<select data-act="pole">${(r.poles || []).map(([v, n]) => opt(v, n, x.pole)).join("")}</select>`}</td>
+        <td>${x.owner ? "—" : (r.games || []).map((g) => `<label style="display:block;white-space:nowrap;font-size:.85em">${H(g)} <select data-gr="${H(g)}"><option value="">—</option>${rankOpts(x.gr?.[g])}</select></label>`).join("")}</td>
         <td>${x.owner ? "—" : `<select data-act="chance">${Array.from({ length: 11 }, (_, i) => i * 10).map((v) => `<option value="${v}"${v === x.chance ? " selected" : ""}>${v}%</option>`).join("")}</select>`}</td>
         <td><select data-act="dept"><option value="">—</option>${r.depts.map((d) => `<option${d === x.dept ? " selected" : ""}>${H(d)}</option>`).join("")}</select></td>
-        <td>${x.ua ? `<select data-unit><option value="">—</option>${(r.units || []).map(([v, n]) => `<option value="${H(v)}"${v === x.unit ? " selected" : ""}>${H(n)}</option>`).join("")}</select>` : `<span style="color:var(--dim)" title="Только Штурм и Animal Company">—</span>`}</td>
+        <td>${x.ua ? `<select data-unit><option value="">—</option>${(r.units || []).map(([v, n]) => opt(v, n, x.unit)).join("")}</select>` : `<span style="color:var(--dim)" title="Только Штурм и Animal Company">—</span>`}</td>
         <td><input data-act="weapon" value="${H(x.weapon || "")}" placeholder="оружие" list="accW"></td>
-        <td>${x.owner ? "👑 всё" : [["all_depts", "d", "Все разделы"], ["all_weapons", "w", "Все классы орудия"], ["full_class", "c", "Полный класс"], ["full_type", "t", "Полный тип класса"]].map(([col, k, nm]) => `<label style="display:block;white-space:nowrap;font-size:.85em"><input type="checkbox" data-fx="${col}"${x[k] ? " checked" : ""}> ${nm}</label>`).join("")}</td>
-        <td>${x.warns}/5</td><td>${x.owner ? "" : '<button type="button" class="acc-btn" data-do="warn">Варн</button>'}</td></tr>`).join("")}</table>
+        <td>${x.owner ? "👑 всё" : !own ? "—" : [["all_depts", "d", "Все разделы"], ["all_weapons", "w", "Все классы орудия"], ["full_class", "c", "Полный класс"], ["full_type", "t", "Полный тип класса"]].map(([col, k, nm]) => `<label style="display:block;white-space:nowrap;font-size:.85em"><input type="checkbox" data-fx="${col}"${x[k] ? " checked" : ""}> ${nm}</label>`).join("")}</td>
+        <td>${x.warns}/5</td><td>${x.owner ? "" : '<button type="button" class="acc-btn" data-do="warn">Варн</button>'}</td></tr>`;
+    };
+    box.innerHTML = `<div class="acc-scroll"><table class="acc-adm"><tr><th>БОЕЦ</th><th>ОБЩЕЕ ЗВАНИЕ</th><th>ЗВАНИЕ</th><th>ПОЛЮС</th><th>ИГРЫ</th><th>ШАНС</th><th>РАЗДЕЛ</th><th>ПОДРАЗДЕЛЕНИЕ</th><th>ОРУДИЕ</th><th>ОСОБОЕ</th><th>ВАРНЫ</th><th></th></tr>
+      ${r.members.map(line).join("")}</table>
       <datalist id="accW">${r.weapons.map((w) => `<option value="${H(w)}">`).join("")}</datalist></div>
       <p id="accAdmMsg" style="color:var(--or);min-height:1.4em"></p>
-      <h3 style="margin-top:18px">Последние входы</h3>${r.logins.map((x) => `<div class="acc-sess"><div>@${H(x.who)} · ${H(x.country || "—")} · <code>${H(x.ip)}</code><small>${H(x.dev || "")} · ${tm(x.created_at)}</small></div></div>`).join("") || '<p style="color:var(--dim)">Пока нет</p>'}`;
+      ${own ? `<h3 style="margin-top:18px">Последние входы</h3>${r.logins.map((x) => `<div class="acc-sess"><div>@${H(x.who)} · ${H(x.country || "—")} · <code>${H(x.ip)}</code><small>${H(x.dev || "")} · ${tm(x.created_at)}</small></div></div>`).join("") || '<p style="color:var(--dim)">Пока нет</p>'}` : ""}`;
     $("#accAdmMsg").textContent = was[0]; box.querySelector(".acc-scroll").scrollLeft = was[1];
-    const doAct = async (id, act, value) => { const m2 = $("#accAdmMsg"); m2.textContent = "…"; const q = await api({ type: "acc_admin_do", token: st.token, member: id, act, value }); m2.textContent = q.text || (q.ok ? "Готово" : "Ошибка"); if (!q.ok || act === "warn" || act === "rank" || act === "dept") setTimeout(admin, 900); };
-    box.querySelectorAll("select[data-act]").forEach((sel) => sel.onchange = () => sel.value !== "" && doAct(Number(sel.closest("tr").dataset.id), sel.dataset.act, sel.value));
-    box.querySelectorAll("select[data-unit]").forEach((sel) => sel.onchange = () => doAct(Number(sel.closest("tr").dataset.id), "unit", sel.value));
-    box.querySelectorAll("select[data-gr]").forEach((sel) => sel.onchange = () => doAct(Number(sel.closest("tr").dataset.id), "grank", sel.dataset.gr + "|" + sel.value));
-    box.querySelectorAll("input[data-act]").forEach((inp) => inp.onchange = () => inp.value.trim() && doAct(Number(inp.closest("tr").dataset.id), "weapon", inp.value.trim()));
-    box.querySelectorAll("input[data-fx]").forEach((cb) => cb.onchange = () => { const nm = cb.parentElement.textContent.trim(); if (!confirm((cb.checked ? "Назначить «" : "Снять «") + nm + "»?")) { cb.checked = !cb.checked; return; } doAct(Number(cb.closest("tr").dataset.id), cb.dataset.fx, cb.checked ? "1" : "0"); });
-    box.querySelectorAll("[data-do=warn]").forEach((b) => b.onclick = () => { if (confirm("Выдать варн?")) doAct(Number(b.closest("tr").dataset.id), "warn", ""); });
+    const doAct = async (id, act, value, what) => {
+      const x = r.members.find((q) => Number(q.id) === id) || {}, up = (act === "rank" || act === "gen") && Number(value) >= 13;
+      let yes = 0;
+      if (up || x.staff) {
+        yes = await sure(up ? "Назначить с правами модератора и выше?" : "Это " + (x.gen === 15 ? "Креативный Директор" : x.rank === 14 ? "Админ" : "Модератор") + ". Точно?", (x.nick || "") + (x.username ? " (@" + x.username + ")" : "") + "\n" + what, up ? 3 : 1);
+        if (!yes) { await admin(); return $("#accAdmMsg").textContent = "Отменено, ничего не изменилось."; }
+      }
+      const m2 = $("#accAdmMsg"); m2.textContent = "…";
+      const q = await api({ type: "acc_admin_do", token: st.token, member: id, act, value, sure: yes }); m2.textContent = q.text || (q.ok ? "Готово" : "Ошибка");
+      if (!q.ok || ["warn", "rank", "dept", "gen", "grank"].includes(act)) setTimeout(admin, 900);
+    };
+    const idOf = (el) => Number(el.closest("tr").dataset.id), pick = (sel) => sel.options[sel.selectedIndex].text.trim();
+    const ACT_T = { rank: "Звание", gen: "Общее звание", pole: "Полюс", chance: "Шанс на повышение", dept: "Раздел" };
+    box.querySelectorAll("select[data-act]").forEach((sel) => { const was0 = pick(sel); sel.onchange = () => sel.value !== "" && doAct(idOf(sel), sel.dataset.act, sel.value, T(ACT_T[sel.dataset.act]) + ": " + was0 + " → " + pick(sel)); });
+    box.querySelectorAll("select[data-unit]").forEach((sel) => sel.onchange = () => doAct(idOf(sel), "unit", sel.value, T("Подразделение") + ": " + pick(sel)));
+    box.querySelectorAll("select[data-gr]").forEach((sel) => sel.onchange = () => doAct(idOf(sel), "grank", sel.dataset.gr + "|" + sel.value, sel.dataset.gr + ": " + pick(sel)));
+    box.querySelectorAll("input[data-act]").forEach((inp) => inp.onchange = () => inp.value.trim() && doAct(idOf(inp), "weapon", inp.value.trim(), T("Класс орудия") + ": " + inp.value.trim()));
+    box.querySelectorAll("input[data-fx]").forEach((cb) => cb.onchange = async () => {
+      const nm = (cb.checked ? "Назначить «" : "Снять «") + cb.parentElement.textContent.trim() + "»", x = r.members.find((q) => Number(q.id) === idOf(cb));
+      if (!x?.staff && !confirm(nm + "?")) { cb.checked = !cb.checked; return; }
+      doAct(idOf(cb), cb.dataset.fx, cb.checked ? "1" : "0", nm);
+    });
+    box.querySelectorAll("[data-do=warn]").forEach((b) => b.onclick = () => { const x = r.members.find((q) => Number(q.id) === idOf(b)); if (x?.staff || confirm("Выдать варн?")) doAct(idOf(b), "warn", "", T("Выдать варн")); });
   }
   // панель модератора: заявки (читать, допрос, решения), состав (варн, кик, бан, увольнение; звания — у Админа), баны
   // все права проверяет сервер; здесь — только показ. Всё, что пришло от людей, выводится через H()
@@ -2401,13 +2464,15 @@ function account(){
       if (!q.ok || !q.res) { msg.textContent = (q.error === "rank" && q.why ? String(q.why) : CHK_ERR[q.error] || "Не получилось проверить.") + expT + (q.error === "nf" && Number.isFinite(q.left) ? " Осталось попыток в этот час: " + q.left + "." : ""); return; }
       msg.textContent = "";
       const x = q.res, row = (k, v) => `<div class="acc-row"><span>${H(k)}</span><b>${H(v)}</b></div>`;
-      const HI = { rank_up: "⬆️", rank_down: "⬇️", chance: "🎯", full: "🏅", unit: "🎯", unban: "✅", docs: "🪪", apply: "📝", games: "🎮", pole: "🧭", rank_game: "🎮" };
+      const HI = { rank_up: "⬆️", rank_down: "⬇️", chance: "🎯", full: "🏅", unit: "🎯", unban: "✅", docs: "🪪", apply: "📝", games: "🎮", pole: "🧭", rank_game: "🎮", gen: "⭐" };
       if (x.passOnly) { res.innerHTML = `<div class="mod-talk"><b>✅ Паспорт действителен</b>${row("Имя на документах", x.name)}${row("Ник в клане", x.nick || "—")}${row("Полюс", x.pole)}${row("Звание", x.rank)}<p style="margin:10px 0 0;color:var(--dim);font-size:13px">Боец другого полюса — остальное по паспорту не показывается.</p></div>`; return; }
       res.innerHTML = `<div class="mod-talk"><b>✅ Документы действительны</b>
-        ${row("Имя на документах", x.name)}${row("Ник в клане", x.nick || "—")}${row("Полюс", x.pole || "—")}${row("Звание", x.rank)}${row("Раздел", x.dept)}${x.unit ? row("Подразделение", x.unit) : ""}${row("Класс", x.cls)}
+        ${row("Имя на документах", x.name)}${row("Ник в клане", x.nick || "—")}${row("Полюс", x.pole || "—")}${x.gen ? row("Общее звание", x.gen + (x.more ? " · " + x.more.genBy : "")) : ""}${row("Звание", x.rank)}${row("Раздел", x.dept)}${x.unit ? row("Подразделение", x.unit) : ""}${row("Класс", x.cls)}
         ${x.type ? row("Тип класса", x.type) : ""}${x.weapon ? row("Класс орудия", x.weapon) : ""}${row("Игры", (x.games || []).join(" · ") || "—")}${(x.granks || []).length > 1 ? row("Звания в играх", x.granks.join(" · ")) : ""}${row("Активные варны", x.warnsActive + " / 5")}
         ${x.full ? row("Telegram", x.username ? "@" + x.username : "—") + row("Telegram ID", x.uid) + row("В составе с", dday(x.joined)) + row("Шанс на повышение", x.chance + "%")
           + row("Документы", "версия " + x.docs.ver + " · выданы " + dday(x.docs.issued)) + row("Срок", "удостоверение и паспорт до " + dday(x.docs.exp) + " · лицензия до " + dday(x.docs.licExp)) : ""}
+        ${x.full && x.more ? `<h3 style="margin:14px 0 6px">Служба</h3>${x.more.post ? row("Должность", x.more.post) : ""}${x.more.unit ? row("Задача подразделения", x.more.unit) : ""}${row("Особые права", (x.more.special || []).join(" · ") || "нет")}${row("Дней в составе", String(x.more.days))}${row("Повышений и понижений", x.more.up + " / " + x.more.down)}
+          ${row("Уровень в ботах", x.more.tier || "—")}${row("Discord", x.more.discord || "не привязан")}${row("Аккаунт", x.more.frozen ? "🧊 заморожен, идёт проверка" : "✅ без ограничений")}${row("Проверок документов", x.more.checks + (x.more.lastCheck ? " · до этого " + tm(x.more.lastCheck) : ""))}` : ""}
         ${x.full && x.app ? `<h3 style="margin:14px 0 6px">Заявка #${H(x.app.id)} · ${H(dday(x.app.at))}</h3>${row("Возраст", x.app.age || "—")}${row("Пояс", x.app.tz || "—")}${row("Платформа", x.app.platform || "—")}${row("Опыт", x.app.exp || "—")}${row("Почему RDX", x.app.why || "—")}` : ""}
         <h3 style="margin:14px 0 6px">Варны${x.full ? " (все)" : ""}</h3>${(x.warns || []).map((w) => `<div class="acc-row"><span>${H(dday(w.at))} → ${H(dday(w.until))}</span><b>${H(w.reason || "без причины")}</b></div>`).join("") || '<p style="margin:0;color:var(--dim)">Нет</p>'}
         <h3 style="margin:14px 0 6px">${x.full ? "История" : "История повышений"}</h3><ul class="acc-hist">${(x.history || []).map((h) => `<li><time>${H(tm(h.at))}</time><span>${HI[h.kind] || "•"} ${H(h.text)}</span></li>`).join("") || '<li><span style="color:var(--dim)">Пусто</span></li>'}</ul></div>`;
@@ -2453,7 +2518,7 @@ function account(){
         const ged = canG && mp.games === Number(x.id) ? `<tr data-mid="${Number(x.id)}"><td colspan="4"><div class="chips" style="margin:4px 0 8px">${GM.map((g, i) => `<label class="chip"><input type="checkbox" data-gm="${i}"${xg.includes(g) ? " checked" : ""}><span>${H(g)}</span></label>`).join("")}</div>`
           + '<button type="button" class="acc-btn or" data-ma="gsave">Сохранить игры</button> <button type="button" class="acc-btn" data-ma="gx">Отмена</button></td></tr>' : "";
         return `<tr data-mid="${Number(x.id)}"><td>${H(x.nick || "")}${x.username ? "<br><small style='color:var(--dim)'>@" + H(x.username) + "</small>" : ""}${x.mod && !x.owner ? " 🛡" : ""}${x.frozen ? " 🧊" : ""}<br><small style="color:var(--dim)">${x.pole ? "🧭 " + H(x.pole) + " · " : ""}🎮 ${H(xg.join(" · ") || "—")}</small></td><td>${rk}</td><td>${Number(x.warns)}/5</td><td style="white-space:nowrap">${acts}</td></tr>${ged}`;
-      }).join("")}</table></div><p style="color:var(--dim);font-size:12px">Звания меняет только создатель.</p>`;
+      }).join("")}</table></div><p style="color:var(--dim);font-size:12px">Звания меняют создатель и Креативный Директор — в панели админа.</p>`;
     } else {
       body = r.bans.map((x) => `<div class="acc-sess"><div>${H(x.nick || "")}${x.username ? " @" + H(x.username) : ""}<small>забанен ${tm(x.at)}</small></div><button type="button" class="acc-btn or" data-unban="${Number(x.id)}">Снять бан</button></div>`).join("") || '<p style="color:var(--dim)">Забаненных нет</p>';
     }
@@ -2470,9 +2535,9 @@ function account(){
     el.innerHTML = q.log.length ? q.log.map((x) => `<div>${tm(x.at)} ${x.dir === "out" ? "🎖 " + H(x.by || "командир") : "👤 " + H(a?.data.nick || "заявитель")}: ${H(x.text)}</div>`).join("") : "Переписки ещё нет.";
     el.scrollTop = el.scrollHeight;
   }
-  async function modDo(act, id, value, reload = true){
+  async function modDo(act, id, value, reload = true, yes = 0){
     const m2 = $("#modMsg"); if (m2) m2.textContent = "…";
-    const q = await api({ type: "acc_mod_do", token: st.token, act, id, value });
+    const q = await api({ type: "acc_mod_do", token: st.token, act, id, value, sure: yes });
     if (reload) await modPanel();
     const m3 = $("#modMsg"); if (m3) m3.textContent = q.text || (q.ok ? "Готово" : "Ошибка");
     return q;
@@ -2484,16 +2549,20 @@ function account(){
     if (b.dataset.op) { const id = Number(b.dataset.op); mp.open = mp.open === id ? 0 : id; return drawMod(); }
     if (b.dataset.unban) { if (confirm("Снять бан?")) await modDo("unban", Number(b.dataset.unban), ""); return; }
     if (b.dataset.ma) {
-      const mid = Number(b.closest("tr").dataset.mid), k = b.dataset.ma;
+      const mid = Number(b.closest("tr").dataset.mid), k = b.dataset.ma, who = mp.data?.members.find((x) => Number(x.id) === mid);
+      const staff = !!who && !who.owner && (who.mod || who.rank >= 13), name = (who?.nick || "") + (who?.username ? " (@" + who.username + ")" : "");
       if (k === "card") return modDo("card", mid, "", false);
       if (k === "games") { mp.games = mp.games === mid ? 0 : mid; return drawMod(); }
       if (k === "gx") { mp.games = 0; return drawMod(); }
       if (k === "gsave") {
         const GM = Array.isArray(mp.data?.games) ? mp.data.games : [];
         const sel = [...b.closest("tr").querySelectorAll("input[data-gm]:checked")].map((c) => GM[Number(c.dataset.gm)]).filter(Boolean);
-        mp.games = 0; return modDo("games", mid, sel.join("|"));
+        const yes = staff ? await sure("Это модератор или Админ. Точно?", name + "\n" + T("Игры") + ": " + (sel.join(" · ") || "—")) : 0;
+        if (staff && !yes) return;
+        mp.games = 0; return modDo("games", mid, sel.join("|"), true, yes);
       }
-      if (k === "warn") { const why = prompt("Причина варна (можно оставить пустой):", ""); if (why === null) return; return modDo("warn", mid, why); }
+      if (k === "warn") { const why = prompt("Причина варна (можно оставить пустой):", ""); if (why === null) return; const yes = staff ? await sure("Это модератор или Админ. Точно?", name + "\n" + T("Выдать варн")) : 0; if (staff && !yes) return; return modDo("warn", mid, why, true, yes); }
+      if (staff) { const yes = await sure("Это модератор или Админ. Точно?", name + "\n" + b.textContent.trim()); if (yes) await modDo(k, mid, "", true, yes); return; }
       if (confirm({ kick: "Кикнуть из клана?", ban: "Забанить? Боты RDX перестанут ему отвечать.", fire: "Уволить по заявлению?", freeze: "Заморозить аккаунт? Боты RDX будут отвечать, что аккаунт на проверке.", unfreeze: "Разморозить аккаунт?" }[k])) await modDo(k, mid, "");
       return;
     }
