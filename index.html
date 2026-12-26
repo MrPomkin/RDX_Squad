@@ -2338,7 +2338,10 @@ function account(){
     const top = r.maxRank ?? r.ranks.length - 1, own = !r.dir;
     const opt = (v, n, cur) => `<option value="${H(v)}"${v === cur ? " selected" : ""}>${H(n)}</option>`;
     const rankOpts = (cur, max = top) => r.ranks.map((n, i) => i <= max || i === cur ? opt(i, i + " · " + n, cur) : "").join("") + (own || cur === r.dirRank ? opt(r.dirRank, r.dirRank + " · " + r.dirGame, cur) : "");
-    const genSel = (x) => `<select data-act="gen">${opt(-1, x.rank >= r.modRank ? "по должности: " + r.ranks[x.rank] : "по играм: " + r.ranks[x.genAuto], x.gen)}${r.ranks.map((n, i) => i < r.modRank || own ? opt(i, i + " · " + n, x.gen) : "").join("")}${own ? opt(r.dirRank, r.dirRank + " · " + r.dirName, x.gen) : ""}</select>`;
+    const genSel = (x) => {
+      const g = x.gen >= 0 ? x.gen : x.rank >= r.modRank ? x.rank : x.genAuto;
+      return `<select data-act="gen">${r.ranks.map((n, i) => i < r.modRank || own ? opt(i, i + " · " + n, g) : "").join("")}${own ? opt(r.dirRank, r.dirRank + " · " + r.dirName, g) : ""}</select>`;
+    };
     const line = (x) => {
       const who = `<td>${H(x.nick || "")}${x.username ? "<br><small style='color:var(--dim)'>@" + H(x.username) + "</small>" : ""}</td>`;
       if (r.dir && x.lock) return `<tr data-id="${x.id}">${who}<td>${H(x.genName)}</td><td colspan="10" style="color:var(--dim)">меняет только создатель</td></tr>`;
