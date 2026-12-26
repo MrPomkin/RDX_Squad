@@ -962,6 +962,8 @@ html:not(.ny) .asl-head{margin-bottom:30px}
 .shp-head h2{font:800 clamp(30px,7vw,52px)/1.05 var(--display);margin:8px 0 10px;background:linear-gradient(100deg,#fff 10%,var(--or2) 45%,var(--or) 60%,#fff 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shpShine 6s linear infinite}
 .shp-head p{color:var(--muted);margin:0}
 .shp-ban{margin-top:12px!important;color:#ff8a7a!important}
+.ban-d{display:block;white-space:pre-line;margin:6px 0 12px;color:var(--dim)}
+a.ban-ap,.ax-err a.ban-ap{display:inline-flex;text-decoration:none;color:#141414}
 @keyframes shpShine{to{background-position:-220% 0}}
 .shp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .shp-card{--c:var(--or);position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 18px 20px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)),var(--panel);overflow:hidden;opacity:0;transform:translateY(18px);animation:shpIn .6s var(--ease) forwards;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
@@ -2074,19 +2076,19 @@ function account(){
   const AX = {
     ru: { login: "Вход в аккаунт RDX: введи свой @ник — код придёт в Telegram от бота RDX.", signup: "Регистрация: сначала открой бота RDX и нажми «Старт», потом введи свой @ник — придёт код.",
       need_bot: "Сначала открой бота и нажми «Старт», потом вернись сюда и запроси код снова:", exists: "Аккаунт уже есть — переключись на Log_In.", no_account: "Аккаунта нет — сначала зарегистрируйся (Sign_In).",
-      bot: "Не прошла проверка на робота — обнови страницу и попробуй ещё раз.", locked: "Сервис временно закрыт.", rate: "Слишком много попыток. Подожди час.", banned: "Доступ закрыт: ты заблокирован в RDX.", frozen: "Аккаунт заморожен и проходит проверку. Вопросы — @Mr_Wugi4.", code: "Неверный код.", expired: "Код устарел — запроси новый.", session: "Сессия устарела — войди заново.",
+      bot: "Не прошла проверка на робота — обнови страницу и попробуй ещё раз.", locked: "Сервис временно закрыт.", rate: "Слишком много попыток. Подожди час.", banned: "Аккаунт заблокирован в RDX Squad.", banF: "С", banT: "До", banEver: "бессрочно", appeal: "⚖️ Обжаловать бан", frozen: "Аккаунт заморожен и проходит проверку. Вопросы — @Mr_Wugi4.", code: "Неверный код.", expired: "Код устарел — запроси новый.", session: "Сессия устарела — войди заново.",
       mail: "Не удалось отправить письмо. Попробуй позже.", email: "Проверь адрес почты.", email_mismatch: "Почта не совпала — отправь письмо ещё раз.", err: "Ошибка сервера. Попробуй ещё раз.", sent: "Код отправлен в Telegram.",
       nomail: "Почта на сайте пока не подключена — скоро будет.", already: "Уже включено.", owner_2fa: "Создателю нельзя выключить 2FA.", owner_mail: "Создателю нельзя отвязать почту.",
       mailSent: "Письмо отправлено. Открой его на этом устройстве и нажми ссылку — сайт продолжит вход.", account: "Аккаунт", nick: "Ник в Telegram (@username)", badnick: "Введи свой ник в Telegram, например @Mr_Wugi4." },
     en: { login: "Log in to RDX: enter your @username — the RDX bot will send a code in Telegram.", signup: "Sign up: first open the RDX bot and press Start, then enter your @username to get a code.",
       need_bot: "Open the bot and press Start first, then come back and request the code again:", exists: "You already have an account — switch to Log_In.", no_account: "No account yet — sign up first (Sign_In).",
-      bot: "Bot check failed — reload the page and try again.", locked: "The service is temporarily closed.", rate: "Too many attempts. Wait an hour.", banned: "Access denied: you are banned in RDX.", frozen: "Your account is frozen and under review. Questions — @Mr_Wugi4.", code: "Wrong code.", expired: "The code expired — request a new one.", session: "Session expired — log in again.",
+      bot: "Bot check failed — reload the page and try again.", locked: "The service is temporarily closed.", rate: "Too many attempts. Wait an hour.", banned: "Your account is banned from RDX Squad.", banF: "From", banT: "Until", banEver: "permanent", appeal: "⚖️ Appeal the ban", frozen: "Your account is frozen and under review. Questions — @Mr_Wugi4.", code: "Wrong code.", expired: "The code expired — request a new one.", session: "Session expired — log in again.",
       mail: "Couldn't send the email. Try later.", email: "Check the email address.", email_mismatch: "Email didn't match — send it again.", err: "Server error. Try again.", sent: "Code sent to Telegram.",
       mailSent: "Email sent. Open it on this device and tap the link — the site will continue.", account: "Account", nick: "Telegram @username", badnick: "Enter your Telegram username, e.g. @Mr_Wugi4.",
       nomail: "Email on the site isn't connected yet — coming soon.", already: "Already on.", owner_2fa: "The creator can't turn off 2FA.", owner_mail: "The creator can't unlink the email." },
     uk: { login: "Вхід в акаунт RDX: введи свій @нік — код прийде в Telegram від бота RDX.", signup: "Реєстрація: спершу відкрий бота RDX і натисни «Старт», потім введи свій @нік — прийде код.",
       need_bot: "Спершу відкрий бота й натисни «Старт», потім повернись сюди й запроси код знову:", exists: "Акаунт уже є — перемкнись на Log_In.", no_account: "Акаунта немає — спершу зареєструйся (Sign_In).",
-      bot: "Не пройшла перевірка на робота — онови сторінку й спробуй ще раз.", locked: "Сервіс тимчасово закритий.", rate: "Забагато спроб. Зачекай годину.", banned: "Доступ закрито: тебе заблоковано в RDX.", frozen: "Акаунт заморожено, триває перевірка. Питання — @Mr_Wugi4.", code: "Неправильний код.", expired: "Код застарів — запроси новий.", session: "Сесія застаріла — увійди знову.",
+      bot: "Не пройшла перевірка на робота — онови сторінку й спробуй ще раз.", locked: "Сервіс тимчасово закритий.", rate: "Забагато спроб. Зачекай годину.", banned: "Акаунт заблоковано в RDX Squad.", banF: "З", banT: "До", banEver: "безстроково", appeal: "⚖️ Оскаржити бан", frozen: "Акаунт заморожено, триває перевірка. Питання — @Mr_Wugi4.", code: "Неправильний код.", expired: "Код застарів — запроси новий.", session: "Сесія застаріла — увійди знову.",
       mail: "Не вдалося надіслати лист. Спробуй пізніше.", email: "Перевір адресу пошти.", email_mismatch: "Пошта не збіглася — надішли лист ще раз.", err: "Помилка сервера. Спробуй ще раз.", sent: "Код надіслано в Telegram.",
       nomail: "Пошту на сайті ще не підключено — скоро буде.", already: "Уже увімкнено.", owner_2fa: "Творцю не можна вимкнути 2FA.", owner_mail: "Творцю не можна відв'язати пошту.",
       mailSent: "Лист надіслано. Відкрий його на цьому пристрої й натисни посилання — сайт продовжить вхід.", account: "Акаунт", nick: "Нік у Telegram (@username)", badnick: "Введи свій нік у Telegram, наприклад @Mr_Wugi4." },
@@ -2128,6 +2130,12 @@ function account(){
   ACC.page = { open: openPage, close: closePage };
   const step = (n) => { A.querySelectorAll(".ax-step").forEach((e) => e.hidden = e.dataset.step !== n); $("#axErr").textContent = ""; $("#axErr").classList.remove("ok"); const f = A.querySelector('.ax-step[data-step="' + n + '"] input'); if (f) setTimeout(() => f.focus(), 400); };
   const err = (e, extra) => { const m = $("#axErr"); m.classList.remove("ok"); m.textContent = ax(e) + (extra ? " " : ""); if (extra) m.append(extra); };
+  // забанен: срок и кнопка обжалования в боте RDX
+  const banTime = (iso) => { const d = new Date(Date.parse(iso) + 3 * 3600e3).toISOString(); return d.slice(8, 10) + "." + d.slice(5, 7) + "." + d.slice(0, 4) + " " + d.slice(11, 16) + " МСК"; };
+  const banDates = (b) => ax("banF") + ": " + banTime(b.from) + "\n" + ax("banT") + ": " + (b.until ? banTime(b.until) : ax("banEver"));
+  const banLink = (bot) => { const a = document.createElement("a"); a.className = "btn btn-or btn-sm ban-ap"; a.href = "https://t.me/" + (bot || CFG.bot) + "?start=appeal"; a.target = "_blank"; a.rel = "noopener"; a.textContent = ax("appeal"); return a; };
+  const banErr = (r) => { if (!r.from) return err("banned"); const d = document.createElement("span"), w = document.createElement("span"); d.className = "ban-d"; d.textContent = banDates(r); w.append(d, banLink(r.bot)); err("banned", w); };
+  ACC.banHtml = (b, bot) => '<span class="ban-d">' + banDates(b) + "</span>" + banLink(bot).outerHTML;
   const tabs = (m) => { st.mode = m; A.querySelectorAll(".ax-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === m)); $("#axH").textContent = m === "signup" ? "Sign_In" : "Log_In"; $("#axSub").textContent = ax(m); };
   const load = async (btn, fn) => { btn.classList.add("loading"); btn.disabled = true; try { await fn(); } finally { btn.classList.remove("loading"); btn.disabled = false; } };
   const saveToken = (t) => { st.token = t; try { (($("#axRem").checked) ? localStorage : sessionStorage).setItem("rdx_tok", t); localStorage.removeItem("rdx_pending"); } catch {} };
@@ -2137,6 +2145,7 @@ function account(){
     if (typeof qf === "function" && r.uri) { const qr = qf(0, "M"); qr.addData(r.uri); qr.make(); q.innerHTML = qr.createSvgTag({ cellSize: 5, margin: 2 }); q.hidden = false; } else q.hidden = true;
   };
   const next = async (r) => {
+    if (r.error === "banned") return banErr(r);
     if (!r.ok) return err(r.error === "code" && r.left != null ? "code" : r.error);
     if (r.pending) { st.pending = r.pending; try { localStorage.setItem("rdx_pending", r.pending); localStorage.setItem("rdx_rem", $("#axRem").checked ? "1" : ""); } catch {} }
     if (r.step === "email") return step("email");
@@ -2151,7 +2160,7 @@ function account(){
     const r = await api({ type: "acc_code", nick: st.nick, mode: st.mode, ...(ACC.forShop ? { shop: true } : {}) });
     if (r.ok) { step("code"); $("#axErr").textContent = ax("sent"); $("#axErr").classList.add("ok"); return; }
     if (r.error === "need_bot") { const a = document.createElement("a"); a.href = "https://t.me/" + (r.bot || CFG.bot) + "?start=site"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "@" + (r.bot || CFG.bot); return err("need_bot", a); }
-    err(r.error);
+    r.error === "banned" ? banErr(r) : err(r.error);
   }));
   $("#axVerify").addEventListener("click", (e) => load(e.currentTarget, async () => next(await api({ type: "acc_verify", nick: st.nick, code: $("#axCode").value, remember: $("#axRem").checked }))));
   $("#axBack").addEventListener("click", () => step("nick"));
@@ -2219,7 +2228,7 @@ function account(){
   async function openAccount(){
     const r = await api({ type: "acc_me", token: st.token });
     if (!r.ok) {
-      if (r.error === "session" || r.error === "banned") { forget(); slots(false); return openAuth("login"); }
+      if (r.error === "session" || r.error === "banned") { forget(); slots(false); await openAuth("login"); return r.error === "banned" ? banErr(r) : undefined; }
       return toast(ax(r.error), 4500);   // нет связи или аккаунт заморожен — вход остаётся
     }
     const me = r.me, m = me.member;
@@ -2512,7 +2521,7 @@ function account(){
     const at = decodeURIComponent((hash.match(/access_token=([^&#]+)/) || [])[1] || "");
     history.replaceState(null, "", location.pathname + location.search);
     (async () => { try { $("#axRem").checked = localStorage.getItem("rdx_rem") === "1"; } catch {} tabs("login"); await openPage(A); const r = await api({ type: "acc_email_link", pending: st.pending, access_token: at }); if (r.ok) next(r); else { step("nick"); err(r.error); } })();
-  } else if (st.token) api({ type: "acc_me", token: st.token }).then((r) => { if (r.error === "session" || r.error === "banned") forget(); else slots(true); });
+  } else if (st.token) api({ type: "acc_me", token: st.token }).then((r) => { if (r.error === "session" || r.error === "banned") forget(); else slots(true); if (r.error === "banned") openAuth("login").then(() => banErr(r)); });
 }
 
 /* ===== магазин RDX: привилегии RDX_AI, промокоды, разбан (звёзды Telegram) ===== */
@@ -2660,7 +2669,7 @@ function shop(){
   };
   const draw = () => {
     const t = L();
-    B.innerHTML = '<header class="shp-head"><p class="mono">RDX · SHOP · ⭐ TELEGRAM STARS</p><h2>' + h(t.h) + "</h2><p>" + h(t.sub) + "</p>" + (st.banned ? '<p class="shp-ban">' + h(t.banned) + "</p>" : "") + '<div class="shp-hbtn">' + (ACC.token && ACC.token() ? '<button type="button" class="btn btn-ghost btn-sm shp-find" id="shpFind">🔎 ' + h(t.find) + "</button>" : "") + '<button type="button" class="shp-tlink" data-terms>📄 ' + h(t.terms) + "</button></div></header>"
+    B.innerHTML = '<header class="shp-head"><p class="mono">RDX · SHOP · ⭐ TELEGRAM STARS</p><h2>' + h(t.h) + "</h2><p>" + h(t.sub) + "</p>" + (st.banned ? '<p class="shp-ban">' + h(t.banned) + (st.me?.ban && ACC.banHtml ? ACC.banHtml(st.me.ban, CAT.bot) : "") + "</p>" : "") + '<div class="shp-hbtn">' + (ACC.token && ACC.token() ? '<button type="button" class="btn btn-ghost btn-sm shp-find" id="shpFind">🔎 ' + h(t.find) + "</button>" : "") + '<button type="button" class="shp-tlink" data-terms>📄 ' + h(t.terms) + "</button></div></header>"
       + (st.order ? waitHtml() : "") + lookHtml() + '<div class="shp-grid">' + CAT.items.map(card).join("") + unbanCard() + donCard() + "</div>" + panel() + ordersHtml() + termsHtml();
   };
   const waitHtml = () => {
