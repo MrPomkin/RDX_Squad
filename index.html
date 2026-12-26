@@ -1907,9 +1907,10 @@ const TR = {
 };
 // звания, разделы, оружие (приходят с сервера по-русски)
 const VOC = {
-  "Рядовой": ["Private", "Рядовий"], "Ефрейтор": ["Lance Corporal", "Єфрейтор"], "Младший сержант": ["Junior Sergeant", "Молодший сержант"], "Сержант": ["Sergeant", "Сержант"], "Старшина": ["Sergeant Major", "Старшина"],
-  "Прапорщик": ["Warrant Officer", "Прапорщик"], "Лейтенант": ["Lieutenant", "Лейтенант"], "Старший лейтенант": ["Senior Lieutenant", "Старший лейтенант"], "Капитан": ["Captain", "Капітан"], "Майор": ["Major", "Майор"],
-  "Полковник": ["Colonel", "Полковник"], "Генерал": ["General", "Генерал"], "Маршал": ["Marshal", "Маршал"], "Модератор": ["Moderator", "Модератор"], "Админ": ["Admin", "Адмін"], "Создатель": ["Creator", "Творець"],
+  "Рядовой": ["Private", "Рядовий"], "Ефрейтор": ["Lance Corporal", "Єфрейтор"], "Младший сержант": ["Junior Sergeant", "Молодший сержант"], "Сержант": ["Sergeant", "Сержант"], "Старший сержант": ["Staff Sergeant", "Старший сержант"], "Старшина": ["Sergeant Major", "Старшина"],
+  "Прапорщик": ["Warrant Officer", "Прапорщик"], "Старший прапорщик": ["Chief Warrant Officer", "Старший прапорщик"], "Младший лейтенант": ["Junior Lieutenant", "Молодший лейтенант"], "Лейтенант": ["Lieutenant", "Лейтенант"], "Старший лейтенант": ["Senior Lieutenant", "Старший лейтенант"], "Капитан": ["Captain", "Капітан"], "Майор": ["Major", "Майор"],
+  "Подполковник": ["Lieutenant Colonel", "Підполковник"], "Полковник": ["Colonel", "Полковник"], "Генерал-майор": ["Major General", "Генерал-майор"], "Генерал-лейтенант": ["Lieutenant General", "Генерал-лейтенант"],
+  "Генерал-полковник": ["Colonel General", "Генерал-полковник"], "Генерал": ["General", "Генерал"], "Генерал армии": ["General of the Army", "Генерал армії"], "Маршал": ["Marshal", "Маршал"], "Модератор": ["Moderator", "Модератор"], "Админ": ["Admin", "Адмін"], "Создатель": ["Creator", "Творець"],
   "АВИА": ["AVIA", "АВІА"], "ВБ": ["IS", "ВБ"], "МОГ-1": ["MTF-1", "МОГ-1"], "МОГ-2": ["MTF-2", "МОГ-2"], "ГБР-1": ["QRF-1", "ГШР-1"], "ГБР-2": ["QRF-2", "ГШР-2"], "Альфа-1": ["Alpha-1", "Альфа-1"], "Альфа-7": ["Alpha-7", "Альфа-7"], "Омега-7": ["Omega-7", "Омега-7"], "Омега-0": ["Omega-0", "Омега-0"],
   "Экономика": ["Economy", "Економіка"], "Штурм": ["Assault", "Штурм"], "Наука": ["Science", "Наука"],
   "Северный": ["Northern", "Північний"], "Южный": ["Southern", "Південний"], "Северо-Юг": ["North-South", "Північ-Південь"], "RDX Северный": ["RDX Northern", "RDX Північний"], "RDX Южный": ["RDX Southern", "RDX Південний"], "RDX Северо-Юг": ["RDX North-South", "RDX Північ-Південь"], "звание снято": ["rank removed", "звання знято"],
@@ -2336,9 +2337,9 @@ function account(){
     const top = r.maxRank ?? r.ranks.length - 1, own = !r.dir;
     const opt = (v, n, cur) => `<option value="${H(v)}"${v === cur ? " selected" : ""}>${H(n)}</option>`;
     const rankOpts = (cur, max = top) => r.ranks.map((n, i) => i <= max || i === cur ? opt(i, i + " · " + n, cur) : "").join("");
-    const genSel = (x) => x.rank >= 13
-      ? (own && x.rank === 14 ? `<select data-act="gen">${opt(-1, "14 · " + r.ranks[14], x.gen)}${opt(15, "15 · " + r.dirName, x.gen)}</select>` : H(x.genName))
-      : `<select data-act="gen">${opt(-1, "по играм: " + r.ranks[x.genAuto], x.gen)}${r.ranks.slice(0, 13).map((n, i) => opt(i, i + " · " + n, x.gen)).join("")}</select>`;
+    const genSel = (x) => x.rank >= r.modRank
+      ? (own && x.rank === r.modRank + 1 ? `<select data-act="gen">${opt(-1, x.rank + " · " + r.ranks[x.rank], x.gen)}${opt(r.dirRank, r.dirRank + " · " + r.dirName, x.gen)}</select>` : H(x.genName))
+      : `<select data-act="gen">${opt(-1, "по играм: " + r.ranks[x.genAuto], x.gen)}${r.ranks.slice(0, r.modRank).map((n, i) => opt(i, i + " · " + n, x.gen)).join("")}</select>`;
     const line = (x) => {
       const who = `<td>${H(x.nick || "")}${x.username ? "<br><small style='color:var(--dim)'>@" + H(x.username) + "</small>" : ""}</td>`;
       if (r.dir && x.lock) return `<tr data-id="${x.id}">${who}<td>${H(x.genName)}</td><td colspan="10" style="color:var(--dim)">меняет только создатель</td></tr>`;
@@ -2361,10 +2362,10 @@ function account(){
       ${own ? `<h3 style="margin-top:18px">Последние входы</h3>${r.logins.map((x) => `<div class="acc-sess"><div>@${H(x.who)} · ${H(x.country || "—")} · <code>${H(x.ip)}</code><small>${H(x.dev || "")} · ${tm(x.created_at)}</small></div></div>`).join("") || '<p style="color:var(--dim)">Пока нет</p>'}` : ""}`;
     $("#accAdmMsg").textContent = was[0]; box.querySelector(".acc-scroll").scrollLeft = was[1];
     const doAct = async (id, act, value, what) => {
-      const x = r.members.find((q) => Number(q.id) === id) || {}, up = (act === "rank" || act === "gen") && Number(value) >= 13;
+      const x = r.members.find((q) => Number(q.id) === id) || {}, up = (act === "rank" || act === "gen") && Number(value) >= r.modRank;
       let yes = 0;
       if (up || x.staff) {
-        yes = await sure(up ? "Назначить с правами модератора и выше?" : "Это " + (x.gen === 15 ? "Креативный Директор" : x.rank === 14 ? "Админ" : "Модератор") + ". Точно?", (x.nick || "") + (x.username ? " (@" + x.username + ")" : "") + "\n" + what, up ? 3 : 1);
+        yes = await sure(up ? "Назначить с правами модератора и выше?" : "Это " + (x.gen === r.dirRank ? "Креативный Директор" : x.rank === r.modRank + 1 ? "Админ" : "Модератор") + ". Точно?", (x.nick || "") + (x.username ? " (@" + x.username + ")" : "") + "\n" + what, up ? 3 : 1);
         if (!yes) { await admin(); return $("#accAdmMsg").textContent = "Отменено, ничего не изменилось."; }
       }
       const m2 = $("#accAdmMsg"); m2.textContent = "…";
@@ -2439,7 +2440,7 @@ function account(){
       msg(String(q.text || (q.ok ? "Отправлено в бот RDX." : "Не получилось.")));
     });
   }
-  // ===== проверка удостоверения: с 6-го звания; полная (с кодом паспорта) — модераторы =====
+  // ===== проверка удостоверения: с 9-го звания; полная (с кодом паспорта) — модераторы =====
   const CHK_ERR = { forbidden: "Нет прав на эту проверку.", locked: "Слишком много неудачных проверок — проверки закрыты на час.", rate: "Слишком часто — попробуй позже.",
     format: "Коды введены неверно. Формат: ID-XXXX-XXXX, LC-XXXX-XXXX, паспорт PS-XXXX-XXXX-XXXX.", nf: "Коды не подходят.", invalid: "Документы недействительны: аннулированы или боец не в составе.",
     rank: "Этого бойца проверить нельзя по правилам полюсов.", expired: "⛔ Документ просрочен — данные не показываются. Бойцу нужно продлить документы в боте RDX.", bot: "Проверка на робота не прошла — попробуй ещё раз.", session: "Войди в аккаунт заново." };
@@ -2550,7 +2551,7 @@ function account(){
     if (b.dataset.unban) { if (confirm("Снять бан?")) await modDo("unban", Number(b.dataset.unban), ""); return; }
     if (b.dataset.ma) {
       const mid = Number(b.closest("tr").dataset.mid), k = b.dataset.ma, who = mp.data?.members.find((x) => Number(x.id) === mid);
-      const staff = !!who && !who.owner && (who.mod || who.rank >= 13), name = (who?.nick || "") + (who?.username ? " (@" + who.username + ")" : "");
+      const staff = !!who && !who.owner && (who.mod || who.rank >= mp.data.perms.modRank), name = (who?.nick || "") + (who?.username ? " (@" + who.username + ")" : "");
       if (k === "card") return modDo("card", mid, "", false);
       if (k === "games") { mp.games = mp.games === mid ? 0 : mid; return drawMod(); }
       if (k === "gx") { mp.games = 0; return drawMod(); }
