@@ -1910,7 +1910,7 @@ const VOC = {
   "Рядовой": ["Private", "Рядовий"], "Ефрейтор": ["Lance Corporal", "Єфрейтор"], "Младший сержант": ["Junior Sergeant", "Молодший сержант"], "Сержант": ["Sergeant", "Сержант"], "Старший сержант": ["Staff Sergeant", "Старший сержант"], "Старшина": ["Sergeant Major", "Старшина"],
   "Прапорщик": ["Warrant Officer", "Прапорщик"], "Старший прапорщик": ["Chief Warrant Officer", "Старший прапорщик"], "Младший лейтенант": ["Junior Lieutenant", "Молодший лейтенант"], "Лейтенант": ["Lieutenant", "Лейтенант"], "Старший лейтенант": ["Senior Lieutenant", "Старший лейтенант"], "Капитан": ["Captain", "Капітан"], "Майор": ["Major", "Майор"],
   "Подполковник": ["Lieutenant Colonel", "Підполковник"], "Полковник": ["Colonel", "Полковник"], "Генерал-майор": ["Major General", "Генерал-майор"], "Генерал-лейтенант": ["Lieutenant General", "Генерал-лейтенант"],
-  "Генерал-полковник": ["Colonel General", "Генерал-полковник"], "Генерал": ["General", "Генерал"], "Генерал армии": ["General of the Army", "Генерал армії"], "Маршал": ["Marshal", "Маршал"], "Модератор": ["Moderator", "Модератор"], "Админ": ["Admin", "Адмін"], "Создатель": ["Creator", "Творець"],
+  "Генерал-полковник": ["Colonel General", "Генерал-полковник"], "Генерал": ["General", "Генерал"], "Генерал армии": ["General of the Army", "Генерал армії"], "Маршал": ["Marshal", "Маршал"], "Модератор": ["Moderator", "Модератор"], "Админ": ["Admin", "Адмін"], "Креатив-Директор": ["Creative Director", "Креатив-Директор"], "Креативный Директор": ["Creative Director", "Креативний Директор"], "Создатель": ["Creator", "Творець"],
   "АВИА": ["AVIA", "АВІА"], "ВБ": ["IS", "ВБ"], "МОГ-1": ["MTF-1", "МОГ-1"], "МОГ-2": ["MTF-2", "МОГ-2"], "ГБР-1": ["QRF-1", "ГШР-1"], "ГБР-2": ["QRF-2", "ГШР-2"], "Альфа-1": ["Alpha-1", "Альфа-1"], "Альфа-7": ["Alpha-7", "Альфа-7"], "Омега-7": ["Omega-7", "Омега-7"], "Омега-0": ["Omega-0", "Омега-0"],
   "Экономика": ["Economy", "Економіка"], "Штурм": ["Assault", "Штурм"], "Наука": ["Science", "Наука"],
   "Северный": ["Northern", "Північний"], "Южный": ["Southern", "Південний"], "Северо-Юг": ["North-South", "Північ-Південь"], "RDX Северный": ["RDX Northern", "RDX Північний"], "RDX Южный": ["RDX Southern", "RDX Південний"], "RDX Северо-Юг": ["RDX North-South", "RDX Північ-Південь"], "звание снято": ["rank removed", "звання знято"],
@@ -1929,7 +1929,7 @@ function V(s){
   s = String(s ?? ""); if (lang === "ru") return s;
   const i = LI(); let m;
   if (VOC[s]) return VOC[s][i];
-  if ((m = /^(.+) \((\d+\/\d+)\)$/.exec(s)) && VOC[m[1]]) return VOC[m[1]][i] + " (" + m[2] + ")";
+  if ((m = /^(.+) \((\d+(?:\/\d+)?)\)$/.exec(s)) && VOC[m[1]]) return VOC[m[1]][i] + " (" + m[2] + ")";
   if ((m = /^(\S+) (Экономика|Штурм|Наука)$/u.exec(s))) return m[1] + " " + VOC[m[2]][i];
   if ((m = /^(Все разделы|Все классы орудия) \((.+)\)$/.exec(s))) return VOC[m[1]][i] + " (" + V(m[2]) + ")";
   if ((m = /^(Стажёр|Новичок|Старший|Командир|Главный) (.+?)(?:, (.+))?$/.exec(s)) && VNOUN[m[2]]) {
@@ -2336,7 +2336,7 @@ function account(){
     const was = [$("#accAdmMsg")?.textContent || "", box.querySelector(".acc-scroll")?.scrollLeft || 0];
     const top = r.maxRank ?? r.ranks.length - 1, own = !r.dir;
     const opt = (v, n, cur) => `<option value="${H(v)}"${v === cur ? " selected" : ""}>${H(n)}</option>`;
-    const rankOpts = (cur, max = top) => r.ranks.map((n, i) => i <= max || i === cur ? opt(i, i + " · " + n, cur) : "").join("");
+    const rankOpts = (cur, max = top) => r.ranks.map((n, i) => i <= max || i === cur ? opt(i, i + " · " + n, cur) : "").join("") + (own || cur === r.dirRank ? opt(r.dirRank, r.dirRank + " · " + r.dirGame, cur) : "");
     const genSel = (x) => x.rank >= r.modRank
       ? (own && x.rank === r.modRank + 1 ? `<select data-act="gen">${opt(-1, x.rank + " · " + r.ranks[x.rank], x.gen)}${opt(r.dirRank, r.dirRank + " · " + r.dirName, x.gen)}</select>` : H(x.genName))
       : `<select data-act="gen">${opt(-1, "по играм: " + r.ranks[x.genAuto], x.gen)}${r.ranks.slice(0, r.modRank).map((n, i) => opt(i, i + " · " + n, x.gen)).join("")}</select>`;
@@ -2345,7 +2345,7 @@ function account(){
       if (r.dir && x.lock) return `<tr data-id="${x.id}">${who}<td>${H(x.genName)}</td><td colspan="10" style="color:var(--dim)">меняет только создатель</td></tr>`;
       return `<tr data-id="${x.id}">${who}
         <td>${x.owner ? "👑 Создатель" : genSel(x)}</td>
-        <td>${x.owner ? "👑" : `<select data-act="rank">${rankOpts(x.rank)}</select>`}</td>
+        <td>${x.owner ? "👑" : `<select data-act="rank">${rankOpts(x.ac)}</select>`}</td>
         <td>${x.owner || !own ? "—" : `<select data-act="pole">${(r.poles || []).map(([v, n]) => opt(v, n, x.pole)).join("")}</select>`}</td>
         <td>${x.owner ? "—" : (r.games || []).map((g) => `<label style="display:block;white-space:nowrap;font-size:.85em">${H(g)} <select data-gr="${H(g)}"><option value="">—</option>${rankOpts(x.gr?.[g])}</select></label>`).join("")}</td>
         <td>${x.owner ? "—" : `<select data-act="chance">${Array.from({ length: 11 }, (_, i) => i * 10).map((v) => `<option value="${v}"${v === x.chance ? " selected" : ""}>${v}%</option>`).join("")}</select>`}</td>
