@@ -123,7 +123,7 @@ body.menu .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 body.menu .mmenu{clip-path:circle(150% at calc(100% - 40px) 34px)}
 .mmenu a{font:900 clamp(30px,9vw,48px)/1.3 var(--display);text-decoration:none;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .5s var(--ease)}
 body.menu .mmenu a{opacity:1;transform:none}
-body.menu .mmenu a:nth-child(2){transition-delay:.06s}body.menu .mmenu a:nth-child(3){transition-delay:.12s}body.menu .mmenu a:nth-child(4){transition-delay:.18s}body.menu .mmenu a:nth-child(5){transition-delay:.24s}body.menu .mmenu a:nth-child(6){transition-delay:.3s}
+body.menu .mmenu a:nth-child(2){transition-delay:.06s}body.menu .mmenu a:nth-child(3){transition-delay:.12s}body.menu .mmenu a:nth-child(4){transition-delay:.18s}body.menu .mmenu a:nth-child(5){transition-delay:.24s}body.menu .mmenu a:nth-child(6){transition-delay:.3s}body.menu .mmenu a:nth-child(7){transition-delay:.36s}body.menu .mmenu a:nth-child(8){transition-delay:.42s}
 @media (max-width:900px){.links{display:none}.burger{margin-left:auto}.nav .btn-sm{display:none}}
 
 /* кнопки */
@@ -1097,6 +1097,22 @@ a.ban-ap,.ax-err a.ban-ap{display:inline-flex;text-decoration:none;color:#141414
 @media (max-width:520px){.shp-grid{grid-template-columns:1fr}.shp-chips button{min-width:calc(33% - 6px);flex:1}.shp-o{grid-template-columns:1fr auto;}.shp-o span:last-child{grid-column:1/-1}}
 html.lite .shp-art::before,html.lite .shp-art svg,html.lite .shp-art *,html.lite .shp-head h2,html.lite .shp-card::before{animation:none!important}
 @media (prefers-reduced-motion:reduce){.shp-card,.shp-panel,.shp-art::before,.shp-art svg,.shp-art *,.shp-head h2{animation:none!important;opacity:1!important;transform:none!important}.shp-card::before{animation:none!important}}
+/* правила использования */
+.rul-box{max-width:760px}
+.rul-head h2{margin:8px 0 12px;font:900 clamp(26px,6.6vw,46px)/1.1 var(--display)}
+.rul-head p:last-child{margin:0;max-width:56ch;color:var(--muted);line-height:1.55}
+.rul-tabs{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 0;border-bottom:1px solid var(--line2)}
+.rul-tabs button{padding:14px 8px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--muted);font:700 15px/1.2 var(--body);cursor:pointer}
+.rul-tabs button:hover{color:var(--ink)}.rul-tabs [aria-selected=true]{color:var(--ink);border-color:var(--or)}
+.rul-tabs button:focus-visible{outline:2px solid var(--or2);outline-offset:-4px}
+.rul-lead{margin:20px 0 6px;color:var(--or2);line-height:1.5}
+.rul-list{list-style:none;margin:0;padding:0;counter-reset:r}
+.rul-list li{counter-increment:r;position:relative;padding:18px 0 18px 46px;border-bottom:1px solid var(--line)}
+.rul-list li::before{content:counter(r);position:absolute;left:0;top:19px;color:var(--or);font:600 15px/1.45 var(--mono)}
+.rul-list b{display:block;font-size:17px;line-height:1.35}.rul-list p{margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.6}
+.rul-ver{margin:20px 0 0;color:var(--dim)}
+.f-agr{grid-column:1/-1}.f-agr[hidden]{display:none}.f-agree{margin-top:0;font-size:14px}.f-agree+.f-note{margin:8px 0 0 28px;max-width:none}.f-agree+.f-note a{color:var(--or2)}
+@media (max-width:520px){.rul-tabs{grid-template-columns:1fr 1fr;border:0;gap:0 10px}.rul-tabs button{border-bottom:2px solid var(--line2);margin:0}.rul-list li{padding-left:34px}}
 /* ===== Новый год: с 1 декабря по 3 января (копия сайта без него — Seals_Manager/site_backups) ===== */
 .ny-s3d{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 html:not(.ny) .ny-s3d,html:not(.ny) .ny-lights,html:not(.ny) .ny-greet,html:not(.ny) .ny-eave,html:not(.ny) .ny-drift{display:none}
@@ -1274,6 +1290,10 @@ html.lite .ny-s3d{display:none}
   <button type="button" class="ax-close" data-close aria-label="Закрыть">✕</button>
   <div class="ax-box wide asl-box" id="asltBody"></div>
 </div>
+<div class="axp rul" id="rulesx" role="dialog" aria-modal="true" aria-label="Правила использования" hidden>
+  <button type="button" class="ax-close" data-close aria-label="Закрыть">✕</button>
+  <div class="ax-box wide rul-box" id="rulesBody"></div>
+</div>
 <div class="cur" id="cur"></div>
 <div class="cur-ring" id="ring"><span id="ringTxt"></span></div>
 <canvas id="trail"></canvas>
@@ -1306,6 +1326,7 @@ html.lite .ny-s3d{display:none}
   <a href="#apply" data-i18n="nav.apply">Заявка</a>
   <a href="#help" data-i18n="nav.help">Нужна помощь</a>
   <a href="#shop" data-i18n="nav.shop">Магазин</a>
+  <a href="#rules" data-i18n="nav.rules">Правила использования</a>
   <a href="#" id="guideGo"><i></i><span data-i18n="nav.guide">О RDX</span></a>
   <a href="#" class="tg-link or" target="_blank" rel="noopener"><i class="tgi"></i> <span data-i18n="nav.bot">Открыть бота</span></a>
   <span class="acc-slot m"><a href="#" class="acc-open" data-mode="login">Log_In</a><a href="#" class="acc-open" data-mode="signup">Sign_In</a></span>
@@ -1519,6 +1540,8 @@ html.lite .ny-s3d{display:none}
             </div>
             <p class="f-note unit-inv" data-i18n="f.unittop">Омеги-7 и Омеги-0 в списке нет: туда приглашает создатель.</p></div>
           <div class="fld full"><textarea id="a_why" name="why" placeholder=" " required maxlength="1200"></textarea><label for="a_why" data-i18n="f.why">О себе: почему RDX</label><i class="bar"></i></div>
+          <div class="f-agr" id="agreeFld"><label class="shp-agree f-agree"><input type="checkbox" name="rules" id="a_rules"><span data-i18n="f.agree">Я прочитал и принимаю <a href="#rules-squad">условия сквада</a> и буду выполнять обязанности бойца</span></label>
+            <p class="f-note" data-i18n="f.agreebots">Подавая заявку, ты также подтверждаешь <a href="#rules-bots">правила использования ботов RDX</a>.</p></div>
         </div>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="f-err" id="applyErr" role="alert"></p>
@@ -1679,7 +1702,7 @@ function wflush(){
 /* ===== языки ===== */
 const I18N = {
   ru: {
-    "nav.about":"Кто мы","nav.gallery":"Снимки","nav.apply":"Заявка","nav.help":"Нужна помощь","nav.shop":"Магазин","nav.guide":"О RDX","nav.bot":"Открыть бота","o.1":"РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ","o.2":"ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ","o.3":"РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА","o.4":"ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ","o.5":"НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА","o.6":"НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ","f.tzK":"UTC+2 / Калининград","f.tzM":"UTC+3 / Москва","f.tzE":"Европа","f.tzO":"Другое","lite.t":"Оптимизированный режим","lite.d":"Меньше эффектов — плавнее на слабых телефонах","lite.on":"Включён оптимизированный режим","lite.off":"Оптимизированный режим выключен",
+    "nav.about":"Кто мы","nav.gallery":"Снимки","nav.apply":"Заявка","nav.help":"Нужна помощь","nav.shop":"Магазин","nav.rules":"Правила использования","nav.guide":"О RDX","nav.bot":"Открыть бота","o.1":"РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ &nbsp;·&nbsp; РЕЙДЫ · ЗАХВАТ","o.2":"ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ &nbsp;·&nbsp; ЭКОНОМИКА · ШТУРМ","o.3":"РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА &nbsp;·&nbsp; РЕВОЛЬВЕРЫ И ВЗРЫВЧАТКА","o.4":"ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ &nbsp;·&nbsp; ЦЕПНАЯ РЕАКЦИЯ","o.5":"НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА &nbsp;·&nbsp; НАУКА · ЭКОНОМИКА","o.6":"НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ &nbsp;·&nbsp; НАБОР ОТКРЫТ","f.tzK":"UTC+2 / Калининград","f.tzM":"UTC+3 / Москва","f.tzE":"Европа","f.tzO":"Другое","lite.t":"Оптимизированный режим","lite.d":"Меньше эффектов — плавнее на слабых телефонах","lite.on":"Включён оптимизированный режим","lite.off":"Оптимизированный режим выключен",
     "hero.tag1":"Animal Company","hero.tag2":"Сквад","hero.tag3":"Набор открыт",
     "hero.lead":"<b>Revolvers and Explosives.</b> Мы исследуем каждый уголок Animal Company, проводим регулярные рейды и захватываем позиции других кланов.",
     "hero.apply":"Подать заявку","hero.bot":"Открыть бота","hero.scroll":"Листай",
@@ -1700,7 +1723,7 @@ const I18N = {
     "dir.2m":"10 подразделений →","f.unit":"Подразделение Штурма","f.unithint":"Куда хочешь попасть. Назначение подтверждает создатель.","f.unitmore":"Кто чем занимается","f.unitany":"Пусть решит командование","f.unittop":"Омеги-7 и Омеги-0 в списке нет: туда приглашает создатель.","f.weapon":"Любимое оружие","f.w0":"РПГ","f.w5":"Гранатомёт","f.wother":"Нет в списке? Укажите своё оружие","f.w1":"Медик","f.w2":"Ближний бой","f.w3":"Револьверы","f.w4":"Гранаты","f.wreq":"Выбери любимое оружие","f.dept":"Отдел (обязательно)","f.d0":"💰 Экономика","f.d1":"⚔️ Штурм","f.d2":"🔬 Наука","f.dreq":"Выбери отдел, в который хочешь вступить","f.pole":"Полюс RDX (обязательно)","f.pn":"🧭 Северный","f.ps":"🧭 Южный","f.preq":"Выбери полюс — Северный или Южный","f.phint":"Северный — документы может проверить боец твоего звания и выше. Южный — только тот, кто выше тебя на 2 звания.","f.num":"Номер заявки","f.code":"Секретный код — сохрани его. По нему можно изменить заявку, пока её не рассмотрели. Никому не показывай.","f.copy":"Скопировать код","f.editlink":"Ошибся в заявке? Изменить по коду","f.editcode":"Код заявки (RDX-XXXXX-…)","f.load":"Открыть заявку","f.editing":"Изменение заявки №","f.save":"Сохранить изменения","f.saved":"Изменения сохранены — командиры уже видят обновлённую анкету.","f.badcode":"Код не подошёл. Проверь его и попробуй ещё раз.","f.locked":"Эту заявку уже рассмотрели — изменить её нельзя. Напиши командирам в боте.","f.cancel":"Отмена","f.new":"Новая заявка","f.exp":"Сколько играешь","f.e1":"меньше месяца","f.e2":"1–6 месяцев","f.e3":"полгода+","f.e4":"больше года",
     "f.why":"О себе: почему RDX","f.note":"Ответ придёт от бота RDX в Telegram — открой его и нажми «Старт», иначе бот не сможет тебе написать.",
     "f.send":"Отправить заявку","f.doneh":"Заявка у нас","f.donep":"Ответ придёт от бота RDX. Если ещё не открыл его — сделай это сейчас.",
-    "f.req":"Заполни ник и пару слов о себе","f.games":"Игры (обязательно, можно несколько)","f.gameshint":"Игры, в которые играешь от 3 дней в неделю и в которых хочешь участвовать вместе с RDX.","f.greq":"Отметь игры, в которых хочешь участвовать с RDX","f.gate":"Подать заявку можно только из аккаунта RDX с подтверждённой почтой: войди (Log_In) или зарегистрируйся (Sign_In).","f.login":"Сначала войди в аккаунт RDX — без него заявку не отправить.","f.email":"Подтверди почту в аккаунте (раздел «Безопасность»), потом отправь заявку.","f.member":"Ты уже в составе RDX.","f.open":"У тебя уже есть заявка на рассмотрении — дождись решения.","f.owner":"Создателю заявка не нужна.","f.tgbad":"Telegram-ник: латиница, цифры и _, от 5 символов","f.fail":"Не получилось отправить. Попробуй ещё раз или подай заявку через бота.","f.rate":"Слишком много заявок. Попробуй позже.",
+    "f.agree":"Я прочитал и принимаю <a href=\"#rules-squad\">условия сквада</a> и буду выполнять обязанности бойца","f.agreebots":"Подавая заявку, ты также подтверждаешь <a href=\"#rules-bots\">правила использования ботов RDX</a>.","f.areq":"Прими условия сквада — поставь галочку","f.req":"Заполни ник и пару слов о себе","f.games":"Игры (обязательно, можно несколько)","f.gameshint":"Игры, в которые играешь от 3 дней в неделю и в которых хочешь участвовать вместе с RDX.","f.greq":"Отметь игры, в которых хочешь участвовать с RDX","f.gate":"Подать заявку можно только из аккаунта RDX с подтверждённой почтой: войди (Log_In) или зарегистрируйся (Sign_In).","f.login":"Сначала войди в аккаунт RDX — без него заявку не отправить.","f.email":"Подтверди почту в аккаунте (раздел «Безопасность»), потом отправь заявку.","f.member":"Ты уже в составе RDX.","f.open":"У тебя уже есть заявка на рассмотрении — дождись решения.","f.owner":"Создателю заявка не нужна.","f.tgbad":"Telegram-ник: латиница, цифры и _, от 5 символов","f.fail":"Не получилось отправить. Попробуй ещё раз или подай заявку через бота.","f.rate":"Слишком много заявок. Попробуй позже.",
     "help.idx":"Поддержка","help.h":"Нужна помощь","help.p":"Всё решается через бота RDX в Telegram: заявки, обжалование бана и вопросы к RDX_AI.",
     "help.c1h":"Обжаловать бан","help.c1p":"Считаешь, что тебя забанили зря? Опиши ситуацию — командиры пересмотрят.",
     "help.c2h":"Спросить RDX_AI","help.c2p":"ИИ-помощник сквада: подскажет по игре, правилам и заявке. На обычном тарифе — 5 вопросов.",
@@ -1713,7 +1736,7 @@ const I18N = {
     "fin.tag":"Конец досье","fin.sub":"RDX Squad · Animal Company","foot.na":"Фан-сквад. Не связан с разработчиками Animal Company.","toast.copy":"Скопировано"
   },
   en: {
-    "nav.about":"Who we are","nav.gallery":"Shots","nav.apply":"Apply","nav.help":"Need help","nav.shop":"Shop","nav.guide":"About RDX","nav.bot":"Open the bot","o.1":"RAIDS · CAPTURE &nbsp;·&nbsp; RAIDS · CAPTURE &nbsp;·&nbsp; RAIDS · CAPTURE","o.2":"ECONOMY · ASSAULT &nbsp;·&nbsp; ECONOMY · ASSAULT &nbsp;·&nbsp; ECONOMY · ASSAULT","o.3":"REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES","o.4":"CHAIN REACTION &nbsp;·&nbsp; CHAIN REACTION &nbsp;·&nbsp; CHAIN REACTION","o.5":"SCIENCE · ECONOMY &nbsp;·&nbsp; SCIENCE · ECONOMY &nbsp;·&nbsp; SCIENCE · ECONOMY","o.6":"RECRUITING OPEN &nbsp;·&nbsp; RECRUITING OPEN &nbsp;·&nbsp; RECRUITING OPEN","f.tzK":"UTC+2 / Kaliningrad","f.tzM":"UTC+3 / Moscow","f.tzE":"Europe","f.tzO":"Other","lite.t":"Optimized mode","lite.d":"Fewer effects — smoother on weaker phones","lite.on":"Optimized mode is on","lite.off":"Optimized mode is off",
+    "nav.about":"Who we are","nav.gallery":"Shots","nav.apply":"Apply","nav.help":"Need help","nav.shop":"Shop","nav.rules":"Terms of use","nav.guide":"About RDX","nav.bot":"Open the bot","o.1":"RAIDS · CAPTURE &nbsp;·&nbsp; RAIDS · CAPTURE &nbsp;·&nbsp; RAIDS · CAPTURE","o.2":"ECONOMY · ASSAULT &nbsp;·&nbsp; ECONOMY · ASSAULT &nbsp;·&nbsp; ECONOMY · ASSAULT","o.3":"REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES &nbsp;·&nbsp; REVOLVERS AND EXPLOSIVES","o.4":"CHAIN REACTION &nbsp;·&nbsp; CHAIN REACTION &nbsp;·&nbsp; CHAIN REACTION","o.5":"SCIENCE · ECONOMY &nbsp;·&nbsp; SCIENCE · ECONOMY &nbsp;·&nbsp; SCIENCE · ECONOMY","o.6":"RECRUITING OPEN &nbsp;·&nbsp; RECRUITING OPEN &nbsp;·&nbsp; RECRUITING OPEN","f.tzK":"UTC+2 / Kaliningrad","f.tzM":"UTC+3 / Moscow","f.tzE":"Europe","f.tzO":"Other","lite.t":"Optimized mode","lite.d":"Fewer effects — smoother on weaker phones","lite.on":"Optimized mode is on","lite.off":"Optimized mode is off",
     "hero.tag1":"Animal Company","hero.tag2":"Squad","hero.tag3":"Recruiting",
     "hero.lead":"<b>Revolvers and Explosives.</b> We explore every corner of Animal Company, run regular raids and take over the positions of other clans.",
     "hero.apply":"Apply now","hero.bot":"Open the bot","hero.scroll":"Scroll",
@@ -1733,7 +1756,7 @@ const I18N = {
     "dir.2m":"10 units →","f.unit":"Assault unit","f.unithint":"Where you want to serve. The creator confirms the assignment.","f.unitmore":"What each unit does","f.unitany":"Let command decide","f.unittop":"Omega-7 and Omega-0 are not on the list: the creator invites people there.","f.weapon":"Favourite weapon","f.w0":"RPG","f.w5":"Grenade launcher","f.wother":"Not listed? Enter your weapon","f.w1":"Medic","f.w2":"Melee","f.w3":"Revolvers","f.w4":"Grenades","f.wreq":"Pick your favourite weapon","f.dept":"Department (required)","f.d0":"💰 Economy","f.d1":"⚔️ Assault","f.d2":"🔬 Science","f.dreq":"Pick the department you want to join","f.pole":"RDX pole (required)","f.pn":"🧭 Northern","f.ps":"🧭 Southern","f.preq":"Pick a pole — Northern or Southern","f.phint":"Northern — your documents can be checked by anyone of your rank or higher. Southern — only by someone 2 ranks above you.","f.num":"Application number","f.code":"Secret code — save it. You can edit the application with it until it is reviewed. Never share it.","f.copy":"Copy code","f.editlink":"Made a mistake? Edit with your code","f.editcode":"Application code (RDX-XXXXX-…)","f.load":"Open application","f.editing":"Editing application #","f.save":"Save changes","f.saved":"Saved — the commanders already see the updated form.","f.badcode":"That code didn't work. Check it and try again.","f.locked":"This application has already been reviewed and can no longer be edited. Message the commanders in the bot.","f.cancel":"Cancel","f.new":"New application","f.exp":"Playing for","f.e1":"under a month","f.e2":"1–6 months","f.e3":"6 months+","f.e4":"over a year",
     "f.why":"About you: why RDX","f.note":"The reply comes from the RDX bot in Telegram — open it and press Start, otherwise it can't message you.",
     "f.send":"Send application","f.doneh":"Got it","f.donep":"The RDX bot will reply. If you haven't opened it yet, do it now.",
-    "f.req":"Fill in nickname and a few words about you","f.games":"Games (required, several allowed)","f.gameshint":"Games you play 3+ days a week and want to take part in with RDX.","f.greq":"Tick the games you want to play with RDX","f.gate":"You can apply only from an RDX account with a confirmed email: Log_In or Sign_In.","f.login":"Log in to your RDX account first — you can't apply without it.","f.email":"Confirm your email in the account (Security section), then send the application.","f.member":"You're already in RDX.","f.open":"You already have an application under review — wait for the decision.","f.owner":"The founder doesn't need to apply.","f.tgbad":"Telegram username: latin letters, digits and _, 5+ characters","f.fail":"Couldn't send. Try again or apply through the bot.","f.rate":"Too many applications. Try later.",
+    "f.agree":"I have read and accept the <a href=\"#rules-squad\">squad terms</a> and will carry out the duties of a member","f.agreebots":"By applying you also accept the <a href=\"#rules-bots\">RDX bot rules</a>.","f.areq":"Accept the squad terms by ticking the box","f.req":"Fill in nickname and a few words about you","f.games":"Games (required, several allowed)","f.gameshint":"Games you play 3+ days a week and want to take part in with RDX.","f.greq":"Tick the games you want to play with RDX","f.gate":"You can apply only from an RDX account with a confirmed email: Log_In or Sign_In.","f.login":"Log in to your RDX account first — you can't apply without it.","f.email":"Confirm your email in the account (Security section), then send the application.","f.member":"You're already in RDX.","f.open":"You already have an application under review — wait for the decision.","f.owner":"The founder doesn't need to apply.","f.tgbad":"Telegram username: latin letters, digits and _, 5+ characters","f.fail":"Couldn't send. Try again or apply through the bot.","f.rate":"Too many applications. Try later.",
     "help.idx":"Support","help.h":"Need help","help.p":"Everything goes through the RDX bot in Telegram: applications, ban appeals and RDX_AI.",
     "help.c1h":"Appeal a ban","help.c1p":"Think you were banned by mistake? Describe what happened — commanders will review it.",
     "help.c2h":"Ask RDX_AI","help.c2p":"The squad's AI helper: game, rules and applications. Free plan — 5 questions.",
@@ -1746,7 +1769,7 @@ const I18N = {
     "fin.tag":"End of dossier","fin.sub":"RDX Squad · Animal Company","foot.na":"Fan squad. Not affiliated with the Animal Company developers.","toast.copy":"Copied"
   },
   uk: {
-    "nav.about":"Хто ми","nav.gallery":"Знімки","nav.apply":"Заявка","nav.help":"Потрібна допомога","nav.shop":"Магазин","nav.guide":"Про RDX","nav.bot":"Відкрити бота","o.1":"РЕЙДИ · ЗАХОПЛЕННЯ &nbsp;·&nbsp; РЕЙДИ · ЗАХОПЛЕННЯ &nbsp;·&nbsp; РЕЙДИ · ЗАХОПЛЕННЯ","o.2":"ЕКОНОМІКА · ШТУРМ &nbsp;·&nbsp; ЕКОНОМІКА · ШТУРМ &nbsp;·&nbsp; ЕКОНОМІКА · ШТУРМ","o.3":"РЕВОЛЬВЕРИ Й ВИБУХІВКА &nbsp;·&nbsp; РЕВОЛЬВЕРИ Й ВИБУХІВКА &nbsp;·&nbsp; РЕВОЛЬВЕРИ Й ВИБУХІВКА","o.4":"ЛАНЦЮГОВА РЕАКЦІЯ &nbsp;·&nbsp; ЛАНЦЮГОВА РЕАКЦІЯ &nbsp;·&nbsp; ЛАНЦЮГОВА РЕАКЦІЯ","o.5":"НАУКА · ЕКОНОМІКА &nbsp;·&nbsp; НАУКА · ЕКОНОМІКА &nbsp;·&nbsp; НАУКА · ЕКОНОМІКА","o.6":"НАБІР ВІДКРИТО &nbsp;·&nbsp; НАБІР ВІДКРИТО &nbsp;·&nbsp; НАБІР ВІДКРИТО","f.tzK":"UTC+2 / Калінінград","f.tzM":"UTC+3 / Москва","f.tzE":"Європа","f.tzO":"Інше","lite.t":"Оптимізований режим","lite.d":"Менше ефектів — плавніше на слабких телефонах","lite.on":"Увімкнено оптимізований режим","lite.off":"Оптимізований режим вимкнено",
+    "nav.about":"Хто ми","nav.gallery":"Знімки","nav.apply":"Заявка","nav.help":"Потрібна допомога","nav.shop":"Магазин","nav.rules":"Правила використання","nav.guide":"Про RDX","nav.bot":"Відкрити бота","o.1":"РЕЙДИ · ЗАХОПЛЕННЯ &nbsp;·&nbsp; РЕЙДИ · ЗАХОПЛЕННЯ &nbsp;·&nbsp; РЕЙДИ · ЗАХОПЛЕННЯ","o.2":"ЕКОНОМІКА · ШТУРМ &nbsp;·&nbsp; ЕКОНОМІКА · ШТУРМ &nbsp;·&nbsp; ЕКОНОМІКА · ШТУРМ","o.3":"РЕВОЛЬВЕРИ Й ВИБУХІВКА &nbsp;·&nbsp; РЕВОЛЬВЕРИ Й ВИБУХІВКА &nbsp;·&nbsp; РЕВОЛЬВЕРИ Й ВИБУХІВКА","o.4":"ЛАНЦЮГОВА РЕАКЦІЯ &nbsp;·&nbsp; ЛАНЦЮГОВА РЕАКЦІЯ &nbsp;·&nbsp; ЛАНЦЮГОВА РЕАКЦІЯ","o.5":"НАУКА · ЕКОНОМІКА &nbsp;·&nbsp; НАУКА · ЕКОНОМІКА &nbsp;·&nbsp; НАУКА · ЕКОНОМІКА","o.6":"НАБІР ВІДКРИТО &nbsp;·&nbsp; НАБІР ВІДКРИТО &nbsp;·&nbsp; НАБІР ВІДКРИТО","f.tzK":"UTC+2 / Калінінград","f.tzM":"UTC+3 / Москва","f.tzE":"Європа","f.tzO":"Інше","lite.t":"Оптимізований режим","lite.d":"Менше ефектів — плавніше на слабких телефонах","lite.on":"Увімкнено оптимізований режим","lite.off":"Оптимізований режим вимкнено",
     "hero.tag1":"Animal Company","hero.tag2":"Сквад","hero.tag3":"Набір відкрито",
     "hero.lead":"<b>Revolvers and Explosives.</b> Ми досліджуємо кожен куточок Animal Company, проводимо регулярні рейди та захоплюємо позиції інших кланів.",
     "hero.apply":"Подати заявку","hero.bot":"Відкрити бота","hero.scroll":"Гортай",
@@ -1766,7 +1789,7 @@ const I18N = {
     "dir.2m":"10 підрозділів →","f.unit":"Підрозділ Штурму","f.unithint":"Куди хочеш потрапити. Призначення підтверджує творець.","f.unitmore":"Хто чим займається","f.unitany":"Хай вирішить командування","f.unittop":"Омеги-7 й Омеги-0 у списку немає: туди запрошує творець.","f.weapon":"Улюблена зброя","f.w0":"РПГ","f.w5":"Гранатомет","f.wother":"Немає в списку? Вкажіть свою зброю","f.w1":"Медик","f.w2":"Ближній бій","f.w3":"Револьвери","f.w4":"Гранати","f.wreq":"Обери улюблену зброю","f.dept":"Відділ (обов'язково)","f.d0":"💰 Економіка","f.d1":"⚔️ Штурм","f.d2":"🔬 Наука","f.dreq":"Обери відділ, до якого хочеш вступити","f.pole":"Полюс RDX (обов'язково)","f.pn":"🧭 Північний","f.ps":"🧭 Південний","f.preq":"Обери полюс — Північний або Південний","f.phint":"Північний — документи може перевірити боєць твого звання і вище. Південний — лише той, хто вище за тебе на 2 звання.","f.num":"Номер заявки","f.code":"Секретний код — збережи його. За ним можна змінити заявку, поки її не розглянули. Нікому не показуй.","f.copy":"Скопіювати код","f.editlink":"Помилився в заявці? Змінити за кодом","f.editcode":"Код заявки (RDX-XXXXX-…)","f.load":"Відкрити заявку","f.editing":"Зміна заявки №","f.save":"Зберегти зміни","f.saved":"Зміни збережено — командири вже бачать оновлену анкету.","f.badcode":"Код не підійшов. Перевір і спробуй ще раз.","f.locked":"Цю заявку вже розглянули — змінити її не можна. Напиши командирам у боті.","f.cancel":"Скасувати","f.new":"Нова заявка","f.exp":"Скільки граєш","f.e1":"менше місяця","f.e2":"1–6 місяців","f.e3":"пів року+","f.e4":"понад рік",
     "f.why":"Про себе: чому RDX","f.note":"Відповідь прийде від бота RDX у Telegram — відкрий його й натисни «Старт».",
     "f.send":"Надіслати заявку","f.doneh":"Заявка в нас","f.donep":"Відповідь прийде від бота RDX.",
-    "f.req":"Заповни нік і пару слів про себе","f.games":"Ігри (обов'язково, можна кілька)","f.gameshint":"Ігри, в які граєш від 3 днів на тиждень і в яких хочеш брати участь разом з RDX.","f.greq":"Познач ігри, в яких хочеш брати участь з RDX","f.gate":"Подати заявку можна лише з акаунта RDX з підтвердженою поштою: увійди (Log_In) або зареєструйся (Sign_In).","f.login":"Спершу увійди в акаунт RDX — без нього заявку не надіслати.","f.email":"Підтверди пошту в акаунті (розділ «Безпека»), потім надішли заявку.","f.member":"Ти вже у складі RDX.","f.open":"У тебе вже є заявка на розгляді — дочекайся рішення.","f.owner":"Засновнику заявка не потрібна.","f.tgbad":"Telegram-нік: латиниця, цифри та _, від 5 символів","f.fail":"Не вдалося надіслати. Спробуй ще раз або через бота.","f.rate":"Забагато заявок. Спробуй пізніше.",
+    "f.agree":"Я прочитав і приймаю <a href=\"#rules-squad\">умови сквада</a> і виконуватиму обов'язки бійця","f.agreebots":"Подаючи заявку, ти також підтверджуєш <a href=\"#rules-bots\">правила використання ботів RDX</a>.","f.areq":"Прийми умови сквада — постав галочку","f.req":"Заповни нік і пару слів про себе","f.games":"Ігри (обов'язково, можна кілька)","f.gameshint":"Ігри, в які граєш від 3 днів на тиждень і в яких хочеш брати участь разом з RDX.","f.greq":"Познач ігри, в яких хочеш брати участь з RDX","f.gate":"Подати заявку можна лише з акаунта RDX з підтвердженою поштою: увійди (Log_In) або зареєструйся (Sign_In).","f.login":"Спершу увійди в акаунт RDX — без нього заявку не надіслати.","f.email":"Підтверди пошту в акаунті (розділ «Безпека»), потім надішли заявку.","f.member":"Ти вже у складі RDX.","f.open":"У тебе вже є заявка на розгляді — дочекайся рішення.","f.owner":"Засновнику заявка не потрібна.","f.tgbad":"Telegram-нік: латиниця, цифри та _, від 5 символів","f.fail":"Не вдалося надіслати. Спробуй ще раз або через бота.","f.rate":"Забагато заявок. Спробуй пізніше.",
     "help.idx":"Підтримка","help.h":"Потрібна допомога","help.p":"Усе вирішується через бота RDX у Telegram.",
     "help.c1h":"Оскаржити бан","help.c1p":"Вважаєш, що бан помилковий? Опиши ситуацію.",
     "help.c2h":"Запитати RDX_AI","help.c2p":"ІІ-помічник скваду. На звичайному тарифі — 5 питань.",
@@ -2150,7 +2173,7 @@ function account(){
   ACC.call = api; ACC.token = () => st.token; ACC.login = (forShop) => openAuth("login", forShop === true); ACC.open = () => openAccount(); ACC.forShop = false;
   const W = $("#axw"), A = $("#authx"), C = $("#accx");
   trWatch(A); trWatch(C); $$(".acc-slot").forEach(trWatch);
-  ACC.relang = () => { trTree(A); $$(".acc-slot").forEach(trTree); tabs(st.mode); slots(slotsOn); $("#axErr").textContent = ""; if (!C.hidden) openAccount(); ACC.shopRelang?.(); };
+  ACC.relang = () => { trTree(A); $$(".acc-slot").forEach(trTree); tabs(st.mode); slots(slotsOn); $("#axErr").textContent = ""; if (!C.hidden) openAccount(); ACC.shopRelang?.(); ACC.rulesRelang?.(); };
   let busy = false;
   // переход: клинья падают сверху в 3D, закрывают экран — и открывается страница
   const openPage = (el) => new Promise((res) => {
@@ -2842,7 +2865,159 @@ function shop(){
   addEventListener("hashchange", fromHash);
   document.addEventListener("click", (e) => { const a = e.target.closest('a[href="#shop"]'); if (!a) return; e.preventDefault(); document.body.classList.remove("menu"); open(); });
   ACC.shopRelang = () => { if (!P.hidden) draw(); };
+  ACC.shopTerms = () => L().T;
   setTimeout(fromHash, 300);
+}
+
+/* ===== правила использования: сквад, боты, магазин, сайт ===== */
+function rules(){
+  const P = $("#rulesx"), B = $("#rulesBody"), KEYS = ["squad", "bots", "shop", "site"];
+  const TX = {
+    ru: { h: "Правила использования", sub: "Что можно, что нельзя и кто за что отвечает. Действуют для сквада, ботов, магазина и сайта RDX.", tabs: ["Сквад", "Боты", "Магазин", "Сайт и данные"], ver: "Версия от 29.12.2026",
+      lead: { squad: "Их принимает каждый, кто подаёт заявку в RDX Squad.", bots: "Используя ботов, ты автоматически подтверждаешь эти правила.", shop: "Их принимает покупатель при оформлении заказа.", site: "Действуют для всех, кто открывает сайт и заводит аккаунт." },
+      squad: [
+        ["Что такое RDX Squad", "RDX Squad — добровольное объединение игроков в Animal Company, GillaVR и J.O.B VR. Это не компания, не официальная организация и не работодатель. Сквад ведёт создатель @Mr_Wugi4 — частное лицо. С разработчиками игр, Telegram и Discord сквад не связан."],
+        ["Вступление", "Вступить можно бесплатно. Пиши в заявке правду: за ложные данные заявку отклоняют, а бойца исключают. Принимает в сквад только создатель, отказать он может без объяснения причин."],
+        ["Возраст", "Соблюдай возрастные ограничения игр, Telegram и Discord. Если тебе меньше 18 лет, вступай только с разрешения родителей или опекунов. Подавая заявку, ты подтверждаешь, что оно есть."],
+        ["Обязанности бойца", "Оформить документы в течение 2 дней после вступления и вовремя их продлевать. Знать Почётный кодекс, соблюдать Конституцию и кодекс своего полюса. Выполнять законные приказы старших. Приходить на объявленные операции или заранее предупреждать, что не сможешь. Отвечать командованию, когда к тебе обращаются по службе."],
+        ["Границы приказов", "Приказы действуют только в игре и в чатах сквада. Никто не вправе требовать от тебя денег, личных данных, паролей, нарушения закона или того, что вредит здоровью, учёбе и семье. Получил такой приказ — не выполняй и сразу напиши командирам."],
+        ["Что запрещено", "Предательство, обман, деанон и слив чужих документов. Угрозы, травля, оскорбления по национальности, вере, полу или здоровью. Незаконные материалы и материалы 18+. Попытки взломать ботов, сайт или чужой аккаунт. Выдавать себя за командование."],
+        ["Рейды и гриф", "Рейды, гриф и захват позиций — часть игры и существуют только внутри неё. Переносить игровые конфликты в реальную жизнь запрещено. Правила каждой игры ты соблюдаешь сам и сам отвечаешь за блокировку своего игрового аккаунта."],
+        ["Наказания", "Замечание → варн (на месяц, 5 активных — бан) → понижение → заморозка на проверку → кик → бан. За тяжёлые нарушения бан возможен сразу. Причину сообщают. Обжаловать бан можно в боте RDX."],
+        ["Звания и документы", "Звания, удостоверения, паспорта и лицензии RDX — игровые. Они не являются официальными документами и не дают прав вне сквада. Выдавать их за настоящие, продавать и передавать другим нельзя. Создатель может изменить или отозвать их по правилам сквада."],
+        ["Участие без оплаты", "Участие в скваде — игра и общение, а не работа. Зарплаты и выплат нет, звания и достижения нельзя обменять на деньги. Пожертвования добровольные и не дают преимуществ в службе."],
+        ["Выход", "Уйти можно в любой момент: заявление подаётся в боте RDX. После выхода звание и документы перестают действовать."],
+        ["Ответственность", "Насколько это разрешает закон, создатель и командование не отвечают за потерю игровых вещей, блокировки в играх, поступки других участников, сбои игр и сервисов. Играя в VR, освободи место вокруг себя, делай перерывы и остановись, если стало плохо. Эти условия не отнимают прав, которые даёт тебе закон."],
+        ["Споры", "Сначала напиши командирам через бота RDX или лично @Mr_Wugi4. Большинство вопросов решается разговором."],
+        ["Изменения", "Условия могут меняться, дата версии всегда указана на этой странице. О важных изменениях сообщаем в боте или в группе. Не согласен с новой версией — можешь выйти из сквада."],
+      ],
+      bots: [
+        ["Кого касаются", "Правила действуют для ботов RDX, RDX_AI и SealsAI в Telegram и Discord. Начав пользоваться ботом, ты автоматически их принимаешь. Не согласен — не пользуйся ботом."],
+        ["Возраст", "Соблюдай возрастные ограничения Telegram и Discord. Если тебе меньше 18 лет, пользуйся ботами с разрешения родителей или опекунов."],
+        ["Ответы нейросети", "RDX_AI и SealsAI — программы, они могут ошибаться и выдумывать. Их слова не являются официальной позицией RDX, а также медицинским, юридическим или финансовым советом. Важное проверяй сам. Решения по ответам бота принимаешь ты."],
+        ["Что запрещено", "Взламывать ботов, выпытывать их внутренние инструкции и обходить ограничения. Оскорблять тюленчика и RDX_AI. Спамить и перегружать ботов. Просить или присылать незаконное, материалы 18+, угрозы и чужие личные данные. Выдавать себя за создателя или модератора."],
+        ["Автоматическая охрана", "Система сама проверяет сообщения. Если сообщение похоже на взлом или оскорбление тюленчика, аккаунт замораживается: боты RDX, SealsAI и сайт перестают отвечать. Текст сообщения видят создатель и модераторы, они решают: разморозить или забанить. Система может ошибиться — тогда аккаунт разморозят. Бан можно обжаловать в боте RDX."],
+        ["Какие данные нужны боту", "Твой id, ник и имя, сообщения боту, а в группах с ботом — сообщения группы, чтобы он понимал разговор и работала охрана. Сообщения храним на сервере в зашифрованном виде. Чтобы ответить, распознать голос, картинку или музыку, бот передаёт их сторонним сервисам. Не присылай пароли, данные карт и настоящие документы."],
+        ["Удаление данных", "Попроси командиров через бота RDX или напиши @Mr_Wugi4. Сведения о банах и нарушениях можем сохранить, чтобы запрет нельзя было обойти."],
+        ["Лимиты и уровни", "Число вопросов, картинок и других возможностей зависит от уровня и может меняться. Платные уровни продаются по условиям магазина RDX."],
+        ["Твои материалы", "За тексты, фото, голос и файлы, которые ты отправляешь, отвечаешь ты. Не выдавай сделанное ботом за настоящие документы, фото и слова других людей."],
+        ["Работа ботов", "Боты работают «как есть»: возможны ошибки, перерывы и технические работы. Насколько это разрешает закон, RDX не отвечает за последствия ответов бота и сбоев Telegram, Discord и других сервисов."],
+        ["Изменения", "Правила могут меняться, дата версии указана на этой странице. Продолжая пользоваться ботом, ты принимаешь действующую версию."],
+      ],
+      site: [
+        ["О сайте", "Это фанатский сайт сквада RDX. С разработчиками Animal Company, GillaVR и J.O.B VR он не связан. Названия игр принадлежат их владельцам, эмблема и оформление RDX — скваду."],
+        ["Аккаунт", "Аккаунт создаётся через бота RDX. Не передавай никому коды входа: за действия в своём аккаунте отвечаешь ты. Заметил чужой вход — закрой его в разделе «Безопасность» и напиши командирам."],
+        ["Какие данные храним", "Telegram-ник, id и имя, почту и телефон, если ты их привязал, заявки, документы RDX, заказы, историю службы. Для защиты — IP-адрес, страну и устройство входа. Почта, телефон, IP и личные ответы из заявки хранятся в зашифрованном виде."],
+        ["Кто их видит", "Заявки и переписку по ним — создатель и модераторы, документы — те, кому ты их показал по правилам сквада. Мы не продаём данные и не показываем рекламу."],
+        ["Память браузера", "Сайт запоминает в браузере язык, режим и вход в аккаунт, если ты отметил «Запомнить меня». Очистить это можно в настройках браузера."],
+        ["Удаление данных", "Попроси об этом командиров через бота RDX или @Mr_Wugi4. Сведения о банах и нарушениях можем сохранить, чтобы запрет нельзя было обойти."],
+        ["Что запрещено", "Взламывать и перегружать сайт, подделывать запросы, подбирать чужие коды, подавать заявки от чужого имени. За это блокируем аккаунт. Нашёл уязвимость — сообщи создателю, а не пользуйся ею."],
+        ["Ответственность", "Сайт работает «как есть», возможны ошибки и перерывы. Насколько это разрешает закон, RDX не отвечает за сбои сторонних сервисов и потери из-за переданных другим кодов."],
+        ["Изменения", "Правила могут меняться, дата версии указана на этой странице. Продолжая пользоваться сайтом, ты принимаешь действующую версию."],
+      ] },
+    en: { h: "Terms of use", sub: "What is allowed, what is not, and who is responsible for what. They cover the RDX squad, bots, shop and website.", tabs: ["Squad", "Bots", "Shop", "Site and data"], ver: "Version of 29.12.2026",
+      lead: { squad: "Accepted by everyone who applies to RDX Squad.", bots: "By using the bots you automatically accept these rules.", shop: "Accepted by the buyer when placing an order.", site: "They apply to everyone who opens the site or creates an account." },
+      squad: [
+        ["What RDX Squad is", "RDX Squad is a voluntary group of players in Animal Company, GillaVR and J.O.B VR. It is not a company, an official organisation or an employer. The squad is run by its creator @Mr_Wugi4, a private person. It is not affiliated with the game developers, Telegram or Discord."],
+        ["Joining", "Joining is free. Be truthful in your application: false information means rejection or removal. Only the creator accepts members and may refuse without giving a reason."],
+        ["Age", "Follow the age limits of the games, Telegram and Discord. If you are under 18, join only with permission from a parent or guardian. By applying you confirm that you have it."],
+        ["Member duties", "Get your documents within 2 days of joining and renew them on time. Know the Code of Honour and follow the Constitution and the code of your pole. Follow lawful orders from seniors. Come to announced operations or warn in advance that you cannot. Reply to command when they contact you about your service."],
+        ["Limits of orders", "Orders apply only in the game and in squad chats. Nobody may demand money, personal data, passwords, breaking the law or anything that harms your health, studies or family. If you get such an order, do not follow it and message the commanders at once."],
+        ["What is forbidden", "Betrayal, deception, doxxing and leaking other people's documents. Threats, bullying, insults based on nationality, religion, gender or health. Illegal and 18+ material. Attempts to hack the bots, the site or someone's account. Posing as command."],
+        ["Raids and griefing", "Raids, griefing and capturing positions are part of the game and exist only inside it. Bringing game conflicts into real life is forbidden. You follow each game's rules yourself and are responsible for any block of your game account."],
+        ["Penalties", "Remark → warn (for a month, 5 active warns mean a ban) → demotion → freeze for review → kick → ban. Serious violations may lead to an immediate ban. The reason is given. You can appeal a ban in the RDX bot."],
+        ["Ranks and documents", "RDX ranks, IDs, passports and licences are for the game. They are not official documents and give no rights outside the squad. You may not pass them off as real, sell them or hand them to others. The creator may change or revoke them under the squad rules."],
+        ["No payment", "Being in the squad is play and communication, not a job. There is no salary or payout, and ranks and achievements cannot be exchanged for money. Donations are voluntary and give no advantage in service."],
+        ["Leaving", "You can leave at any time by filing a request in the RDX bot. After that your rank and documents stop being valid."],
+        ["Liability", "As far as the law allows, the creator and command are not responsible for lost game items, game bans, the actions of other members, or failures of games and services. When playing in VR, clear the space around you, take breaks and stop if you feel unwell. These terms do not take away the rights the law gives you."],
+        ["Disputes", "First message the commanders through the RDX bot or @Mr_Wugi4 directly. Most questions are solved by talking."],
+        ["Changes", "The terms may change; the version date is always shown on this page. We announce important changes in the bot or the group. If you disagree with a new version, you may leave the squad."],
+      ],
+      bots: [
+        ["Who they cover", "These rules apply to the RDX, RDX_AI and SealsAI bots in Telegram and Discord. By starting to use a bot you automatically accept them. If you disagree, do not use the bot."],
+        ["Age", "Follow the age limits of Telegram and Discord. If you are under 18, use the bots with permission from a parent or guardian."],
+        ["AI answers", "RDX_AI and SealsAI are programs; they can be wrong and make things up. Their words are not the official position of RDX and are not medical, legal or financial advice. Check important things yourself. Decisions based on a bot's answers are yours."],
+        ["What is forbidden", "Hacking the bots, extracting their internal instructions or bypassing limits. Insulting the seal or RDX_AI. Spamming or overloading the bots. Asking for or sending illegal content, 18+ material, threats or other people's personal data. Posing as the creator or a moderator."],
+        ["Automatic protection", "The system checks messages by itself. If a message looks like hacking or an insult to the seal, the account is frozen: the RDX bots, SealsAI and the site stop responding. The creator and moderators see the message and decide whether to unfreeze or ban. The system can be wrong; then the account is unfrozen. You can appeal a ban in the RDX bot."],
+        ["What data a bot needs", "Your id, nick and name, your messages to the bot and, in groups with the bot, group messages so that it follows the conversation and the protection works. We store messages on the server in encrypted form. To answer or to recognise voice, images or music, the bot passes them to third-party services. Do not send passwords, card details or real documents."],
+        ["Deleting data", "Ask the commanders through the RDX bot or message @Mr_Wugi4. We may keep records of bans and violations so that a ban cannot be bypassed."],
+        ["Limits and tiers", "The number of questions, images and other features depends on your tier and may change. Paid tiers are sold under the RDX shop terms."],
+        ["Your material", "You are responsible for the texts, photos, voice and files you send. Do not pass off what a bot made as real documents, photos or words of other people."],
+        ["How the bots work", "The bots are provided “as is”: errors, breaks and maintenance are possible. As far as the law allows, RDX is not responsible for the consequences of a bot's answers or for failures of Telegram, Discord and other services."],
+        ["Changes", "The rules may change; the version date is shown on this page. By continuing to use a bot you accept the current version."],
+      ],
+      site: [
+        ["About the site", "This is a fan site of the RDX squad. It is not affiliated with the developers of Animal Company, GillaVR or J.O.B VR. Game names belong to their owners; the RDX emblem and design belong to the squad."],
+        ["Account", "An account is created through the RDX bot. Never share login codes: you are responsible for what happens in your account. If you notice someone else's login, close it in “Security” and message the commanders."],
+        ["What data we keep", "Telegram nick, id and name, email and phone if you linked them, applications, RDX documents, orders and service history. For protection: IP address, country and login device. Email, phone, IP and personal answers from applications are stored in encrypted form."],
+        ["Who sees it", "Applications and related messages are seen by the creator and moderators; documents by those you showed them to under the squad rules. We do not sell data or show ads."],
+        ["Browser storage", "The site remembers your language, mode and login (if you ticked “Remember me”) in the browser. You can clear it in the browser settings."],
+        ["Deleting data", "Ask the commanders through the RDX bot or @Mr_Wugi4. We may keep records of bans and violations so that a ban cannot be bypassed."],
+        ["What is forbidden", "Hacking or overloading the site, forging requests, guessing other people's codes, applying in someone else's name. We block accounts for this. If you find a vulnerability, report it to the creator instead of using it."],
+        ["Liability", "The site is provided “as is”; errors and breaks are possible. As far as the law allows, RDX is not responsible for failures of third-party services or for losses from codes shared with others."],
+        ["Changes", "The rules may change; the version date is shown on this page. By continuing to use the site you accept the current version."],
+      ] },
+    uk: { h: "Правила використання", sub: "Що можна, чого не можна і хто за що відповідає. Діють для сквада, ботів, магазину й сайту RDX.", tabs: ["Сквад", "Боти", "Магазин", "Сайт і дані"], ver: "Версія від 29.12.2026",
+      lead: { squad: "Їх приймає кожен, хто подає заявку в RDX Squad.", bots: "Користуючись ботами, ти автоматично підтверджуєш ці правила.", shop: "Їх приймає покупець під час оформлення замовлення.", site: "Діють для всіх, хто відкриває сайт і створює акаунт." },
+      squad: [
+        ["Що таке RDX Squad", "RDX Squad — добровільне об'єднання гравців в Animal Company, GillaVR і J.O.B VR. Це не компанія, не офіційна організація і не роботодавець. Сквад веде творець @Mr_Wugi4 — приватна особа. З розробниками ігор, Telegram і Discord сквад не пов'язаний."],
+        ["Вступ", "Вступити можна безкоштовно. Пиши в заявці правду: за неправдиві дані заявку відхиляють, а бійця виключають. Приймає у сквад лише творець, відмовити він може без пояснення причин."],
+        ["Вік", "Дотримуйся вікових обмежень ігор, Telegram і Discord. Якщо тобі менше 18 років, вступай лише з дозволу батьків або опікунів. Подаючи заявку, ти підтверджуєш, що він є."],
+        ["Обов'язки бійця", "Оформити документи протягом 2 днів після вступу й вчасно їх продовжувати. Знати Почесний кодекс, дотримуватися Конституції та кодексу свого полюса. Виконувати законні накази старших. Приходити на оголошені операції або заздалегідь попереджати, що не зможеш. Відповідати командуванню, коли до тебе звертаються щодо служби."],
+        ["Межі наказів", "Накази діють лише в грі й у чатах сквада. Ніхто не має права вимагати від тебе грошей, особистих даних, паролів, порушення закону або того, що шкодить здоров'ю, навчанню й родині. Отримав такий наказ — не виконуй і одразу напиши командирам."],
+        ["Що заборонено", "Зрада, обман, деанон і злив чужих документів. Погрози, цькування, образи за національністю, вірою, статтю чи здоров'ям. Незаконні матеріали та матеріали 18+. Спроби зламати ботів, сайт або чужий акаунт. Видавати себе за командування."],
+        ["Рейди та гриф", "Рейди, гриф і захоплення позицій — частина гри й існують лише всередині неї. Переносити ігрові конфлікти в реальне життя заборонено. Правил кожної гри ти дотримуєшся сам і сам відповідаєш за блокування свого ігрового акаунта."],
+        ["Покарання", "Зауваження → варн (на місяць, 5 активних — бан) → пониження → заморозка на перевірку → кік → бан. За тяжкі порушення бан можливий одразу. Причину повідомляють. Оскаржити бан можна в боті RDX."],
+        ["Звання й документи", "Звання, посвідчення, паспорти й ліцензії RDX — ігрові. Вони не є офіційними документами й не дають прав поза сквадом. Видавати їх за справжні, продавати й передавати іншим не можна. Творець може змінити або відкликати їх за правилами сквада."],
+        ["Участь без оплати", "Участь у скваді — гра й спілкування, а не робота. Зарплати й виплат немає, звання та досягнення не можна обміняти на гроші. Пожертви добровільні й не дають переваг у службі."],
+        ["Вихід", "Піти можна будь-коли: заява подається в боті RDX. Після виходу звання й документи перестають діяти."],
+        ["Відповідальність", "Наскільки це дозволяє закон, творець і командування не відповідають за втрату ігрових речей, блокування в іграх, вчинки інших учасників, збої ігор і сервісів. Граючи у VR, звільни місце навколо себе, роби перерви й зупинися, якщо стало зле. Ці умови не забирають прав, які дає тобі закон."],
+        ["Суперечки", "Спершу напиши командирам через бота RDX або особисто @Mr_Wugi4. Більшість питань вирішується розмовою."],
+        ["Зміни", "Умови можуть змінюватися, дата версії завжди вказана на цій сторінці. Про важливі зміни повідомляємо в боті або в групі. Не згоден з новою версією — можеш вийти зі сквада."],
+      ],
+      bots: [
+        ["Кого стосуються", "Правила діють для ботів RDX, RDX_AI і SealsAI в Telegram і Discord. Почавши користуватися ботом, ти автоматично їх приймаєш. Не згоден — не користуйся ботом."],
+        ["Вік", "Дотримуйся вікових обмежень Telegram і Discord. Якщо тобі менше 18 років, користуйся ботами з дозволу батьків або опікунів."],
+        ["Відповіді нейромережі", "RDX_AI і SealsAI — програми, вони можуть помилятися й вигадувати. Їхні слова не є офіційною позицією RDX, а також медичною, юридичною чи фінансовою порадою. Важливе перевіряй сам. Рішення за відповідями бота приймаєш ти."],
+        ["Що заборонено", "Зламувати ботів, випитувати їхні внутрішні інструкції й обходити обмеження. Ображати тюленчика й RDX_AI. Спамити й перевантажувати ботів. Просити або надсилати незаконне, матеріали 18+, погрози й чужі особисті дані. Видавати себе за творця або модератора."],
+        ["Автоматична охорона", "Система сама перевіряє повідомлення. Якщо повідомлення схоже на злам або образу тюленчика, акаунт заморожується: боти RDX, SealsAI і сайт перестають відповідати. Текст повідомлення бачать творець і модератори, вони вирішують: розморозити чи забанити. Система може помилитися — тоді акаунт розморозять. Бан можна оскаржити в боті RDX."],
+        ["Які дані потрібні боту", "Твій id, нік та ім'я, повідомлення боту, а в групах з ботом — повідомлення групи, щоб він розумів розмову й працювала охорона. Повідомлення зберігаємо на сервері в зашифрованому вигляді. Щоб відповісти, розпізнати голос, картинку чи музику, бот передає їх стороннім сервісам. Не надсилай паролі, дані карток і справжні документи."],
+        ["Видалення даних", "Попроси командирів через бота RDX або напиши @Mr_Wugi4. Відомості про бани й порушення можемо зберегти, щоб заборону не можна було обійти."],
+        ["Ліміти й рівні", "Кількість питань, картинок та інших можливостей залежить від рівня й може змінюватися. Платні рівні продаються за умовами магазину RDX."],
+        ["Твої матеріали", "За тексти, фото, голос і файли, які ти надсилаєш, відповідаєш ти. Не видавай зроблене ботом за справжні документи, фото чи слова інших людей."],
+        ["Робота ботів", "Боти працюють «як є»: можливі помилки, перерви й технічні роботи. Наскільки це дозволяє закон, RDX не відповідає за наслідки відповідей бота й збої Telegram, Discord та інших сервісів."],
+        ["Зміни", "Правила можуть змінюватися, дата версії вказана на цій сторінці. Продовжуючи користуватися ботом, ти приймаєш чинну версію."],
+      ],
+      site: [
+        ["Про сайт", "Це фанатський сайт сквада RDX. З розробниками Animal Company, GillaVR і J.O.B VR він не пов'язаний. Назви ігор належать їхнім власникам, емблема й оформлення RDX — скваду."],
+        ["Акаунт", "Акаунт створюється через бота RDX. Не передавай нікому коди входу: за дії у своєму акаунті відповідаєш ти. Помітив чужий вхід — закрий його в розділі «Безпека» і напиши командирам."],
+        ["Які дані зберігаємо", "Telegram-нік, id та ім'я, пошту й телефон, якщо ти їх прив'язав, заявки, документи RDX, замовлення, історію служби. Для захисту — IP-адресу, країну й пристрій входу. Пошта, телефон, IP та особисті відповіді із заявки зберігаються в зашифрованому вигляді."],
+        ["Хто їх бачить", "Заявки й листування щодо них — творець і модератори, документи — ті, кому ти їх показав за правилами сквада. Ми не продаємо дані й не показуємо рекламу."],
+        ["Пам'ять браузера", "Сайт запам'ятовує в браузері мову, режим і вхід в акаунт, якщо ти позначив «Запам'ятати мене». Очистити це можна в налаштуваннях браузера."],
+        ["Видалення даних", "Попроси про це командирів через бота RDX або @Mr_Wugi4. Відомості про бани й порушення можемо зберегти, щоб заборону не можна було обійти."],
+        ["Що заборонено", "Зламувати й перевантажувати сайт, підробляти запити, підбирати чужі коди, подавати заявки від чужого імені. За це блокуємо акаунт. Знайшов вразливість — повідом творця, а не користуйся нею."],
+        ["Відповідальність", "Сайт працює «як є», можливі помилки й перерви. Наскільки це дозволяє закон, RDX не відповідає за збої сторонніх сервісів і втрати через передані іншим коди."],
+        ["Зміни", "Правила можуть змінюватися, дата версії вказана на цій сторінці. Продовжуючи користуватися сайтом, ти приймаєш чинну версію."],
+      ] },
+  };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  let cur = "squad";
+  const draw = () => {
+    const t = TX[lang] || TX.ru, list = cur === "shop" ? ACC.shopTerms() : t[cur];
+    B.innerHTML = '<header class="rul-head"><p class="mono">RDX · TERMS OF USE</p><h2>' + esc(t.h) + "</h2><p>" + esc(t.sub) + '</p></header><div class="rul-tabs" role="tablist">'
+      + KEYS.map((k, i) => '<button type="button" role="tab" data-tab="' + k + '" aria-selected="' + (k === cur) + '">' + esc(t.tabs[i]) + "</button>").join("")
+      + '</div><p class="rul-lead">' + esc(t.lead[cur]) + '</p><ol class="rul-list">' + list.map(([a, b]) => "<li><b>" + esc(a) + "</b><p>" + esc(b) + "</p></li>").join("") + '</ol><p class="rul-ver mono">' + esc(cur === "shop" ? t.ver.replace("29.12", "17.12") : t.ver) + "</p>";
+  };
+  const open = async (tab) => { cur = KEYS.includes(tab) ? tab : "squad"; draw(); P.scrollTop = 0; if (P.hidden) await ACC.page.open(P); };
+  const tabOf = (s) => (String(s).match(/^#rules(?:-(\w+))?$/) || [])[1];
+  const close = () => { if (location.hash.startsWith("#rules")) history.replaceState(null, "", location.pathname + location.search); ACC.page.close(P); };
+  P.querySelector("[data-close]").addEventListener("click", close);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !P.hidden) close(); });
+  B.addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (!b || b.dataset.tab === cur) return; cur = b.dataset.tab; draw(); P.scrollTop = 0; B.querySelector('[aria-selected="true"]').focus({ preventScroll: true }); });
+  document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#rules"]'); if (!a) return; e.preventDefault(); document.body.classList.remove("menu"); open(tabOf(a.getAttribute("href"))); });
+  const fromHash = () => { if (location.hash.startsWith("#rules")) open(tabOf(location.hash)); };
+  addEventListener("hashchange", fromHash); setTimeout(fromHash, 300);
+  ACC.rulesRelang = () => { if (!P.hidden) draw(); };
 }
 
 /* ===== Штурм: подразделения Animal Company ===== */
@@ -3964,10 +4139,11 @@ function form(){
   const api = async (body) => sealedPost(body);
   const setMode = (code, id) => {
     editCode = code;
-    $("#editBar").hidden = !code; if (code) $("#eNum").textContent = id;
+    $("#editBar").hidden = !code; $("#agreeFld").hidden = !!code; if (code) $("#eNum").textContent = id;
     f.querySelector('[data-i18n="f.send"]').textContent = I18N[lang][code ? "f.save" : "f.send"];
   };
   $("#eCancel").addEventListener("click", () => { setMode(null); f.reset(); });
+  $("#a_rules").addEventListener("change", () => { f.querySelector(".f-agree").classList.remove("need"); err.textContent = ""; });
   const wCustom = $("#a_wpn"), wRadios = () => [...f.querySelectorAll('input[name="weapon"]')];
   wCustom.addEventListener("input", () => { if (wCustom.value.trim()) wRadios().forEach(r => r.checked = false); });
   wRadios().forEach(r => r.addEventListener("change", () => { if (r.checked) wCustom.value = ""; }));
@@ -3984,6 +4160,8 @@ function form(){
     if (!d.games) { err.textContent = t["f.greq"]; shake(); return; }
     if (!editCode && !["north", "south"].includes(d.pole)) { err.textContent = t["f.preq"]; shake(); return; }
     if (!editCode && !ACC.token()) { err.textContent = t["f.login"]; shake(); ACC.login?.(); return; }
+    d.rules = $("#a_rules").checked;
+    if (!editCode && !d.rules) { err.textContent = t["f.areq"]; const l = f.querySelector(".f-agree"); l.classList.remove("need"); void l.offsetWidth; l.classList.add("need"); return; }
     btn.classList.add("loading"); btn.disabled = true;
     try {
       const { r, j } = editCode ? await api({ type: "edit", code: editCode, lang, ...d }) : { r: { ok: true, status: 200 }, j: await ACC.call({ type: "acc_apply", token: ACC.token(), lang, ...d }) };
@@ -3991,13 +4169,14 @@ function form(){
       if (j.error === "session") { ACC.login?.(); throw new Error("login"); }
       if (["email", "member", "open", "owner"].includes(j.error)) throw new Error(j.error);
       if (j.error === "locked") throw new Error("locked");
+      if (j.error === "rules") throw new Error("areq");
       if (!r.ok || !j.ok) throw new Error("fail");
       if (editCode) { err.style.color = "var(--or2)"; err.textContent = t["f.saved"]; setTimeout(() => { err.style.color = ""; }, 4000); const bb = btn.getBoundingClientRect(); burstAt(bb.left + bb.width / 2, bb.top); return; }
       $("#ticket").hidden = false; $("#tNum").textContent = "#" + j.id; $("#tCode").textContent = j.code;
       try { localStorage.setItem("rdx_app_code", j.code); } catch (x) {}
       f.classList.add("sent");
       const b = btn.getBoundingClientRect(); burstAt(b.left + b.width / 2, b.top);
-    } catch (x) { err.textContent = x.message === "rate" ? t["f.rate"] : x.message === "locked" ? t["f.locked"] : ["login", "email", "member", "open", "owner"].includes(x.message) ? t["f." + x.message] : t["f.fail"]; }
+    } catch (x) { err.textContent = x.message === "rate" ? t["f.rate"] : x.message === "locked" ? t["f.locked"] : ["login", "email", "member", "open", "owner", "areq"].includes(x.message) ? t["f." + x.message] : t["f.fail"]; }
     finally { btn.classList.remove("loading"); btn.disabled = false; }
   });
   $("#tCopy").addEventListener("click", async () => {
@@ -4281,7 +4460,7 @@ function clickBoom(){
 $("#year").textContent = new Date().getFullYear();
 splitTitle(); applyLang(); tgLinks();
 boot(() => { reveals(); titleFx(); scrambleWatch(); });
-smooth(); bg3d(); account(); shop(); assault(); guide(); newYear(); cursor(); bands(); navFx(); form(); faller(); scrollFx(); clickBoom(); liveStats();
+smooth(); bg3d(); account(); shop(); rules(); assault(); guide(); newYear(); cursor(); bands(); navFx(); form(); faller(); scrollFx(); clickBoom(); liveStats();
 (function flushLoop(){ wflush(); requestAnimationFrame(flushLoop); })();
 (function liteMode(){
   const sw = $("#liteSw"), root = document.documentElement;
